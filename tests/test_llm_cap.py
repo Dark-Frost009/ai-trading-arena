@@ -37,7 +37,7 @@ def test_cached_answers_do_not_count_toward_the_cap(tmp_path):
 
 
 def test_no_spend_client_stops_before_any_paid_call(tmp_path):
-    gateway = gw(tmp_path, NoSpendClient())
+    gateway = gw(tmp_path, NoSpendClient("anthropic:claude-haiku-5-5"))
     with pytest.raises(SpendNotApproved):
         run_season(PRICES, LLMAgent("llm_cautious", gateway), risk=RiskManager())
     assert gateway.paid_calls == 0 and gateway.cost_this_run == 0
@@ -73,7 +73,7 @@ def test_real_client_sends_a_cheap_schema_checked_request(monkeypatch):
 
     import anthropic
 
-    from arena.llm import DECISION_SCHEMA, MODEL, AnthropicClient
+    from arena.llm import ANTHROPIC_MODEL, DECISION_SCHEMA, AnthropicClient
 
     sent = {}
 
@@ -87,7 +87,7 @@ def test_real_client_sends_a_cheap_schema_checked_request(monkeypatch):
     monkeypatch.setattr(anthropic, "Anthropic", lambda: types.SimpleNamespace(messages=FakeMessages()))
     reply = AnthropicClient().complete("system text", "user text")
     assert reply.text == ANSWER and (reply.input_tokens, reply.output_tokens) == (800, 40)
-    assert sent["model"] == MODEL == "claude-haiku-5-5"
+    assert sent["model"] == ANTHROPIC_MODEL == "claude-haiku-5-5"
     assert sent["output_config"]["format"]["schema"] == DECISION_SCHEMA
     assert sent["output_config"]["effort"] == "low"
     assert sent["max_tokens"] <= 400

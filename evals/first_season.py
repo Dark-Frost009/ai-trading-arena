@@ -1,12 +1,15 @@
 """The first season: every strategy plays 2025 with the same $10,000 of fake money.
 
 Run it with:
-    python -m evals.first_season                       # free: baselines and rule agents only
-    python -m evals.first_season --llm                 # adds the two LLM agents, cache only
-    python -m evals.first_season --llm --confirm-spend # allows paid LLM calls (see the estimate)
+    python -m evals.first_season          # baselines and rule agents only
+    python -m evals.first_season --llm    # adds the two LLM agents, run FREE on this computer
+                                          # by Ollama (default model qwen3:4b-instruct)
+    python -m evals.first_season --llm --model qwen3:4b      # another local model
+    python -m evals.first_season --llm --provider anthropic  # Claude Haiku (paid; cache only)
+    python -m evals.first_season --llm --provider anthropic --confirm-spend   # allows paid calls
 
-With --llm but without --confirm-spend, any LLM answer that is not already in the cache
-stops the run before anything is spent. Once every answer is cached, re-runs are free.
+For the paid provider, any answer that is not already in the cache stops the run unless
+--confirm-spend is given. Once every answer is cached, re-runs are free and identical.
 
 It prints a scorecard and saves three files in evals/results/:
 - season_2025_scores.csv   one row per strategy (return, drawdown, Sharpe, trades, fees)
@@ -43,6 +46,8 @@ from arena.season import buy_and_hold, run_season
 RESULTS_DIR = Path("evals/results")
 LLM_CACHE = Path("evals/llm_cache/llm_answers.jsonl")   # kept in git, so anyone can re-run for $0
 LLM_LOG = RESULTS_DIR / "llm_calls.jsonl"
+
+DEFAULT_LOCAL_MODEL = "qwen3:4b-instruct"
 
 # For the cost estimate: a typical call and a worst case (long prompt, longest allowed answer).
 TYPICAL_TOKENS = (900, 60)    # (input, output) per call
@@ -101,30 +106,48 @@ def llm_lineup(gateway):
     return [(name, LLMAgent(name, gateway), RiskManager) for name in ("llm_momentum", "llm_cautious")]
 
 
-def print_estimate(days: int):
+def print_estimate(days: int, client):
     calls = 2 * days
-    typical = llm.estimate_cost(calls, *TYPICAL_TOKENS)
-    worst = llm.estimate_cost(min(calls, llm.MAX_CALLS_PER_RUN), *WORST_TOKENS)
-    capped = llm.estimate_cost(llm.MAX_CALLS_PER_RUN, *WORST_TOKENS)
-    print(f"LLM cost estimate ({llm.MODEL}, ${llm.PRICE_PER_MTOK['input']}/M input, "
-          f"${llm.PRICE_PER_MTOK['output']}/M output tokens):")
+    if client.price_per_mtok == llm.FREE:
+        print(f"LLM: {client.model_id}, running on this computer. Cost: $0. "
+              f"{calls} calls if nothing is cached (hard cap {llm.MAX_CALLS_PER_RUN}).\n")
+        return
+    price = client.price_per_mtok
+    typical = llm.estimate_cost(calls, *TYPICAL_TOKENS, price)
+    worst = llm.estimate_cost(min(calls, llm.MAX_CALLS_PER_RUN), *WORST_TOKENS, price)
+    capped = llm.estimate_cost(llm.MAX_CALLS_PER_RUN, *WORST_TOKENS, price)
+    print(f"LLM cost estimate ({client.model_id}, ${price['input']}/M input, "
+          f"${price['output']}/M output tokens):")
     print(f"  {calls} calls if nothing is cached. Typical about ${typical:.2f}, worst case about ${worst:.2f}.")
     print(f"  Hard cap: {llm.MAX_CALLS_PER_RUN} paid calls per run, so at most about ${capped:.2f}.")
     print("  Cached answers cost $0.\n")
 
 
+def make_client(provider: str, model: str | None, confirm_spend: bool):
+    """Pick the LLM. Local Ollama is free; the paid API needs --confirm-spend for new answers."""
+    if provider == "ollama":
+        return llm.OllamaClient(model or DEFAULT_LOCAL_MODEL)
+    if provider == "anthropic":
+        name = model or llm.ANTHROPIC_MODEL
+        return llm.AnthropicClient(name) if confirm_spend else llm.NoSpendClient(f"anthropic:{name}")
+    raise SystemExit(f"Unknown provider {provider!r}; use ollama or anthropic")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Play the 2025 season with fake money.")
     parser.add_argument("--llm", action="store_true", help="add the two LLM agents")
+    parser.add_argument("--provider", default="ollama", choices=["ollama", "anthropic"],
+                        help="ollama = free local model (default); anthropic = paid Claude Haiku")
+    parser.add_argument("--model", default=None, help="model name, e.g. qwen3:4b-instruct")
     parser.add_argument("--confirm-spend", action="store_true",
-                        help="allow paid LLM calls for answers that are not cached yet")
+                        help="allow paid API calls for answers that are not cached yet")
     args = parser.parse_args()
 
     prices = load_verified_prices()  # stops if prices.duckdb was edited
     extra, gateway = [], None
     if args.llm:
-        print_estimate(len(prices))
-        client = llm.AnthropicClient() if args.confirm_spend else llm.NoSpendClient()
+        client = make_client(args.provider, args.model, args.confirm_spend)
+        print_estimate(len(prices), client)
         RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         LLM_LOG.unlink(missing_ok=True)  # the log describes this run only
         gateway = llm.LLMGateway(client, cache_path=LLM_CACHE, log_path=LLM_LOG)
@@ -135,7 +158,7 @@ def main():
     except llm.StopSeason as err:
         print(f"Season stopped: {err}")
         if gateway is not None:
-            print(f"Paid calls this run: {gateway.paid_calls}, cost this run: ${gateway.cost_this_run:.4f}")
+            print(f"New (not cached) calls this run: {gateway.paid_calls}, cost this run: ${gateway.cost_this_run:.4f}")
         raise SystemExit(1)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -164,7 +187,7 @@ def main():
     if gateway is not None:
         calls = [json.loads(line) for line in LLM_LOG.read_text(encoding="utf-8").splitlines()]
         summary = {
-            "model": llm.MODEL,
+            "model": client.model_id,
             "calls": len(calls),
             "paid_calls_this_run": gateway.paid_calls,
             "cached_calls_this_run": gateway.cache_hits,
@@ -173,6 +196,8 @@ def main():
             "input_tokens": sum(c["input_tokens"] for c in calls),
             "output_tokens": sum(c["output_tokens"] for c in calls),
             "seconds_waiting_this_run": round(sum(c["seconds"] for c in calls), 1),
+            "seconds_per_new_call": round(sum(c["seconds"] for c in calls if not c["cached"])
+                                          / max(gateway.paid_calls, 1), 2),
         }
         (RESULTS_DIR / "season_2025_llm_cost.json").write_text(json.dumps(summary, indent=2) + "\n")
         print("LLM usage:", summary)

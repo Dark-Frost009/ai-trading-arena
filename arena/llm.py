@@ -9,7 +9,9 @@ Words used here:
   question again reads the file instead of calling the API, so a re-run costs $0
   and gives exactly the same answers.
 
-The real client talks to Anthropic's API. Tests use FakeClient, which costs nothing.
+Clients are swappable: OllamaClient runs a free open model on this computer (the default),
+AnthropicClient calls Claude Haiku over the paid API, and FakeClient is for tests.
+Each client has a `model_id` (part of the cache key) and a price per million tokens.
 Fake money only: the LLM only suggests trades in a simulation; nothing here can trade.
 """
 
@@ -21,10 +23,11 @@ from pathlib import Path
 
 from arena.season import StopSeason
 
-MODEL = "claude-haiku-5-5"
+ANTHROPIC_MODEL = "claude-haiku-5-5"
 # US dollars per 1 million tokens for claude-haiku-5-5 (prompts up to 100K tokens),
 # checked 2026-12-12. Recheck the pricing page before trusting cost numbers.
-PRICE_PER_MTOK = {"input": 0.10, "output": 0.50}
+ANTHROPIC_PRICE_PER_MTOK = {"input": 0.10, "output": 0.50}
+FREE = {"input": 0.0, "output": 0.0}
 
 # The JSON shape every LLM trader must answer with. The API enforces this shape
 # ("structured outputs"), and the risk manager still checks every value.
@@ -41,8 +44,8 @@ DECISION_SCHEMA = {
 }
 
 
-def cost_usd(input_tokens: int, output_tokens: int) -> float:
-    return (input_tokens * PRICE_PER_MTOK["input"] + output_tokens * PRICE_PER_MTOK["output"]) / 1e6
+def cost_usd(input_tokens: int, output_tokens: int, price_per_mtok: dict = ANTHROPIC_PRICE_PER_MTOK) -> float:
+    return (input_tokens * price_per_mtok["input"] + output_tokens * price_per_mtok["output"]) / 1e6
 
 
 # Hard cap on paid (not cached) LLM calls in one run. A full season with both LLM
@@ -50,8 +53,9 @@ def cost_usd(input_tokens: int, output_tokens: int) -> float:
 MAX_CALLS_PER_RUN = 800
 
 
-def estimate_cost(calls: int, input_tokens_per_call: int, output_tokens_per_call: int) -> float:
-    return calls * cost_usd(input_tokens_per_call, output_tokens_per_call)
+def estimate_cost(calls: int, input_tokens_per_call: int, output_tokens_per_call: int,
+                  price_per_mtok: dict = ANTHROPIC_PRICE_PER_MTOK) -> float:
+    return calls * cost_usd(input_tokens_per_call, output_tokens_per_call, price_per_mtok)
 
 
 @dataclass
@@ -80,6 +84,10 @@ class LLMServiceFailed(StopSeason):
 class NoSpendClient:
     """Used when spending was not approved: any call that isn't in the cache stops the season."""
 
+    def __init__(self, model_id: str):
+        self.model_id = model_id  # the paid model we would have used, so cached answers still match
+        self.price_per_mtok = ANTHROPIC_PRICE_PER_MTOK  # for the estimate; it never makes a call
+
     def complete(self, system: str, user: str) -> Reply:
         raise SpendNotApproved("This run needs paid LLM calls that are not in the cache. "
                                "Check the cost estimate, then re-run with --confirm-spend.")
@@ -88,10 +96,13 @@ class NoSpendClient:
 class AnthropicClient:
     """Calls the real API. Needs ANTHROPIC_API_KEY set, or `ant auth login` done, on this computer."""
 
-    def __init__(self, model: str = MODEL):
+    price_per_mtok = ANTHROPIC_PRICE_PER_MTOK
+
+    def __init__(self, model: str = ANTHROPIC_MODEL):
         import anthropic  # imported here so tests and baselines run without the package
 
         self.model = model
+        self.model_id = f"anthropic:{model}"
         self._client = anthropic.Anthropic()
 
     def complete(self, system: str, user: str) -> Reply:
@@ -115,8 +126,48 @@ class AnthropicClient:
         return Reply(text, response.usage.input_tokens, response.usage.output_tokens)
 
 
+class OllamaClient:
+    """Runs a free open model on this computer through Ollama (https://ollama.com).
+
+    Ollama is a free program that downloads open models and runs them locally. It listens
+    on http://localhost:11434. No account, no API key, no cost; it just uses your CPU/GPU.
+    Here we can set temperature 0 (always pick the most likely next word) and a fixed seed,
+    which makes answers as repeatable as the hardware allows. The cache still guarantees it.
+    """
+
+    price_per_mtok = FREE
+
+    def __init__(self, model: str, host: str = "http://localhost:11434", timeout: float = 300):
+        self.model = model
+        self.model_id = f"ollama:{model}"
+        self.host = host.rstrip("/")
+        self.timeout = timeout
+
+    def complete(self, system: str, user: str) -> Reply:
+        import requests
+
+        body = {
+            "model": self.model,
+            "stream": False,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "format": DECISION_SCHEMA,  # Ollama "structured outputs": answer must match the schema
+            "options": {"temperature": 0, "seed": 42, "num_predict": 300},
+        }
+        try:
+            response = requests.post(f"{self.host}/api/chat", json=body, timeout=self.timeout)
+            response.raise_for_status()
+            data = response.json()
+            text = data["message"]["content"]
+        except Exception as err:  # Ollama not running, model not pulled, timeout, anything
+            raise LLMServiceFailed(f"Ollama failed ({self.model}): {type(err).__name__}: {err}") from err
+        return Reply(text, int(data.get("prompt_eval_count", 0)), int(data.get("eval_count", 0)))
+
+
 class FakeClient:
     """A stand-in for tests. `answer` is a function (system, user) -> JSON text."""
+
+    model_id = "fake"
+    price_per_mtok = ANTHROPIC_PRICE_PER_MTOK  # pretend prices, so cost tracking can be tested
 
     def __init__(self, answer):
         self.answer = answer
@@ -147,13 +198,16 @@ class LLMGateway:
         self._cache = _read_jsonl(self.cache_path)
 
     @staticmethod
-    def key(agent: str, day, prompt: str) -> str:
-        """The cache key: a fingerprint of (agent, day, full prompt). Any change -> new key."""
-        return hashlib.sha256(f"{agent}|{day}|{prompt}".encode("utf-8")).hexdigest()
+    def key(agent: str, day, prompt: str, model_id: str = "") -> str:
+        """The cache key: a fingerprint of (agent, day, full prompt, model). Any change -> new key.
+
+        The model is part of the key so a local model's answers are never mixed up with
+        Claude's (or another local model's) answers to the same prompt."""
+        return hashlib.sha256(f"{agent}|{day}|{prompt}|{model_id}".encode("utf-8")).hexdigest()
 
     def ask(self, agent: str, day, system: str, user: str) -> str:
         prompt = system + "\n\n" + user
-        key = self.key(agent, day, prompt)
+        key = self.key(agent, day, prompt, self.client.model_id)
         cached = key in self._cache
         started = time.perf_counter()
         if cached:
@@ -164,14 +218,17 @@ class LLMGateway:
                 raise CallCapReached(f"Call cap of {self.max_calls} paid LLM calls reached; season stopped.")
             reply = self.client.complete(system, user)
             self.paid_calls += 1
-            entry = {"key": key, "agent": agent, "day": str(day), "response": reply.text,
+            entry = {"key": key, "agent": agent, "day": str(day), "model": self.client.model_id,
+                     "response": reply.text,
                      "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
-                     "cost_usd": cost_usd(reply.input_tokens, reply.output_tokens)}
+                     "seconds": round(time.perf_counter() - started, 3),
+                     "cost_usd": cost_usd(reply.input_tokens, reply.output_tokens,
+                                          self.client.price_per_mtok)}
             self._cache[key] = entry
             _append_jsonl(self.cache_path, entry)
             self.cost_this_run += entry["cost_usd"]
         _append_jsonl(self.log_path, {
-            "agent": agent, "day": str(day), "cached": cached,
+            "agent": agent, "day": str(day), "model": self.client.model_id, "cached": cached,
             "seconds": round(time.perf_counter() - started, 3),
             "input_tokens": entry["input_tokens"], "output_tokens": entry["output_tokens"],
             "cost_usd": 0.0 if cached else entry["cost_usd"],
