@@ -174,3 +174,14 @@ def test_agent_cannot_fool_the_risk_manager_by_editing_its_wallet():
     for trade in result.portfolio.trades:
         if trade.action == "buy":
             assert trade.units_after * 100 <= 0.5 * 1_000 + 1e-6
+
+
+def test_peak_restarts_after_a_loss_sale():
+    """After selling at a 25% loss, the next drop is measured from the new, lower value."""
+    risk = RiskManager(max_drawdown=0.20, cooldown_days=0)
+    risk.review({"action": "hold"}, wallet(0, units=10, price=100))          # peak 1,000
+    risk.review({"action": "hold"}, wallet(0, units=10, price=75))           # sell, worth 750
+    assert risk.peak_value == pytest.approx(750)
+    # Bought back in; worth 700 is only 6.7% below 750, so no new forced sale.
+    approved = risk.review({"action": "hold"}, wallet(0, units=10, price=70))
+    assert approved["action"] == "hold"
