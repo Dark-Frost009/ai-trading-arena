@@ -1,4 +1,4 @@
-"""The Momentum agent: "the trend is your friend".
+"""The rule-based Momentum agent (a baseline for the LLM version): "the trend is your friend".
 
 Momentum means a price that has been going up tends to keep going up for a while,
 and a price going down tends to keep going down. This agent follows that idea
@@ -24,7 +24,7 @@ import pandas as pd
 LOOKBACK_DAYS = 20
 
 
-def momentum(history: pd.DataFrame, wallet: dict, lookback: int = LOOKBACK_DAYS) -> dict:
+def rule_momentum(history: pd.DataFrame, wallet: dict, lookback: int = LOOKBACK_DAYS) -> dict:
     if len(history) < lookback:
         return _answer("hold", 0.0, 0.0, f"only {len(history)} days of data, need {lookback}")
 

@@ -99,3 +99,22 @@ class RiskManager:
     def _note(self, date, asked, approved, reason) -> dict:
         self.log.append(RiskNote(date, asked, approved, reason))
         return approved
+
+
+class NoLimits:
+    """A referee with no limits, used only for the buy-and-hold baseline.
+
+    Every season must name its referee (run_season has no default), so a run
+    without limits is always a visible, deliberate choice, never an accident.
+    It still refuses unreadable answers, like the real risk manager.
+    """
+
+    def __init__(self):
+        self.log: list[RiskNote] = []
+
+    def review(self, decision, wallet: dict, date=None) -> dict:
+        try:
+            return normalize_decision(decision)
+        except ValueError as err:
+            self.log.append(RiskNote(date, decision, dict(HOLD), f"bad answer, holding: {err}"))
+            return dict(HOLD)

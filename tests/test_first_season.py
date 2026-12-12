@@ -23,6 +23,6 @@ def test_every_day_of_every_strategy_has_a_decision_row():
     prices = make_prices([100 + (i * 37) % 23 for i in range(60)])
     _, _, _, decisions, _ = play_season(prices, seeds=[0, 1])
     assert (decisions.groupby("strategy").size() == 60).all()
-    momentum_rows = decisions[decisions["strategy"] == "momentum"]
+    momentum_rows = decisions[decisions["strategy"] == "rule_momentum"]
     assert momentum_rows["reason"].notna().all()        # the agent's reason is saved
     assert momentum_rows["confidence"].between(0, 1).all()

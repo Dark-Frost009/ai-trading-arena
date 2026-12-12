@@ -13,8 +13,8 @@ It prints a scorecard and saves three files in evals/results/:
 The random trader is run once per seed (20 times). The scorecard shows its average,
 and the printout shows the range from its worst to its best seed.
 
-The agents (Momentum, Cautious) play with the risk manager on. Buy-and-hold plays
-without it, so it stays a plain reference point. Everything here is plain code:
+The agents and the random trader play under the risk manager. Buy-and-hold plays
+with NoLimits, so it stays a plain reference point. Everything here is plain code:
 no AI model is called, so running it costs nothing and gives the same numbers every time.
 """
 
@@ -22,21 +22,21 @@ from pathlib import Path
 
 import pandas as pd
 
-from arena.agents.cautious import cautious
-from arena.agents.momentum import momentum
+from arena.agents.rule_cautious import rule_cautious
+from arena.agents.rule_momentum import rule_momentum
 from arena.agents.random_trader import SEEDS, make_random_trader
 from arena.metrics import summarize
 from arena.prices import load_verified_prices
-from arena.risk import RiskManager
+from arena.risk import NoLimits, RiskManager
 from arena.season import buy_and_hold, run_season
 
 RESULTS_DIR = Path("evals/results")
 
-# (name, strategy, use the risk manager?)
+# (name, strategy, referee). A fresh referee is made for every run.
 LINEUP = [
-    ("buy-and-hold", buy_and_hold, False),
-    ("momentum", momentum, True),
-    ("cautious", cautious, True),
+    ("buy-and-hold", buy_and_hold, NoLimits),
+    ("rule_momentum", rule_momentum, RiskManager),
+    ("rule_cautious", rule_cautious, RiskManager),
 ]
 
 
@@ -64,13 +64,13 @@ def play_season(prices: pd.DataFrame, seeds=SEEDS):
     Returns (scores, equity, risk_log, decisions, random_per_seed) as tables.
     """
     scores, equity, risk_rows, decisions = [], [], [], []
-    for name, strategy, use_risk in LINEUP:
-        risk = RiskManager() if use_risk else None
+    for name, strategy, referee in LINEUP:
+        risk = referee()
         result = run_season(prices, strategy, name=name, risk=risk)
         scores.append(summarize(result))
         equity.append(result.equity.assign(strategy=name))
         decisions.append(result.decisions.assign(strategy=name))
-        for note in (risk.log if risk else []):
+        for note in risk.log:
             risk_rows.append({"strategy": name, "date": note.date, "asked": str(note.asked),
                               "approved": str(note.approved), "reason": note.reason})
     risk_log = pd.DataFrame(risk_rows, columns=["strategy", "date", "asked", "approved", "reason"])

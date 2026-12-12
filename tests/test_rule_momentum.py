@@ -1,6 +1,6 @@
-"""Tests for the Momentum agent."""
+"""Tests for the rule-based Momentum agent."""
 
-from arena.agents.momentum import momentum
+from arena.agents.rule_momentum import rule_momentum as momentum
 from arena.risk import RiskManager
 from arena.season import run_season
 from tests.test_replay import make_prices

@@ -1,8 +1,8 @@
-"""Tests for the Cautious agent."""
+"""Tests for the rule-based Cautious agent."""
 
 import pytest
 
-from arena.agents.cautious import cautious, volatility
+from arena.agents.rule_cautious import rule_cautious as cautious, volatility
 from arena.risk import RiskManager
 from arena.season import run_season
 from tests.test_replay import make_prices

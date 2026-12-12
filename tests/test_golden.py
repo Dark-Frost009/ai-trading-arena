@@ -7,18 +7,18 @@ In the second case, update the numbers here AND in the README, and say why in th
 
 import pytest
 
-from arena.agents import cautious as cautious_module
-from arena.agents import momentum as momentum_module
+from arena.agents import rule_cautious as cautious_module
+from arena.agents import rule_momentum as momentum_module
 from arena.prices import read_snapshot
-from arena.risk import RiskManager
+from arena.risk import NoLimits, RiskManager
 from evals.first_season import LINEUP, play_season
 
 GOLDEN_SCORES = {
     "buy-and-hold": {"final_value": 9247.42, "total_return_%": -7.53, "max_drawdown_%": 32.02,
                      "sharpe": 0.02, "num_trades": 2, "fees_paid": 19.26},
-    "momentum": {"final_value": 8747.09, "total_return_%": -12.53, "max_drawdown_%": 18.74,
+    "rule_momentum": {"final_value": 8747.09, "total_return_%": -12.53, "max_drawdown_%": 18.74,
                  "sharpe": -0.64, "num_trades": 42, "fees_paid": 298.29},
-    "cautious": {"final_value": 9228.90, "total_return_%": -7.71, "max_drawdown_%": 18.27,
+    "rule_cautious": {"final_value": 9228.90, "total_return_%": -7.71, "max_drawdown_%": 18.27,
                  "sharpe": -0.37, "num_trades": 6, "fees_paid": 28.38},
 }
 
@@ -48,14 +48,15 @@ def test_real_2025_random_trader_has_not_changed(season):
 def test_real_2025_risk_log_has_not_changed(season):
     _, _, risk_log, _, _ = season
     assert len(risk_log) == 21
-    assert set(risk_log["strategy"]) == {"momentum"}
+    assert set(risk_log["strategy"]) == {"rule_momentum"}
     assert risk_log["reason"].str.startswith("position limit").all()
 
 
 def test_lineup_risk_flags():
-    """Agents play under the risk manager; buy-and-hold does not."""
-    flags = {name: use_risk for name, _, use_risk in LINEUP}
-    assert flags == {"buy-and-hold": False, "momentum": True, "cautious": True}
+    """Agents play under the risk manager; only buy-and-hold has no limits."""
+    referees = {name: referee for name, _, referee in LINEUP}
+    assert referees == {"buy-and-hold": NoLimits, "rule_momentum": RiskManager,
+                        "rule_cautious": RiskManager}
 
 
 def test_default_limits():

@@ -2,7 +2,7 @@
 
 import pytest
 
-from arena.risk import RiskManager
+from arena.risk import NoLimits, RiskManager
 from arena.season import normalize_decision, run_season
 from tests.test_replay import make_prices
 from tests.test_season import fingerprint
@@ -41,7 +41,7 @@ def test_normalize_refuses_unreadable_answers_with_a_clear_error(raw):
 def test_size_as_text_works_in_a_full_season():
     """The bug from the Week 1 audit: a size sent as text used to crash with a TypeError."""
     result = run_season(make_prices([100, 100, 100]),
-                        lambda h, w: {"action": "buy", "size": "0.5"}, starting_cash=1_000)
+                        lambda h, w: {"action": "buy", "size": "0.5"}, starting_cash=1_000, risk=NoLimits())
     assert result.portfolio.trades[0].action == "buy"
 
 
@@ -125,7 +125,7 @@ def test_loss_limit_caps_the_damage_in_a_crash():
     """Price halves. Without the risk manager we lose about 50%; with it, about 20%."""
     prices = make_prices([100, 100, 95, 90, 85, 80, 75, 70, 60, 50, 50])
     all_in = lambda h, w: {"action": "buy", "size": 1.0}
-    raw = run_season(prices, all_in, fee_rate=0.0, starting_cash=1_000)
+    raw = run_season(prices, all_in, fee_rate=0.0, starting_cash=1_000, risk=NoLimits())
     guarded = run_season(prices, all_in, fee_rate=0.0, starting_cash=1_000,
                          risk=RiskManager(max_position=1.0, max_drawdown=0.20))
     assert raw.equity["value"].iloc[-1] == pytest.approx(500)

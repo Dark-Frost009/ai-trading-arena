@@ -1,4 +1,4 @@
-"""The Cautious agent: only holds Bitcoin when the market is calm.
+"""The rule-based Cautious agent (a baseline for the LLM version): only holds Bitcoin when the market is calm.
 
 "Volatility" means how wildly the price jumps around from day to day.
 We measure it like this:
@@ -33,7 +33,7 @@ def volatility(history: pd.DataFrame, window: int = WINDOW_DAYS) -> float:
     return float(daily_returns.iloc[-window:].std())
 
 
-def cautious(history: pd.DataFrame, wallet: dict) -> dict:
+def rule_cautious(history: pd.DataFrame, wallet: dict) -> dict:
     # We need window + 1 closes to get `window` daily returns.
     if len(history) < WINDOW_DAYS + 1:
         return _answer("hold", 0.0, 0.0, f"only {len(history)} days of data, need {WINDOW_DAYS + 1}")

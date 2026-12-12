@@ -20,8 +20,8 @@ A strategy is just a function:
 "size" is a fraction: buy with size 0.5 spends half your cash,
 sell with size 0.5 sells half your BTC (measured when the order is filled).
 
-If a risk manager is given (arena/risk.py), every decision goes through it first,
-and only what it approves is traded.
+Every decision goes through a referee first (arena/risk.py), and only what it
+approves is traded. The referee is a required argument: there is no default.
 """
 
 import math
@@ -45,9 +45,15 @@ class SeasonResult:
     decisions: pd.DataFrame  # one row per day: what the agent asked for and what was approved
 
 
-def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
+def run_season(prices: pd.DataFrame, decide, *, risk, name: str = "strategy",
                starting_cash: float = DEFAULT_STARTING_CASH,
-               fee_rate: float = DEFAULT_FEE_RATE, risk=None) -> SeasonResult:
+               fee_rate: float = DEFAULT_FEE_RATE) -> SeasonResult:
+    """Play one strategy through the season. `risk` is required: every decision goes through it.
+
+    Use RiskManager() for agents, or NoLimits() for the buy-and-hold baseline.
+    """
+    if risk is None or not hasattr(risk, "review"):
+        raise TypeError("run_season needs a referee: risk=RiskManager(), or risk=NoLimits() for a baseline")
     engine = ReplayEngine(prices)
     portfolio = Portfolio(starting_cash=starting_cash, fee_rate=fee_rate)
     rows, decisions = [], []
@@ -69,17 +75,13 @@ def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
         except Exception as err:  # one broken day must not end the whole season
             asked = {"action": "hold", "size": 0.0,
                      "reason": f"agent crashed: {type(err).__name__}: {err}"}
-        decision, risk_note = asked, ""
-        if risk is not None:
-            # The risk manager gets its own copy of the wallet, so an agent that
-            # edited its copy cannot fool the referee.
-            real_wallet = {"cash": float(portfolio.cash), "units": float(portfolio.units),
-                           "price": close}
-            notes_before = len(risk.log)
-            decision = risk.review(asked, real_wallet, date)
-            if len(risk.log) > notes_before:
-                risk_note = risk.log[-1].reason
-        decision = normalize_decision(decision)  # without a risk manager, bad answers stop the season
+        # The risk manager gets its own copy of the wallet, so an agent that
+        # edited its copy cannot fool the referee.
+        real_wallet = {"cash": float(portfolio.cash), "units": float(portfolio.units),
+                       "price": close}
+        notes_before = len(risk.log)
+        decision = normalize_decision(risk.review(asked, real_wallet, date))
+        risk_note = risk.log[-1].reason if len(risk.log) > notes_before else ""
         decisions.append(_decision_row(date, asked, decision, risk_note))
 
         if engine.is_last_day():
@@ -178,7 +180,9 @@ if __name__ == "__main__":
     from arena.metrics import summarize
     from arena.prices import load_verified_prices
 
-    result = run_season(load_verified_prices(), buy_and_hold, name="buy-and-hold")
+    from arena.risk import NoLimits
+
+    result = run_season(load_verified_prices(), buy_and_hold, name="buy-and-hold", risk=NoLimits())
     eq = result.equity
     print(f"Season: {eq['date'].iloc[0]} to {eq['date'].iloc[-1]} ({len(eq)} days)")
     for key, value in summarize(result).items():

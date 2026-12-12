@@ -49,15 +49,15 @@ Data snapshot SHA-256: eadee21ab09622b2d83483126829931bec34e0759dea1d4fbbf930cf6
 
 Every change it makes is written to a log with the reason. The risk manager reads the real wallet, not the agent's copy, so an agent that edits its own numbers can't fool it. The limits are checked with day D's close but filled at day D+1's open, so the real position can land a little above or below the limit.
 
-Baselines (buy-and-hold) run without the risk manager, so they stay a plain reference point.
+Every season must name its referee: `run_season` has no default. Agents and the random trader use `RiskManager()`. Buy-and-hold uses `NoLimits()`, which only turns unreadable answers into holds, so it stays a plain reference point and running without limits is always a visible choice.
 
-## Step 5: the Momentum agent
+## Step 5: the rule-based Momentum agent (`rule_momentum`)
 
-`arena/agents/momentum.py` follows the trend with one plain-code rule (no AI model yet, so it's free and gives the same result every run). It compares today's close with the average close of the last 20 days. Above the average and holding no BTC: buy. Below the average and holding BTC: sell everything. Otherwise: hold. It answers with action, size, confidence and a short reason, the same shape an AI agent will use later.
+`arena/agents/rule_momentum.py` follows the trend with one plain-code rule (no AI model yet, so it's free and gives the same result every run). It compares today's close with the average close of the last 20 days. Above the average and holding no BTC: buy. Below the average and holding BTC: sell everything. Otherwise: hold. It answers with action, size, confidence and a short reason, the same shape an AI agent will use later.
 
-## Step 6: the Cautious agent
+## Step 6: the rule-based Cautious agent (`rule_cautious`)
 
-`arena/agents/cautious.py` only holds BTC when the market is calm. It measures volatility (how wildly the price jumps day to day) as the standard deviation of the last 14 daily returns. Below 2%: buy with half the cash. Above 3%: sell everything. In between it holds, so it doesn't flip in and out when volatility wobbles around one number. These thresholds were picked before running the season, not tuned to the 2025 result.
+`arena/agents/rule_cautious.py` only holds BTC when the market is calm. It measures volatility (how wildly the price jumps day to day) as the standard deviation of the last 14 daily returns. Below 2%: buy with half the cash. Above 3%: sell everything. In between it holds, so it doesn't flip in and out when volatility wobbles around one number. These thresholds were picked before running the season, not tuned to the 2025 result.
 
 ## Step 7: the first season (2025)
 
@@ -70,8 +70,8 @@ The run first checks that `data/prices.duckdb` matches the checksummed snapshot,
 | Strategy | Final value | Return | Max drawdown | Sharpe | Trades | Fees |
 |---|---|---|---|---|---|---|
 | Buy-and-hold | $9,247.42 | -7.53% | 32.02% | 0.02 | 2 | $19.26 |
-| Momentum | $8,747.09 | -12.53% | 18.74% | -0.64 | 42 | $298.29 |
-| Cautious | $9,228.90 | -7.71% | 18.27% | -0.37 | 6 | $28.38 |
+| rule_momentum | $8,747.09 | -12.53% | 18.74% | -0.64 | 42 | $298.29 |
+| rule_cautious | $9,228.90 | -7.71% | 18.27% | -0.37 | 6 | $28.38 |
 | Random trader (mean of 20 seeds) | $9,325.14 | -6.75% | 19.74% | -0.25 | 33.25 | $94.34 |
 
 The random trader (`arena/agents/random_trader.py`) holds on 90% of days and otherwise buys or sells a random amount. It plays under the same risk manager as the agents. Over its 20 fixed seeds its return ranged from -20.65% to +17.79%, and 10 of the 20 seeds beat buy-and-hold. **On average it did better than both rule-based agents.** In a year like 2025 that is a real warning sign: the agents' rules didn't add anything that random choices couldn't. One year is also too short to tell skill from luck, which the wide random range shows.
@@ -87,3 +87,7 @@ Both agents had a smaller worst fall than buy-and-hold (about 18-19% against 32%
 The risk manager changed 21 decisions, all of them Momentum buys shrunk to the 75% position limit. The 20% loss limit never fired this season, because neither agent fell that far. Because the limit is checked at day D's close and the trade fills at the next day's open, Momentum's BTC share once reached 80%, a little above the 75% limit.
 
 Limits of this result: it is one year, one coin and one run. These are simple rule-based agents with no AI model yet, so every run gives the same numbers. It says nothing about future prices, and none of this is financial advice.
+
+## Step 8: rule agents renamed, referee required
+
+The two rule-based agents are now called `rule_momentum` and `rule_cautious`. They stay in every season as baselines for the LLM versions of the same ideas. `run_season` no longer has a default for `risk`, so a season can't run without a referee by accident.
