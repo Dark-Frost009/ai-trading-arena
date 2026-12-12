@@ -54,3 +54,7 @@ Baselines (buy-and-hold) run without the risk manager, so they stay a plain refe
 ## Step 5: the Momentum agent
 
 `arena/agents/momentum.py` follows the trend with one plain-code rule (no AI model yet, so it's free and gives the same result every run). It compares today's close with the average close of the last 20 days. Above the average and holding no BTC: buy. Below the average and holding BTC: sell everything. Otherwise: hold. It answers with action, size, confidence and a short reason, the same shape an AI agent will use later.
+
+## Step 6: the Cautious agent
+
+`arena/agents/cautious.py` only holds BTC when the market is calm. It measures volatility (how wildly the price jumps day to day) as the standard deviation of the last 14 daily returns. Below 2%: buy with half the cash. Above 3%: sell everything. In between it holds, so it doesn't flip in and out when volatility wobbles around one number. These thresholds were picked before running the season, not tuned to the 2025 result.
