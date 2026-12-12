@@ -38,3 +38,15 @@ python -m arena.season        # runs buy-and-hold on data/prices.duckdb
 
 Buy-and-hold result on 2025-01-01 to 2025-12-31 (365 days, $10,000 fake start, bought at the 2025-01-02 open): final value $9,247.42, total return -7.53%, max drawdown 32.02%, Sharpe 0.02, 2 trades, $19.26 in fees. This is the number the agents have to beat.
 Data snapshot SHA-256: eadee21ab09622b2d83483126829931bec34e0759dea1d4fbbf930cf6c7b3c20
+
+## Step 4: the risk manager (rules in code, not in the prompt)
+
+`arena/risk.py` checks every decision before it is traded. An agent can't talk its way past it, because the rules are plain Python:
+
+1. **Bad answer means hold.** If an agent's answer can't be read (an unknown action, a size like "lots" or 1.5), nothing is traded that day and the season carries on. Small differences are accepted: "BUY" means buy, and the text "0.5" means 0.5.
+2. **Position limit.** After a buy, BTC can be at most 75% of the portfolio's value. A bigger buy is made smaller.
+3. **Loss limit.** If the portfolio falls 20% below its best value so far, the risk manager sells everything and blocks buying for 7 days.
+
+Every change it makes is written to a log with the reason. The risk manager reads the real wallet, not the agent's copy, so an agent that edits its own numbers can't fool it. The limits are checked with day D's close but filled at day D+1's open, so the real position can land a little above or below the limit.
+
+Baselines (buy-and-hold) run without the risk manager, so they stay a plain reference point.

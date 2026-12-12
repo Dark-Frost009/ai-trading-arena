@@ -19,7 +19,13 @@ A strategy is just a function:
     decide(history, wallet) -> {"action": "buy" | "sell" | "hold", "size": 0.0 to 1.0}
 "size" is a fraction: buy with size 0.5 spends half your cash,
 sell with size 0.5 sells half your BTC (measured when the order is filled).
+
+If a risk manager is given (arena/risk.py), every decision goes through it first,
+and only what it approves is traded.
 """
+
+import math
+import numbers
 
 from dataclasses import dataclass
 
@@ -40,7 +46,7 @@ class SeasonResult:
 
 def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
                starting_cash: float = DEFAULT_STARTING_CASH,
-               fee_rate: float = DEFAULT_FEE_RATE) -> SeasonResult:
+               fee_rate: float = DEFAULT_FEE_RATE, risk=None) -> SeasonResult:
     engine = ReplayEngine(prices)
     portfolio = Portfolio(starting_cash=starting_cash, fee_rate=fee_rate)
     rows = []
@@ -58,7 +64,13 @@ def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
         wallet = {"cash": float(portfolio.cash), "units": float(portfolio.units),
                   "price": close}
         decision = decide(engine.history(), wallet)
-        _check(decision)
+        if risk is not None:
+            # The risk manager gets its own copy of the wallet, so an agent that
+            # edited its copy cannot fool the referee.
+            real_wallet = {"cash": float(portfolio.cash), "units": float(portfolio.units),
+                           "price": close}
+            decision = risk.review(decision, real_wallet, date)
+        decision = normalize_decision(decision)  # without a risk manager, bad answers stop the season
 
         if engine.is_last_day():
             portfolio.sell_all(close, date)  # close out the season
@@ -72,14 +84,34 @@ def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
     return SeasonResult(name, pd.DataFrame(rows), portfolio)
 
 
-def _check(decision: dict) -> None:
-    """Refuse badly formed decisions right away, on the day they were made."""
+def normalize_decision(decision) -> dict:
+    """Turn an answer into a clean {"action", "size"} dict, or raise a clear ValueError.
+
+    AI models often answer with text, so we accept small differences:
+    "BUY" means "buy", and the text "0.5" means the number 0.5.
+    Anything we cannot read for sure (like "half" or 1.5) is refused.
+    """
+    if not isinstance(decision, dict):
+        raise ValueError(f"A decision must be a dict like {{'action': 'buy', 'size': 0.5}}, got {decision!r}")
     action = decision.get("action")
-    size = decision.get("size", 0.0)
+    if isinstance(action, str):
+        action = action.strip().lower()
     if action not in ACTIONS:
-        raise ValueError(f"Unknown action {action!r}; expected one of {ACTIONS}")
+        raise ValueError(f"Unknown action {decision.get('action')!r}; expected one of {ACTIONS}")
+
+    size = decision.get("size", 0.0)
+    if isinstance(size, bool):  # True/False are technically numbers in Python; refuse them
+        raise ValueError(f"Size must be a number between 0 and 1, got {size!r}")
+    if isinstance(size, str):
+        try:
+            size = float(size.strip())
+        except ValueError:
+            raise ValueError(f"Size must be a number between 0 and 1, got the text {size!r}") from None
+    if not isinstance(size, numbers.Real) or math.isnan(size):
+        raise ValueError(f"Size must be a number between 0 and 1, got {size!r}")
     if not 0 <= size <= 1:
         raise ValueError(f"Size must be between 0 and 1, got {size}")
+    return {"action": action, "size": float(size)}
 
 
 def _carry_out(decision: dict, portfolio: Portfolio, price: float, date) -> None:
