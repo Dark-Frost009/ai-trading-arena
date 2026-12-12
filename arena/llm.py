@@ -3,12 +3,18 @@
 Words used here:
 - "Token": the unit an LLM reads and writes, roughly 3-4 characters of English.
   You pay per token: input tokens (the prompt) and output tokens (the answer).
+- "Cache": a file that remembers every answer we already paid for. Asking the same
+  question again reads the file instead of calling the API, so a re-run costs $0
+  and gives exactly the same answers.
 
 The real client talks to Anthropic's API. Tests use FakeClient, which costs nothing.
 Fake money only: the LLM only suggests trades in a simulation; nothing here can trade.
 """
 
+import hashlib
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 MODEL = "claude-haiku-5-5"
 # US dollars per 1 million tokens for claude-haiku-5-5 (prompts up to 100K tokens),
@@ -81,12 +87,52 @@ class FakeClient:
 
 
 class LLMGateway:
-    """The only door to the LLM. Every agent call goes through `ask`."""
+    """The only door to the LLM: checks the cache first. Every agent call goes through `ask`.
 
-    def __init__(self, client):
+    Cached answers cost nothing, so re-running a season costs $0 and gives identical numbers.
+    """
+
+    def __init__(self, client, cache_path: Path):
         self.client = client
+        self.cache_path = Path(cache_path)
+        self.paid_calls = 0
+        self.cache_hits = 0
+        self.cost_this_run = 0.0
+        self._cache = _read_jsonl(self.cache_path)
+
+    @staticmethod
+    def key(agent: str, day, prompt: str) -> str:
+        """The cache key: a fingerprint of (agent, day, full prompt). Any change -> new key."""
+        return hashlib.sha256(f"{agent}|{day}|{prompt}".encode("utf-8")).hexdigest()
 
     def ask(self, agent: str, day, system: str, user: str) -> str:
-        return self.client.complete(system, user).text
+        prompt = system + "\n\n" + user
+        key = self.key(agent, day, prompt)
+        if key in self._cache:
+            self.cache_hits += 1
+            return self._cache[key]["response"]
+        self.paid_calls += 1
+        reply = self.client.complete(system, user)
+        entry = {"key": key, "agent": agent, "day": str(day), "response": reply.text,
+                 "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
+                 "cost_usd": cost_usd(reply.input_tokens, reply.output_tokens)}
+        self._cache[key] = entry
+        _append_jsonl(self.cache_path, entry)
+        self.cost_this_run += entry["cost_usd"]
+        return entry["response"]
 
 
+def _read_jsonl(path: Path) -> dict:
+    entries = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                entry = json.loads(line)
+                entries[entry["key"]] = entry
+    return entries
+
+
+def _append_jsonl(path: Path, entry: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")

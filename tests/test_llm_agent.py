@@ -1,6 +1,8 @@
 """Tests for the LLM traders. They use FakeClient, so they cost nothing and need no API key."""
 
 import json
+import tempfile
+from pathlib import Path
 
 import pytest
 
@@ -14,13 +16,18 @@ from tests.test_season import fingerprint
 WALLET = {"cash": 600.0, "units": 4.0, "price": 100.0}
 
 
+def gateway(client):
+    """A gateway with a fresh, empty cache file in a temporary folder."""
+    return LLMGateway(client, cache_path=Path(tempfile.mkdtemp()) / "cache.jsonl")
+
+
 def always(answer: dict):
     return FakeClient(lambda system, user: json.dumps(answer))
 
 
 def agent(name="llm_momentum", answer=None):
     answer = answer or {"action": "buy", "size": 0.5, "confidence": 0.7, "reason": "uptrend"}
-    return LLMAgent(name, LLMGateway(always(answer)))
+    return LLMAgent(name, gateway(always(answer)))
 
 
 # ---------- what the LLM is shown ----------
@@ -65,7 +72,7 @@ def test_prompt_is_identical_when_the_future_is_deleted():
 
     def run(p):
         prompts["run"] = []
-        bot = LLMAgent("llm_cautious", LLMGateway(FakeClient(recorder)))
+        bot = LLMAgent("llm_cautious", gateway(FakeClient(recorder)))
         run_season(p, bot, risk=RiskManager())
         return list(prompts["run"])
 
@@ -85,7 +92,7 @@ def test_good_json_becomes_a_decision():
 
 @pytest.mark.parametrize("text", ["I think you should buy!", "", "[1, 2]", '{"action": "moon"}'])
 def test_bad_answers_become_logged_holds(text):
-    bot = LLMAgent("llm_momentum", LLMGateway(FakeClient(lambda s, u: text)))
+    bot = LLMAgent("llm_momentum", gateway(FakeClient(lambda s, u: text)))
     result = run_season(make_prices([100] * 3), bot, risk=RiskManager())
     assert result.portfolio.trades == []
     assert result.decisions["risk_note"].str.startswith("bad answer").all()
@@ -109,11 +116,11 @@ def test_parse_answer_never_raises():
 
 
 def test_the_two_styles_are_different_and_unknown_names_are_refused():
-    m = LLMAgent("llm_momentum", LLMGateway(always({})))
-    c = LLMAgent("llm_cautious", LLMGateway(always({})))
+    m = LLMAgent("llm_momentum", gateway(always({})))
+    c = LLMAgent("llm_cautious", gateway(always({})))
     assert m.system != c.system and "momentum" in m.system and "cautious" in c.system
     with pytest.raises(ValueError):
-        LLMAgent("llm_yolo", LLMGateway(always({})))
+        LLMAgent("llm_yolo", gateway(always({})))
 
 
 def test_schema_and_cost():
