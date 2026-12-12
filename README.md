@@ -50,3 +50,7 @@ Data snapshot SHA-256: eadee21ab09622b2d83483126829931bec34e0759dea1d4fbbf930cf6
 Every change it makes is written to a log with the reason. The risk manager reads the real wallet, not the agent's copy, so an agent that edits its own numbers can't fool it. The limits are checked with day D's close but filled at day D+1's open, so the real position can land a little above or below the limit.
 
 Baselines (buy-and-hold) run without the risk manager, so they stay a plain reference point.
+
+## Step 5: the Momentum agent
+
+`arena/agents/momentum.py` follows the trend with one plain-code rule (no AI model yet, so it's free and gives the same result every run). It compares today's close with the average close of the last 20 days. Above the average and holding no BTC: buy. Below the average and holding BTC: sell everything. Otherwise: hold. It answers with action, size, confidence and a short reason, the same shape an AI agent will use later.
