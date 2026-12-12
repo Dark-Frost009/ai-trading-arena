@@ -58,3 +58,23 @@ Baselines (buy-and-hold) run without the risk manager, so they stay a plain refe
 ## Step 6: the Cautious agent
 
 `arena/agents/cautious.py` only holds BTC when the market is calm. It measures volatility (how wildly the price jumps day to day) as the standard deviation of the last 14 daily returns. Below 2%: buy with half the cash. Above 3%: sell everything. In between it holds, so it doesn't flip in and out when volatility wobbles around one number. These thresholds were picked before running the season, not tuned to the 2025 result.
+
+## Step 7: the first season (2025)
+
+```
+python -m evals.first_season
+```
+
+Each strategy starts with $10,000 of fake money on the same 365 days. The two agents play with the risk manager on. Buy-and-hold plays without it. The script saves the scores, each strategy's daily value and the risk manager's log in `evals/results/`.
+
+| Strategy | Final value | Return | Max drawdown | Sharpe | Trades | Fees |
+|---|---|---|---|---|---|---|
+| Buy-and-hold | $9,247.42 | -7.53% | 32.02% | 0.02 | 2 | $19.26 |
+| Momentum | $8,747.09 | -12.53% | 18.74% | -0.64 | 42 | $298.29 |
+| Cautious | $9,228.90 | -7.71% | 18.27% | -0.37 | 6 | $28.38 |
+
+**Neither agent beat buy-and-hold on return.** Momentum lost the most: the price kept crossing its 20-day average, so it traded 42 times and paid about $298 in fees. Cautious nearly matched buy-and-hold's return. Both agents had a much smaller worst fall (about 18-19% against 32%), because they were out of the market for part of the decline.
+
+The risk manager changed 21 decisions, all of them Momentum buys shrunk to the 75% position limit. The 20% loss limit never fired this season, because neither agent fell that far.
+
+Limits of this result: it is one year, one coin and one run. These are simple rule-based agents with no AI model yet, so every run gives the same numbers. It says nothing about future prices, and none of this is financial advice.

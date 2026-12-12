@@ -1,0 +1,4 @@
+strategy,start_value,final_value,total_return_%,max_drawdown_%,sharpe,num_trades,fees_paid
+buy-and-hold,10000.0,9247.42,-7.53,32.02,0.02,2,19.26
+momentum,10000.0,8747.09,-12.53,18.74,-0.64,42,298.29
+cautious,10000.0,9228.9,-7.71,18.27,-0.37,6,28.38
