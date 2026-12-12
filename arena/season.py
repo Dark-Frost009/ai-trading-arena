@@ -1,0 +1,115 @@
+"""The season runner: plays one strategy through the whole price history.
+
+Every trader (buy-and-hold now, AI agents later) plugs into this same loop.
+Timing rule ("next-day open"): the strategy decides after day D's close, and the
+trade happens at day D+1's open. That is how it would work in real life: you
+cannot see today's final price and still buy at exactly that price.
+
+Each day D the loop:
+1. fills yesterday's order (if any) at today's opening price
+2. shows the strategy today's history (from the replay engine, so never the future)
+3. asks it for a decision: buy, sell or hold, and how much
+4. writes down what the portfolio is worth at today's close
+
+On the last day there is no tomorrow, so the last decision cannot be filled.
+Instead the referee sells everything at the last close. That way every strategy
+pays its exit fee and ends with plain cash, which is fair.
+
+A strategy is just a function:
+    decide(history, wallet) -> {"action": "buy" | "sell" | "hold", "size": 0.0 to 1.0}
+"size" is a fraction: buy with size 0.5 spends half your cash,
+sell with size 0.5 sells half your BTC (measured when the order is filled).
+"""
+
+from dataclasses import dataclass
+
+import pandas as pd
+
+from arena.portfolio import DEFAULT_FEE_RATE, DEFAULT_STARTING_CASH, Portfolio
+from arena.replay import ReplayEngine
+
+ACTIONS = ("buy", "sell", "hold")
+
+
+@dataclass
+class SeasonResult:
+    name: str
+    equity: pd.DataFrame  # one row per day: date, close, value
+    portfolio: Portfolio  # final state, including the trade log and fees paid
+
+
+def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
+               starting_cash: float = DEFAULT_STARTING_CASH,
+               fee_rate: float = DEFAULT_FEE_RATE) -> SeasonResult:
+    engine = ReplayEngine(prices)
+    portfolio = Portfolio(starting_cash=starting_cash, fee_rate=fee_rate)
+    rows = []
+    pending = None  # the order decided yesterday, waiting for today's open
+
+    while True:
+        date = engine.current_date
+        if pending is not None:
+            _carry_out(pending, portfolio, engine.current_open, date)
+            pending = None
+
+        close = engine.current_close
+        # The strategy gets a copy of the past and a small summary of its wallet:
+        # three plain numbers, nothing else. It never touches the real portfolio.
+        wallet = {"cash": float(portfolio.cash), "units": float(portfolio.units),
+                  "price": close}
+        decision = decide(engine.history(), wallet)
+        _check(decision)
+
+        if engine.is_last_day():
+            portfolio.sell_all(close, date)  # close out the season
+            rows.append({"date": date, "close": close, "value": portfolio.value(close)})
+            break
+
+        pending = decision
+        rows.append({"date": date, "close": close, "value": portfolio.value(close)})
+        engine.advance()
+
+    return SeasonResult(name, pd.DataFrame(rows), portfolio)
+
+
+def _check(decision: dict) -> None:
+    """Refuse badly formed decisions right away, on the day they were made."""
+    action = decision.get("action")
+    size = decision.get("size", 0.0)
+    if action not in ACTIONS:
+        raise ValueError(f"Unknown action {action!r}; expected one of {ACTIONS}")
+    if not 0 <= size <= 1:
+        raise ValueError(f"Size must be between 0 and 1, got {size}")
+
+
+def _carry_out(decision: dict, portfolio: Portfolio, price: float, date) -> None:
+    """Trade at `price`. Asking for nothing, or for a trade with nothing to trade, is fine."""
+    action = decision["action"]
+    size = decision.get("size", 0.0)
+    if action == "buy" and size > 0 and portfolio.cash > 0:
+        portfolio.buy(price, spend=portfolio.cash * size, date=date)
+    elif action == "sell" and size > 0 and portfolio.units > 0:
+        portfolio.sell(price, units=portfolio.units * size, date=date)
+
+
+# ---------- baselines: simple strategies the AI agents must beat ----------
+
+def buy_and_hold(history: pd.DataFrame, wallet: dict) -> dict:
+    """Decide to put all the cash into BTC on day 1 (filled at day 2's open), then do nothing."""
+    if len(history) == 1:
+        return {"action": "buy", "size": 1.0}
+    return {"action": "hold", "size": 0.0}
+
+
+if __name__ == "__main__":
+    # Run buy-and-hold on the real prices and print the scorecard.
+    from arena.metrics import summarize
+    from arena.replay import load_prices
+
+    result = run_season(load_prices(), buy_and_hold, name="buy-and-hold")
+    eq = result.equity
+    print(f"Season: {eq['date'].iloc[0]} to {eq['date'].iloc[-1]} ({len(eq)} days)")
+    for key, value in summarize(result).items():
+        print(f"  {key:>16}: {value}")
+    for t in result.portfolio.trades:
+        print(f"  trade: {t.action} {t.units:.6f} BTC at {t.price:,.2f} on {t.date}, fee {t.fee:.2f}")

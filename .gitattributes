@@ -1,0 +1,4 @@
+# Keep the frozen data byte-for-byte identical on every computer.
+# Without this, git on Windows may change line endings and break the checksum.
+data/*.csv -text
+data/*.sha256 -text

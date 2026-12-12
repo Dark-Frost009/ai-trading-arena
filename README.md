@@ -1,0 +1,40 @@
+# AI Trading Arena
+
+An experiment where AI agents trade on historical crypto prices with fake money. Not financial advice, and no real trades are ever placed.
+
+## Setup
+
+```
+python -m venv .venv
+.venv\Scripts\activate        # on Windows
+pip install -r requirements.txt
+python -m arena.prices build  # checks the frozen data file, then loads it into data/prices.duckdb
+python -m pytest              # runs the tests (no internet needed)
+```
+
+## Step 1: one frozen year of daily BTC prices
+
+The season is fixed to **2025-01-01 to 2025-12-31** (365 days of BTC/USDT daily prices). The data was downloaded once from Binance's free public market-data API (`data-api.binance.vision`, no account or key) and saved as `data/btc_daily_2025.csv`, which is kept in git.
+
+Its SHA-256 checksum is stored in `data/btc_daily_2025.csv.sha256`. `python -m arena.prices build` and the tests refuse to run if the file no longer matches that checksum, so the numbers below can't change without anyone noticing. `arena/validate.py` also stops with an error on missing days, repeated days, zero, negative or blank prices, or highs and lows that don't make sense.
+
+The one-time download command was `python -m arena.prices download`. It will not overwrite an existing snapshot.
+
+## Step 2: the replay engine (no lookahead)
+
+`arena/replay.py` plays the price history back one day at a time. On day D it only hands out rows up to and including day D, and only the plain columns date, open, high, low, close and volume.
+
+The main lookahead test is a "truncation test" (`tests/test_replay.py` and `tests/test_season.py`): whatever a strategy is shown on day D, and whatever it decides, must be exactly the same when every day after D is deleted from the data. If any future information leaked in, the two runs would differ. To check the tests themselves, I broke the code on purpose in 11 different ways (showing tomorrow's row, adding a future column, leaking the full table through the wallet, filling trades at the wrong price, and so on), and every one of them made at least one test fail.
+
+## Step 3: fake-money portfolio, buy-and-hold and the scorecard
+
+- `arena/portfolio.py` holds fake cash and BTC, charges a 0.1% fee per trade, and refuses impossible trades (spending cash you don't have, selling BTC you don't own).
+- `arena/season.py` plays one strategy through the season. Timing rule: a strategy decides after seeing day D's close, and its trade is filled at day D+1's open. A decision made on the last day can't be filled, so on the last day everything is sold at the closing price, and every strategy pays its exit fee.
+- `arena/metrics.py` computes total return, max drawdown, Sharpe ratio (risk-free rate taken as 0, scaled by sqrt(365)), number of trades and fees paid.
+
+```
+python -m arena.season        # runs buy-and-hold on data/prices.duckdb
+```
+
+Buy-and-hold result on 2025-01-01 to 2025-12-31 (365 days, $10,000 fake start, bought at the 2025-01-02 open): final value $9,247.42, total return -7.53%, max drawdown 32.02%, Sharpe 0.02, 2 trades, $19.26 in fees. This is the number the agents have to beat.
+Data snapshot SHA-256: eadee21ab09622b2d83483126829931bec34e0759dea1d4fbbf930cf6c7b3c20

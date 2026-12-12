@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# DuckDB files are rebuilt from the frozen CSV with: python -m arena.prices build
+data/*.duckdb
+data/*.duckdb.wal
+
+# Secrets (API keys come later; never commit them)
+.env
+.env.*
+
+# Editors and leftovers
+.vscode/
+.idea/
+*.bak
