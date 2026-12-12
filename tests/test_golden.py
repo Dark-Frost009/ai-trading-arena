@@ -29,7 +29,7 @@ def season():
 
 
 def test_real_2025_scores_have_not_changed(season):
-    scores, _, _ = season
+    scores, _, _, _ = season
     for name, expected in GOLDEN_SCORES.items():
         row = scores[scores["strategy"] == name].iloc[0]
         for key, value in expected.items():
@@ -37,7 +37,7 @@ def test_real_2025_scores_have_not_changed(season):
 
 
 def test_real_2025_risk_log_has_not_changed(season):
-    _, _, risk_log = season
+    _, _, risk_log, _ = season
     assert len(risk_log) == 21
     assert set(risk_log["strategy"]) == {"momentum"}
     assert risk_log["reason"].str.startswith("position limit").all()

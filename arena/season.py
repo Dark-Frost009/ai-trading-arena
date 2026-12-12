@@ -42,6 +42,7 @@ class SeasonResult:
     name: str
     equity: pd.DataFrame  # one row per day: date, close, value
     portfolio: Portfolio  # final state, including the trade log and fees paid
+    decisions: pd.DataFrame  # one row per day: what the agent asked for and what was approved
 
 
 def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
@@ -49,7 +50,7 @@ def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
                fee_rate: float = DEFAULT_FEE_RATE, risk=None) -> SeasonResult:
     engine = ReplayEngine(prices)
     portfolio = Portfolio(starting_cash=starting_cash, fee_rate=fee_rate)
-    rows = []
+    rows, decisions = [], []
     pending = None  # the order decided yesterday, waiting for today's open
 
     while True:
@@ -63,14 +64,23 @@ def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
         # three plain numbers, nothing else. It never touches the real portfolio.
         wallet = {"cash": float(portfolio.cash), "units": float(portfolio.units),
                   "price": close}
-        decision = decide(engine.history(), wallet)
+        try:
+            asked = decide(engine.history(), wallet)
+        except Exception as err:  # one broken day must not end the whole season
+            asked = {"action": "hold", "size": 0.0,
+                     "reason": f"agent crashed: {type(err).__name__}: {err}"}
+        decision, risk_note = asked, ""
         if risk is not None:
             # The risk manager gets its own copy of the wallet, so an agent that
             # edited its copy cannot fool the referee.
             real_wallet = {"cash": float(portfolio.cash), "units": float(portfolio.units),
                            "price": close}
-            decision = risk.review(decision, real_wallet, date)
+            notes_before = len(risk.log)
+            decision = risk.review(asked, real_wallet, date)
+            if len(risk.log) > notes_before:
+                risk_note = risk.log[-1].reason
         decision = normalize_decision(decision)  # without a risk manager, bad answers stop the season
+        decisions.append(_decision_row(date, asked, decision, risk_note))
 
         if engine.is_last_day():
             portfolio.sell_all(close, date)  # close out the season
@@ -81,7 +91,17 @@ def run_season(prices: pd.DataFrame, decide, name: str = "strategy",
         rows.append({"date": date, "close": close, "value": portfolio.value(close)})
         engine.advance()
 
-    return SeasonResult(name, pd.DataFrame(rows), portfolio)
+    return SeasonResult(name, pd.DataFrame(rows), portfolio, pd.DataFrame(decisions))
+
+
+def _decision_row(date, asked, approved: dict, risk_note: str) -> dict:
+    """One line of the decision log. `asked` is kept as text, exactly as the agent gave it."""
+    asked_dict = asked if isinstance(asked, dict) else {}
+    return {"date": date,
+            "asked_action": asked_dict.get("action"), "asked_size": asked_dict.get("size"),
+            "confidence": asked_dict.get("confidence"), "reason": asked_dict.get("reason"),
+            "approved_action": approved["action"], "approved_size": approved["size"],
+            "risk_note": risk_note, "raw_answer": repr(asked)[:1000]}
 
 
 def normalize_decision(decision) -> dict:
@@ -99,6 +119,8 @@ def normalize_decision(decision) -> dict:
     if action not in ACTIONS:
         raise ValueError(f"Unknown action {decision.get('action')!r}; expected one of {ACTIONS}")
 
+    if action in ("buy", "sell") and "size" not in decision:
+        raise ValueError(f"A {action} needs a size between 0 and 1, but none was given")
     size = decision.get("size", 0.0)
     if isinstance(size, bool):  # True/False are technically numbers in Python; refuse them
         raise ValueError(f"Size must be a number between 0 and 1, got {size!r}")
@@ -111,7 +133,25 @@ def normalize_decision(decision) -> dict:
         raise ValueError(f"Size must be a number between 0 and 1, got {size!r}")
     if not 0 <= size <= 1:
         raise ValueError(f"Size must be between 0 and 1, got {size}")
-    return {"action": action, "size": float(size)}
+
+    clean = {"action": action, "size": float(size)}
+    if decision.get("confidence") is not None:
+        clean["confidence"] = _number_0_to_1(decision["confidence"], "Confidence")
+    if decision.get("reason") is not None:
+        clean["reason"] = str(decision["reason"])[:500]  # keep log lines a sensible length
+    return clean
+
+
+def _number_0_to_1(value, name: str) -> float:
+    if isinstance(value, str):
+        try:
+            value = float(value.strip())
+        except ValueError:
+            raise ValueError(f"{name} must be a number between 0 and 1, got the text {value!r}") from None
+    if isinstance(value, bool) or not isinstance(value, numbers.Real) or math.isnan(value) \
+            or not 0 <= value <= 1:
+        raise ValueError(f"{name} must be a number between 0 and 1, got {value!r}")
+    return float(value)
 
 
 def _carry_out(decision: dict, portfolio: Portfolio, price: float, date) -> None:

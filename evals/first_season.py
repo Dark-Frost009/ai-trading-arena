@@ -7,6 +7,7 @@ It prints a scorecard and saves three files in evals/results/:
 - season_2025_scores.csv   one row per strategy (return, drawdown, Sharpe, trades, fees)
 - season_2025_equity.csv   each strategy's portfolio value on every day
 - season_2025_risk_log.csv every time the risk manager changed an agent's decision, and why
+- season_2025_decisions.csv every decision on every day: action, size, confidence, reason
 
 The agents (Momentum, Cautious) play with the risk manager on. Buy-and-hold plays
 without it, so it stays a plain reference point. Everything here is plain code:
@@ -35,28 +36,31 @@ LINEUP = [
 
 
 def play_season(prices: pd.DataFrame):
-    """Run every strategy in LINEUP. Returns (scores, equity, risk_log) as tables."""
-    scores, equity, risk_rows = [], [], []
+    """Run every strategy in LINEUP. Returns (scores, equity, risk_log, decisions) as tables."""
+    scores, equity, risk_rows, decisions = [], [], [], []
     for name, strategy, use_risk in LINEUP:
         risk = RiskManager() if use_risk else None
         result = run_season(prices, strategy, name=name, risk=risk)
         scores.append(summarize(result))
         equity.append(result.equity.assign(strategy=name))
+        decisions.append(result.decisions.assign(strategy=name))
         for note in (risk.log if risk else []):
             risk_rows.append({"strategy": name, "date": note.date, "asked": str(note.asked),
                               "approved": str(note.approved), "reason": note.reason})
     risk_log = pd.DataFrame(risk_rows, columns=["strategy", "date", "asked", "approved", "reason"])
-    return pd.DataFrame(scores), pd.concat(equity, ignore_index=True), risk_log
+    return (pd.DataFrame(scores), pd.concat(equity, ignore_index=True), risk_log,
+            pd.concat(decisions, ignore_index=True))
 
 
 def main():
     prices = load_verified_prices()  # stops if prices.duckdb was edited
-    scores, equity, risk_log = play_season(prices)
+    scores, equity, risk_log, decisions = play_season(prices)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     scores.to_csv(RESULTS_DIR / "season_2025_scores.csv", index=False)
     equity.to_csv(RESULTS_DIR / "season_2025_equity.csv", index=False)
     risk_log.to_csv(RESULTS_DIR / "season_2025_risk_log.csv", index=False)
+    decisions.to_csv(RESULTS_DIR / "season_2025_decisions.csv", index=False)
 
     first, last = (pd.Timestamp(prices["date"].iloc[i]).date() for i in (0, -1))
     print(f"Season {first} to {last} ({len(prices)} days), $10,000 fake money each.\n")
