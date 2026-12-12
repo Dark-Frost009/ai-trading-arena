@@ -45,7 +45,7 @@ Data snapshot SHA-256: eadee21ab09622b2d83483126829931bec34e0759dea1d4fbbf930cf6
 
 1. **Bad answer means hold.** If an agent's answer can't be read (an unknown action, a size like "lots" or 1.5), nothing is traded that day and the season carries on. Small differences are accepted: "BUY" means buy, and the text "0.5" means 0.5.
 2. **Position limit.** After a buy, BTC can be at most 75% of the portfolio's value. A bigger buy is made smaller.
-3. **Loss limit.** If the portfolio falls 20% below its best value so far, the risk manager sells everything and blocks buying for 7 days.
+3. **Loss limit.** If the portfolio falls 20% below its best value so far, the risk manager sells everything and blocks buying for 7 days, counting the day of the sell. In practice that means 6 more days on which buys are refused.
 
 Every change it makes is written to a log with the reason. The risk manager reads the real wallet, not the agent's copy, so an agent that edits its own numbers can't fool it. The limits are checked with day D's close but filled at day D+1's open, so the real position can land a little above or below the limit.
 
@@ -73,8 +73,12 @@ Each strategy starts with $10,000 of fake money on the same 365 days. The two ag
 | Momentum | $8,747.09 | -12.53% | 18.74% | -0.64 | 42 | $298.29 |
 | Cautious | $9,228.90 | -7.71% | 18.27% | -0.37 | 6 | $28.38 |
 
-**Neither agent beat buy-and-hold on return.** Momentum lost the most: the price kept crossing its 20-day average, so it traded 42 times and paid about $298 in fees. Cautious nearly matched buy-and-hold's return. Both agents had a much smaller worst fall (about 18-19% against 32%), because they were out of the market for part of the decline.
+**Neither agent beat buy-and-hold on return.** Momentum lost the most: the price kept crossing its 20-day average, so it traded 42 times and paid about $298 in fees. Cautious nearly matched buy-and-hold's return.
 
-The risk manager changed 21 decisions, all of them Momentum buys shrunk to the 75% position limit. The 20% loss limit never fired this season, because neither agent fell that far.
+Both agents had a smaller worst fall than buy-and-hold (about 18-19% against 32%), but for different reasons:
+- **Cautious** was never more than about 57% in BTC, because it only ever buys with half its cash. From 28 April to 31 December it stayed about half invested the whole time, including through the October to December fall. Its smaller drawdown comes mostly from that half size, not from stepping out of the market.
+- **Momentum** was in and out: it held BTC on 156 of the 365 days. The 75% position limit also helped it. Without the risk manager it would have lost 17.27% (max drawdown 24.29%) instead of 12.53%.
+
+The risk manager changed 21 decisions, all of them Momentum buys shrunk to the 75% position limit. The 20% loss limit never fired this season, because neither agent fell that far. Because the limit is checked at day D's close and the trade fills at the next day's open, Momentum's BTC share once reached 80%, a little above the 75% limit.
 
 Limits of this result: it is one year, one coin and one run. These are simple rule-based agents with no AI model yet, so every run gives the same numbers. It says nothing about future prices, and none of this is financial advice.
