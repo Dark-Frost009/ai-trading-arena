@@ -109,5 +109,6 @@ Cost and safety controls (`arena/llm.py`):
 - **Hard call cap.** At most 800 paid calls per run (a full season needs 730). Hitting the cap stops the season with an error, instead of turning the rest into silent holds.
 - **Spend gate.** `python -m evals.first_season --llm` refuses to make any paid call. Paid calls need `--confirm-spend` on the command line.
 - **Bad answers.** Unreadable JSON, a refusal, or an answer outside the rules becomes a logged hold.
+- **Service failures stop the run.** If the API itself fails (bad key, no internet, rate limit), the season stops with an error instead of logging holds, so a broken run can't pass for an agent that chose to sit still. Re-running picks up from the cache for free.
 
 To see the exact prompt for a day without calling the API: `python -m evals.llm_preview llm_momentum 2025-06-15`.

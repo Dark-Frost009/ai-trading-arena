@@ -92,3 +92,23 @@ def test_real_client_sends_a_cheap_schema_checked_request(monkeypatch):
     assert sent["output_config"]["effort"] == "low"
     assert sent["max_tokens"] <= 400
     assert "temperature" not in sent   # current models reject sampling settings
+
+
+def test_an_api_failure_stops_the_season_instead_of_becoming_a_hold(monkeypatch, tmp_path):
+    """Bad key, no internet or a rate limit must never look like an agent that chose to hold."""
+    import types
+
+    import anthropic
+    import httpx2
+
+    from arena.llm import AnthropicClient, LLMServiceFailed
+
+    class BrokenMessages:
+        def create(self, **kwargs):
+            raise anthropic.APIConnectionError(request=httpx2.Request("POST", "https://example.invalid"))
+
+    monkeypatch.setattr(anthropic, "Anthropic", lambda: types.SimpleNamespace(messages=BrokenMessages()))
+    gateway = gw(tmp_path, AnthropicClient())
+    with pytest.raises(LLMServiceFailed):
+        run_season(PRICES, LLMAgent("llm_momentum", gateway), risk=RiskManager())
+    assert gateway.paid_calls == 0

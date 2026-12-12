@@ -69,6 +69,14 @@ class SpendNotApproved(StopSeason):
     pass
 
 
+class LLMServiceFailed(StopSeason):
+    """The API itself failed (bad key, no internet, rate limit, server error).
+
+    This must stop the season. If it became a "hold", a season full of errors could
+    look like a real result where the agent just sat still. Re-running resumes for
+    free from the cache, because every answer received so far was saved."""
+
+
 class NoSpendClient:
     """Used when spending was not approved: any call that isn't in the cache stops the season."""
 
@@ -87,16 +95,21 @@ class AnthropicClient:
         self._client = anthropic.Anthropic()
 
     def complete(self, system: str, user: str) -> Reply:
-        response = self._client.messages.create(
-            model=self.model,
-            max_tokens=400,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-            # A short, simple decision: no extended thinking, lowest effort, cheapest.
-            thinking={"type": "disabled"},
-            output_config={"effort": "low",
-                           "format": {"type": "json_schema", "schema": DECISION_SCHEMA}},
-        )
+        import anthropic
+
+        try:
+            response = self._client.messages.create(
+                model=self.model,
+                max_tokens=400,
+                system=system,
+                messages=[{"role": "user", "content": user}],
+                # A short, simple decision: no extended thinking, lowest effort, cheapest.
+                thinking={"type": "disabled"},
+                output_config={"effort": "low",
+                               "format": {"type": "json_schema", "schema": DECISION_SCHEMA}},
+            )
+        except anthropic.APIError as err:  # the SDK has already retried twice by now
+            raise LLMServiceFailed(f"LLM service failed: {type(err).__name__}: {err}") from err
         if response.stop_reason == "refusal":
             text = ""  # becomes a logged "hold" through the risk manager
         else:
