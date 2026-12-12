@@ -13,6 +13,7 @@ Fake money only: the LLM only suggests trades in a simulation; nothing here can 
 
 import hashlib
 import json
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -87,14 +88,17 @@ class FakeClient:
 
 
 class LLMGateway:
-    """The only door to the LLM: checks the cache first. Every agent call goes through `ask`.
+    """The only door to the LLM: checks the cache, logs everything.
 
-    Cached answers cost nothing, so re-running a season costs $0 and gives identical numbers.
+    Every agent call goes through `ask`. Cached answers cost nothing, so re-running a
+    season costs $0 and gives identical numbers. Every call, cached or not, is written
+    to the log with its prompt, answer, token counts, cost and time taken.
     """
 
-    def __init__(self, client, cache_path: Path):
+    def __init__(self, client, cache_path: Path, log_path: Path):
         self.client = client
         self.cache_path = Path(cache_path)
+        self.log_path = Path(log_path)
         self.paid_calls = 0
         self.cache_hits = 0
         self.cost_this_run = 0.0
@@ -108,17 +112,28 @@ class LLMGateway:
     def ask(self, agent: str, day, system: str, user: str) -> str:
         prompt = system + "\n\n" + user
         key = self.key(agent, day, prompt)
-        if key in self._cache:
+        cached = key in self._cache
+        started = time.perf_counter()
+        if cached:
+            entry = self._cache[key]
             self.cache_hits += 1
-            return self._cache[key]["response"]
-        self.paid_calls += 1
-        reply = self.client.complete(system, user)
-        entry = {"key": key, "agent": agent, "day": str(day), "response": reply.text,
-                 "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
-                 "cost_usd": cost_usd(reply.input_tokens, reply.output_tokens)}
-        self._cache[key] = entry
-        _append_jsonl(self.cache_path, entry)
-        self.cost_this_run += entry["cost_usd"]
+        else:
+            self.paid_calls += 1
+            reply = self.client.complete(system, user)
+            entry = {"key": key, "agent": agent, "day": str(day), "response": reply.text,
+                     "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
+                     "cost_usd": cost_usd(reply.input_tokens, reply.output_tokens)}
+            self._cache[key] = entry
+            _append_jsonl(self.cache_path, entry)
+            self.cost_this_run += entry["cost_usd"]
+        _append_jsonl(self.log_path, {
+            "agent": agent, "day": str(day), "cached": cached,
+            "seconds": round(time.perf_counter() - started, 3),
+            "input_tokens": entry["input_tokens"], "output_tokens": entry["output_tokens"],
+            "cost_usd": 0.0 if cached else entry["cost_usd"],
+            "original_cost_usd": entry["cost_usd"],
+            "system": system, "user": user, "response": entry["response"],
+        })
         return entry["response"]
 
 

@@ -18,7 +18,8 @@ WALLET = {"cash": 600.0, "units": 4.0, "price": 100.0}
 
 def gateway(client):
     """A gateway with a fresh, empty cache file in a temporary folder."""
-    return LLMGateway(client, cache_path=Path(tempfile.mkdtemp()) / "cache.jsonl")
+    folder = Path(tempfile.mkdtemp())
+    return LLMGateway(client, cache_path=folder / "cache.jsonl", log_path=folder / "calls.jsonl")
 
 
 def always(answer: dict):

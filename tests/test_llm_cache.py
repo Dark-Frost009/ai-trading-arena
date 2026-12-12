@@ -24,7 +24,7 @@ def changing_client():
 
 
 def play(cache_path, client):
-    gw = LLMGateway(client, cache_path=cache_path)
+    gw = LLMGateway(client, cache_path=cache_path, log_path=cache_path.with_name("calls.jsonl"))
     result = run_season(PRICES, LLMAgent("llm_momentum", gw), risk=RiskManager())
     return result, gw
 
@@ -52,7 +52,7 @@ def test_cache_key_changes_with_agent_day_or_prompt():
 def test_changing_the_prompt_means_new_calls(tmp_path):
     cache = tmp_path / "cache.jsonl"
     play(cache, changing_client())
-    gw = LLMGateway(changing_client(), cache_path=cache)
+    gw = LLMGateway(changing_client(), cache_path=cache, log_path=cache.with_name("calls.jsonl"))
     bot = LLMAgent("llm_momentum", gw)
     bot.system += " Be brief."   # a different prompt must not reuse old answers
     run_season(PRICES, bot, risk=RiskManager())
