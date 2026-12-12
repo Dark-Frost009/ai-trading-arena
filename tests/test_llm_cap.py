@@ -112,3 +112,21 @@ def test_an_api_failure_stops_the_season_instead_of_becoming_a_hold(monkeypatch,
     with pytest.raises(LLMServiceFailed):
         run_season(PRICES, LLMAgent("llm_momentum", gateway), risk=RiskManager())
     assert gateway.paid_calls == 0
+
+
+def test_a_missing_api_key_stops_the_season_too(monkeypatch, tmp_path):
+    """With no key, the SDK raises a TypeError, not an APIError. It must still stop the run."""
+    import types
+
+    import anthropic
+
+    from arena.llm import AnthropicClient, LLMServiceFailed
+
+    class NoKeyMessages:
+        def create(self, **kwargs):
+            raise TypeError("Could not resolve authentication method")
+
+    monkeypatch.setattr(anthropic, "Anthropic", lambda: types.SimpleNamespace(messages=NoKeyMessages()))
+    gateway = gw(tmp_path, AnthropicClient())
+    with pytest.raises(LLMServiceFailed):
+        run_season(PRICES, LLMAgent("llm_cautious", gateway), risk=RiskManager())

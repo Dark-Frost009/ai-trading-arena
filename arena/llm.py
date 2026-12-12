@@ -95,8 +95,6 @@ class AnthropicClient:
         self._client = anthropic.Anthropic()
 
     def complete(self, system: str, user: str) -> Reply:
-        import anthropic
-
         try:
             response = self._client.messages.create(
                 model=self.model,
@@ -108,7 +106,7 @@ class AnthropicClient:
                 output_config={"effort": "low",
                                "format": {"type": "json_schema", "schema": DECISION_SCHEMA}},
             )
-        except anthropic.APIError as err:  # the SDK has already retried twice by now
+        except Exception as err:  # API errors (already retried twice by the SDK), a missing key, anything
             raise LLMServiceFailed(f"LLM service failed: {type(err).__name__}: {err}") from err
         if response.stop_reason == "refusal":
             text = ""  # becomes a logged "hold" through the risk manager
