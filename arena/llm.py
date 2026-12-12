@@ -3,6 +3,8 @@
 Words used here:
 - "Token": the unit an LLM reads and writes, roughly 3-4 characters of English.
   You pay per token: input tokens (the prompt) and output tokens (the answer).
+- "Call cap": a hard limit on how many paid calls one run may make. When it is hit,
+  the season stops with an error instead of quietly spending more.
 - "Cache": a file that remembers every answer we already paid for. Asking the same
   question again reads the file instead of calling the API, so a re-run costs $0
   and gives exactly the same answers.
@@ -16,6 +18,8 @@ import json
 import time
 from dataclasses import dataclass
 from pathlib import Path
+
+from arena.season import StopSeason
 
 MODEL = "claude-haiku-5-5"
 # US dollars per 1 million tokens for claude-haiku-5-5 (prompts up to 100K tokens),
@@ -41,11 +45,36 @@ def cost_usd(input_tokens: int, output_tokens: int) -> float:
     return (input_tokens * PRICE_PER_MTOK["input"] + output_tokens * PRICE_PER_MTOK["output"]) / 1e6
 
 
+# Hard cap on paid (not cached) LLM calls in one run. A full season with both LLM
+# agents needs 2 x 365 = 730 calls, so 800 leaves a little room and no more.
+MAX_CALLS_PER_RUN = 800
+
+
+def estimate_cost(calls: int, input_tokens_per_call: int, output_tokens_per_call: int) -> float:
+    return calls * cost_usd(input_tokens_per_call, output_tokens_per_call)
+
+
 @dataclass
 class Reply:
     text: str
     input_tokens: int
     output_tokens: int
+
+
+class CallCapReached(StopSeason):
+    pass
+
+
+class SpendNotApproved(StopSeason):
+    pass
+
+
+class NoSpendClient:
+    """Used when spending was not approved: any call that isn't in the cache stops the season."""
+
+    def complete(self, system: str, user: str) -> Reply:
+        raise SpendNotApproved("This run needs paid LLM calls that are not in the cache. "
+                               "Check the cost estimate, then re-run with --confirm-spend.")
 
 
 class AnthropicClient:
@@ -88,15 +117,17 @@ class FakeClient:
 
 
 class LLMGateway:
-    """The only door to the LLM: checks the cache, logs everything.
+    """The only door to the LLM: checks the cache, enforces the call cap, logs everything.
 
     Every agent call goes through `ask`. Cached answers cost nothing, so re-running a
     season costs $0 and gives identical numbers. Every call, cached or not, is written
     to the log with its prompt, answer, token counts, cost and time taken.
     """
 
-    def __init__(self, client, cache_path: Path, log_path: Path):
+    def __init__(self, client, cache_path: Path, log_path: Path,
+                 max_calls: int = MAX_CALLS_PER_RUN):
         self.client = client
+        self.max_calls = max_calls
         self.cache_path = Path(cache_path)
         self.log_path = Path(log_path)
         self.paid_calls = 0
@@ -118,8 +149,10 @@ class LLMGateway:
             entry = self._cache[key]
             self.cache_hits += 1
         else:
-            self.paid_calls += 1
+            if self.paid_calls >= self.max_calls:
+                raise CallCapReached(f"Call cap of {self.max_calls} paid LLM calls reached; season stopped.")
             reply = self.client.complete(system, user)
+            self.paid_calls += 1
             entry = {"key": key, "agent": agent, "day": str(day), "response": reply.text,
                      "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
                      "cost_usd": cost_usd(reply.input_tokens, reply.output_tokens)}

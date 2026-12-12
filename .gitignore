@@ -16,3 +16,6 @@ data/*.duckdb.wal
 .vscode/
 .idea/
 *.bak
+
+# LLM call log (prompts and answers for one run); the cache in evals/llm_cache/ is kept
+evals/results/llm_calls.jsonl

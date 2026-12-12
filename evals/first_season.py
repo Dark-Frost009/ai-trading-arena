@@ -1,7 +1,12 @@
 """The first season: every strategy plays 2025 with the same $10,000 of fake money.
 
 Run it with:
-    python -m evals.first_season
+    python -m evals.first_season                       # free: baselines and rule agents only
+    python -m evals.first_season --llm                 # adds the two LLM agents, cache only
+    python -m evals.first_season --llm --confirm-spend # allows paid LLM calls (see the estimate)
+
+With --llm but without --confirm-spend, any LLM answer that is not already in the cache
+stops the run before anything is spent. Once every answer is cached, re-runs are free.
 
 It prints a scorecard and saves three files in evals/results/:
 - season_2025_scores.csv   one row per strategy (return, drawdown, Sharpe, trades, fees)
@@ -15,8 +20,11 @@ and the printout shows the range from its worst to its best seed.
 
 The agents and the random trader play under the risk manager. Buy-and-hold plays
 with NoLimits, so it stays a plain reference point. Everything here is plain code:
-no AI model is called, so running it costs nothing and gives the same numbers every time.
+without --llm no AI model is called, so it costs nothing and gives the same numbers every time.
 """
+
+import argparse
+import json
 
 from pathlib import Path
 
@@ -25,12 +33,20 @@ import pandas as pd
 from arena.agents.rule_cautious import rule_cautious
 from arena.agents.rule_momentum import rule_momentum
 from arena.agents.random_trader import SEEDS, make_random_trader
+from arena.agents.llm_agent import LLMAgent
+from arena import llm
 from arena.metrics import summarize
 from arena.prices import load_verified_prices
 from arena.risk import NoLimits, RiskManager
 from arena.season import buy_and_hold, run_season
 
 RESULTS_DIR = Path("evals/results")
+LLM_CACHE = Path("evals/llm_cache/llm_answers.jsonl")   # kept in git, so anyone can re-run for $0
+LLM_LOG = RESULTS_DIR / "llm_calls.jsonl"
+
+# For the cost estimate: a typical call and a worst case (long prompt, longest allowed answer).
+TYPICAL_TOKENS = (900, 60)    # (input, output) per call
+WORST_TOKENS = (1500, 400)
 
 # (name, strategy, referee). A fresh referee is made for every run.
 LINEUP = [
@@ -58,13 +74,13 @@ def random_summary(per_seed: pd.DataFrame) -> dict:
     return row
 
 
-def play_season(prices: pd.DataFrame, seeds=SEEDS):
+def play_season(prices: pd.DataFrame, seeds=SEEDS, extra_lineup=()):
     """Run every strategy in LINEUP plus the random trader.
 
     Returns (scores, equity, risk_log, decisions, random_per_seed) as tables.
     """
     scores, equity, risk_rows, decisions = [], [], [], []
-    for name, strategy, referee in LINEUP:
+    for name, strategy, referee in list(LINEUP) + list(extra_lineup):
         risk = referee()
         result = run_season(prices, strategy, name=name, risk=risk)
         scores.append(summarize(result))
@@ -80,9 +96,47 @@ def play_season(prices: pd.DataFrame, seeds=SEEDS):
             pd.concat(decisions, ignore_index=True), per_seed)
 
 
+def llm_lineup(gateway):
+    """The two LLM agents, sharing one gateway (one cache, one log, one call cap)."""
+    return [(name, LLMAgent(name, gateway), RiskManager) for name in ("llm_momentum", "llm_cautious")]
+
+
+def print_estimate(days: int):
+    calls = 2 * days
+    typical = llm.estimate_cost(calls, *TYPICAL_TOKENS)
+    worst = llm.estimate_cost(min(calls, llm.MAX_CALLS_PER_RUN), *WORST_TOKENS)
+    capped = llm.estimate_cost(llm.MAX_CALLS_PER_RUN, *WORST_TOKENS)
+    print(f"LLM cost estimate ({llm.MODEL}, ${llm.PRICE_PER_MTOK['input']}/M input, "
+          f"${llm.PRICE_PER_MTOK['output']}/M output tokens):")
+    print(f"  {calls} calls if nothing is cached. Typical about ${typical:.2f}, worst case about ${worst:.2f}.")
+    print(f"  Hard cap: {llm.MAX_CALLS_PER_RUN} paid calls per run, so at most about ${capped:.2f}.")
+    print("  Cached answers cost $0.\n")
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Play the 2025 season with fake money.")
+    parser.add_argument("--llm", action="store_true", help="add the two LLM agents")
+    parser.add_argument("--confirm-spend", action="store_true",
+                        help="allow paid LLM calls for answers that are not cached yet")
+    args = parser.parse_args()
+
     prices = load_verified_prices()  # stops if prices.duckdb was edited
-    scores, equity, risk_log, decisions, per_seed = play_season(prices)
+    extra, gateway = [], None
+    if args.llm:
+        print_estimate(len(prices))
+        client = llm.AnthropicClient() if args.confirm_spend else llm.NoSpendClient()
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        LLM_LOG.unlink(missing_ok=True)  # the log describes this run only
+        gateway = llm.LLMGateway(client, cache_path=LLM_CACHE, log_path=LLM_LOG)
+        extra = llm_lineup(gateway)
+
+    try:
+        scores, equity, risk_log, decisions, per_seed = play_season(prices, extra_lineup=extra)
+    except llm.StopSeason as err:
+        print(f"Season stopped: {err}")
+        if gateway is not None:
+            print(f"Paid calls this run: {gateway.paid_calls}, cost this run: ${gateway.cost_this_run:.4f}")
+        raise SystemExit(1)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     scores.to_csv(RESULTS_DIR / "season_2025_scores.csv", index=False)
@@ -99,13 +153,30 @@ def main():
     r = per_seed["total_return_%"]
     print(f"Random trader over {len(per_seed)} seeds: return from {r.min()}% to {r.max()}%, "
           f"average {round(r.mean(), 2)}%. {int((r > baseline).sum())} of {len(r)} seeds beat buy-and-hold.")
-    for _, row in scores[scores["strategy"].isin([n for n, _, _ in LINEUP if n != "buy-and-hold"])].iterrows():
+    agent_names = [n for n, _, _ in list(LINEUP) + extra if n != "buy-and-hold"]
+    for _, row in scores[scores["strategy"].isin(agent_names)].iterrows():
         verdict = "beat" if row["total_return_%"] > baseline else "did NOT beat"
         print(f"{row['strategy']} {verdict} buy-and-hold on return "
               f"({row['total_return_%']}% vs {baseline}%).")
     print(f"\nRisk manager changed {len(risk_log)} agent decisions "
-          f"({risk_log['reason'].str.split(':').str[0].value_counts().to_dict()}). "
-          f"Files saved in {RESULTS_DIR}/")
+          f"({risk_log['reason'].str.split(':').str[0].value_counts().to_dict()}).")
+
+    if gateway is not None:
+        calls = [json.loads(line) for line in LLM_LOG.read_text(encoding="utf-8").splitlines()]
+        summary = {
+            "model": llm.MODEL,
+            "calls": len(calls),
+            "paid_calls_this_run": gateway.paid_calls,
+            "cached_calls_this_run": gateway.cache_hits,
+            "cost_this_run_usd": round(gateway.cost_this_run, 4),
+            "cost_of_all_answers_usd": round(sum(c["original_cost_usd"] for c in calls), 4),
+            "input_tokens": sum(c["input_tokens"] for c in calls),
+            "output_tokens": sum(c["output_tokens"] for c in calls),
+            "seconds_waiting_this_run": round(sum(c["seconds"] for c in calls), 1),
+        }
+        (RESULTS_DIR / "season_2025_llm_cost.json").write_text(json.dumps(summary, indent=2) + "\n")
+        print("LLM usage:", summary)
+    print(f"Files saved in {RESULTS_DIR}/")
 
 
 if __name__ == "__main__":

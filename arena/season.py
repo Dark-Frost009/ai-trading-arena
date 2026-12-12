@@ -37,6 +37,11 @@ from arena.replay import ReplayEngine
 ACTIONS = ("buy", "sell", "hold")
 
 
+class StopSeason(Exception):
+    """Raised by an agent to stop the whole season on purpose (for example, the LLM call
+    cap was reached). Unlike an ordinary crash, it is NOT turned into a hold."""
+
+
 @dataclass
 class SeasonResult:
     name: str
@@ -72,6 +77,8 @@ def run_season(prices: pd.DataFrame, decide, *, risk, name: str = "strategy",
                   "price": close}
         try:
             asked = decide(engine.history(), wallet)
+        except StopSeason:
+            raise  # a deliberate stop: never hide it as a "hold"
         except Exception as err:  # one broken day must not end the whole season
             asked = {"action": "hold", "size": 0.0,
                      "reason": f"agent crashed: {type(err).__name__}: {err}"}

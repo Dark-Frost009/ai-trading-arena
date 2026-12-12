@@ -91,3 +91,23 @@ Limits of this result: it is one year, one coin and one run. These are simple ru
 ## Step 8: rule agents renamed, referee required
 
 The two rule-based agents are now called `rule_momentum` and `rule_cautious`. They stay in every season as baselines for the LLM versions of the same ideas. `run_season` no longer has a default for `risk`, so a season can't run without a referee by accident.
+
+## Step 9: LLM agents (`llm_momentum`, `llm_cautious`)
+
+`arena/agents/llm_agent.py` gives the same two trading ideas to an LLM (`claude-haiku-5-5`, a small, cheap model). Each day the agent gets a short style instruction ("you are a momentum trader" or "you are a cautious trader"), the last 30 days of prices and its portfolio, and answers with JSON: action, size, confidence and a one-sentence reason. Every answer goes through the risk manager, exactly like the rule agents.
+
+What the LLM sees, and why:
+- **Day numbers instead of dates, prices rescaled so day 1 of the season is 100, and no asset name.** The model was trained on internet text that includes 2025 Bitcoin prices. If it saw "BTC, 10 March 2025, $80,000" it might remember what came next, which would be lookahead through the model's memory. Hiding the date, the price level and the name makes that much harder. It can't rule it out completely: a model could in theory recognise the shape of the price moves.
+- **The portfolio as percentages** (for example "50% cash, 50% in the asset"), so it doesn't reveal the price level either.
+- The same truncation test as the other agents: the prompt for day D is identical when every later day is deleted.
+
+`temperature=0` can't be used: the current Claude models reject sampling settings, so the same prompt can get different answers. Reproducibility comes from the cache instead.
+
+Cost and safety controls (`arena/llm.py`):
+- **Cache.** Every answer is saved in `evals/llm_cache/llm_answers.jsonl`, keyed by a fingerprint of (agent, day, full prompt). A re-run reads the file, costs $0 and gives identical numbers. Changing the prompt in any way changes the key, so old answers are never reused for a new prompt. The cache is kept in git so anyone can reproduce the season without an API key.
+- **Call log.** Every call (cached or not) is logged with the prompt, the answer, token counts, cost and time taken in `evals/results/llm_calls.jsonl`. A cost summary is saved in `evals/results/season_2025_llm_cost.json`.
+- **Hard call cap.** At most 800 paid calls per run (a full season needs 730). Hitting the cap stops the season with an error, instead of turning the rest into silent holds.
+- **Spend gate.** `python -m evals.first_season --llm` refuses to make any paid call. Paid calls need `--confirm-spend` on the command line.
+- **Bad answers.** Unreadable JSON, a refusal, or an answer outside the rules becomes a logged hold.
+
+To see the exact prompt for a day without calling the API: `python -m evals.llm_preview llm_momentum 2025-06-15`.
