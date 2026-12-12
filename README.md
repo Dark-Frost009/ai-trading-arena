@@ -65,13 +65,18 @@ Baselines (buy-and-hold) run without the risk manager, so they stay a plain refe
 python -m evals.first_season
 ```
 
-Each strategy starts with $10,000 of fake money on the same 365 days. The two agents play with the risk manager on. Buy-and-hold plays without it. The script saves the scores, each strategy's daily value and the risk manager's log in `evals/results/`.
+The run first checks that `data/prices.duckdb` matches the checksummed snapshot, and stops if it doesn't. Each strategy starts with $10,000 of fake money on the same 365 days. The two agents play with the risk manager on. Buy-and-hold plays without it. The script saves the scores, each strategy's daily value and the risk manager's log in `evals/results/`.
 
 | Strategy | Final value | Return | Max drawdown | Sharpe | Trades | Fees |
 |---|---|---|---|---|---|---|
 | Buy-and-hold | $9,247.42 | -7.53% | 32.02% | 0.02 | 2 | $19.26 |
 | Momentum | $8,747.09 | -12.53% | 18.74% | -0.64 | 42 | $298.29 |
 | Cautious | $9,228.90 | -7.71% | 18.27% | -0.37 | 6 | $28.38 |
+| Random trader (mean of 20 seeds) | $9,325.14 | -6.75% | 19.74% | -0.25 | 33.25 | $94.34 |
+
+The random trader (`arena/agents/random_trader.py`) holds on 90% of days and otherwise buys or sells a random amount. It plays under the same risk manager as the agents. Over its 20 fixed seeds its return ranged from -20.65% to +17.79%, and 10 of the 20 seeds beat buy-and-hold. **On average it did better than both rule-based agents.** In a year like 2025 that is a real warning sign: the agents' rules didn't add anything that random choices couldn't. One year is also too short to tell skill from luck, which the wide random range shows.
+
+Every decision on every day (action, size, confidence, reason, what the risk manager approved and why) is saved in `evals/results/season_2025_decisions.csv`. If an agent crashes on a day, that day becomes a hold with the error written down, and the season carries on.
 
 **Neither agent beat buy-and-hold on return.** Momentum lost the most: the price kept crossing its 20-day average, so it traded 42 times and paid about $298 in fees. Cautious nearly matched buy-and-hold's return.
 

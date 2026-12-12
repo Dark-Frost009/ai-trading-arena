@@ -29,15 +29,24 @@ def season():
 
 
 def test_real_2025_scores_have_not_changed(season):
-    scores, _, _, _ = season
+    scores, _, _, _, _ = season
     for name, expected in GOLDEN_SCORES.items():
         row = scores[scores["strategy"] == name].iloc[0]
         for key, value in expected.items():
             assert row[key] == pytest.approx(value, abs=0.005), f"{name} {key} changed"
 
 
+def test_real_2025_random_trader_has_not_changed(season):
+    scores, _, _, _, per_seed = season
+    assert len(per_seed) == 20
+    row = scores[scores["strategy"] == "random (mean of 20)"].iloc[0]
+    assert row["total_return_%"] == pytest.approx(-6.75, abs=0.005)
+    assert per_seed["total_return_%"].min() == pytest.approx(-20.65, abs=0.005)
+    assert per_seed["total_return_%"].max() == pytest.approx(17.79, abs=0.005)
+
+
 def test_real_2025_risk_log_has_not_changed(season):
-    _, _, risk_log, _ = season
+    _, _, risk_log, _, _ = season
     assert len(risk_log) == 21
     assert set(risk_log["strategy"]) == {"momentum"}
     assert risk_log["reason"].str.startswith("position limit").all()

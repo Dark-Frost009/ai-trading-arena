@@ -1,0 +1,1096 @@
+date,asked_action,asked_size,confidence,reason,approved_action,approved_size,risk_note,raw_answer,strategy
+2025-01-01,buy,1.0,,,buy,1.0,,"{'action': 'buy', 'size': 1.0}",buy-and-hold
+2025-01-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-31,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-02-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-03-31,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-04-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-05-31,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-06-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-07-31,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-08-31,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-09-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-10-31,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-11-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-01,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-02,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-03,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-04,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-05,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-06,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-07,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-08,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-09,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-10,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-11,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-12,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-13,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-14,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-15,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-16,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-17,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-18,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-19,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-20,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-21,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-22,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-23,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-24,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-25,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-26,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-27,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-28,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-29,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-30,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-12-31,hold,0.0,,,hold,0.0,,"{'action': 'hold', 'size': 0.0}",buy-and-hold
+2025-01-01,hold,0.0,0.0,"only 1 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 1 days of data, need 20'}",momentum
+2025-01-02,hold,0.0,0.0,"only 2 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 2 days of data, need 20'}",momentum
+2025-01-03,hold,0.0,0.0,"only 3 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 3 days of data, need 20'}",momentum
+2025-01-04,hold,0.0,0.0,"only 4 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 4 days of data, need 20'}",momentum
+2025-01-05,hold,0.0,0.0,"only 5 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 5 days of data, need 20'}",momentum
+2025-01-06,hold,0.0,0.0,"only 6 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 6 days of data, need 20'}",momentum
+2025-01-07,hold,0.0,0.0,"only 7 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 7 days of data, need 20'}",momentum
+2025-01-08,hold,0.0,0.0,"only 8 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 8 days of data, need 20'}",momentum
+2025-01-09,hold,0.0,0.0,"only 9 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 9 days of data, need 20'}",momentum
+2025-01-10,hold,0.0,0.0,"only 10 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 10 days of data, need 20'}",momentum
+2025-01-11,hold,0.0,0.0,"only 11 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 11 days of data, need 20'}",momentum
+2025-01-12,hold,0.0,0.0,"only 12 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 12 days of data, need 20'}",momentum
+2025-01-13,hold,0.0,0.0,"only 13 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 13 days of data, need 20'}",momentum
+2025-01-14,hold,0.0,0.0,"only 14 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 14 days of data, need 20'}",momentum
+2025-01-15,hold,0.0,0.0,"only 15 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 15 days of data, need 20'}",momentum
+2025-01-16,hold,0.0,0.0,"only 16 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 16 days of data, need 20'}",momentum
+2025-01-17,hold,0.0,0.0,"only 17 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 17 days of data, need 20'}",momentum
+2025-01-18,hold,0.0,0.0,"only 18 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 18 days of data, need 20'}",momentum
+2025-01-19,hold,0.0,0.0,"only 19 days of data, need 20",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 19 days of data, need 20'}",momentum
+2025-01-20,buy,1.0,0.43,"close 102,260 is 4.3% above the 20-day average 98,041",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.43, 'reason': 'close 102,260 is 4.3% above the 20-day average 98,041'}",momentum
+2025-01-21,hold,0.0,0.76,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.76, 'reason': 'no change in trend'}",momentum
+2025-01-22,hold,0.0,0.48,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.48, 'reason': 'no change in trend'}",momentum
+2025-01-23,hold,0.0,0.47,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.47, 'reason': 'no change in trend'}",momentum
+2025-01-24,hold,0.0,0.53,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.53, 'reason': 'no change in trend'}",momentum
+2025-01-25,hold,0.0,0.49,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.49, 'reason': 'no change in trend'}",momentum
+2025-01-26,hold,0.0,0.27,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.27, 'reason': 'no change in trend'}",momentum
+2025-01-27,hold,0.0,0.19,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.19, 'reason': 'no change in trend'}",momentum
+2025-01-28,hold,0.0,0.08,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.08, 'reason': 'no change in trend'}",momentum
+2025-01-29,hold,0.0,0.27,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.27, 'reason': 'no change in trend'}",momentum
+2025-01-30,hold,0.0,0.31,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.31, 'reason': 'no change in trend'}",momentum
+2025-01-31,hold,0.0,0.05,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.05, 'reason': 'no change in trend'}",momentum
+2025-02-01,sell,1.0,0.16,"close 100,636 is 1.6% below the 20-day average 102,237",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.16, 'reason': 'close 100,636 is 1.6% below the 20-day average 102,237'}",momentum
+2025-02-02,hold,0.0,0.46,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.46, 'reason': 'no change in trend'}",momentum
+2025-02-03,hold,0.0,0.13,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.13, 'reason': 'no change in trend'}",momentum
+2025-02-04,hold,0.0,0.46,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.46, 'reason': 'no change in trend'}",momentum
+2025-02-05,hold,0.0,0.56,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.56, 'reason': 'no change in trend'}",momentum
+2025-02-06,hold,0.0,0.53,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.53, 'reason': 'no change in trend'}",momentum
+2025-02-07,hold,0.0,0.5,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'no change in trend'}",momentum
+2025-02-08,hold,0.0,0.48,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.48, 'reason': 'no change in trend'}",momentum
+2025-02-09,hold,0.0,0.45,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.45, 'reason': 'no change in trend'}",momentum
+2025-02-10,hold,0.0,0.31,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.31, 'reason': 'no change in trend'}",momentum
+2025-02-11,hold,0.0,0.44,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.44, 'reason': 'no change in trend'}",momentum
+2025-02-12,hold,0.0,0.2,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.2, 'reason': 'no change in trend'}",momentum
+2025-02-13,hold,0.0,0.29,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.29, 'reason': 'no change in trend'}",momentum
+2025-02-14,hold,0.0,0.16,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.16, 'reason': 'no change in trend'}",momentum
+2025-02-15,hold,0.0,0.13,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.13, 'reason': 'no change in trend'}",momentum
+2025-02-16,hold,0.0,0.25,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.25, 'reason': 'no change in trend'}",momentum
+2025-02-17,hold,0.0,0.25,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.25, 'reason': 'no change in trend'}",momentum
+2025-02-18,hold,0.0,0.23,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.23, 'reason': 'no change in trend'}",momentum
+2025-02-19,hold,0.0,0.08,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.08, 'reason': 'no change in trend'}",momentum
+2025-02-20,buy,1.0,0.11,"close 98,305 is 1.1% above the 20-day average 97,264",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.11, 'reason': 'close 98,305 is 1.1% above the 20-day average 97,264'}",momentum
+2025-02-21,sell,1.0,0.09,"close 96,182 is 0.9% below the 20-day average 97,042",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.09, 'reason': 'close 96,182 is 0.9% below the 20-day average 97,042'}",momentum
+2025-02-22,hold,0.0,0.04,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.04, 'reason': 'no change in trend'}",momentum
+2025-02-23,hold,0.0,0.05,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.05, 'reason': 'no change in trend'}",momentum
+2025-02-24,hold,0.0,0.5,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'no change in trend'}",momentum
+2025-02-25,hold,0.0,0.76,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.76, 'reason': 'no change in trend'}",momentum
+2025-02-26,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-02-27,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-02-28,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-03-01,hold,0.0,0.81,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.81, 'reason': 'no change in trend'}",momentum
+2025-03-02,buy,1.0,0.08,"close 94,270 is 0.8% above the 20-day average 93,536",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.08, 'reason': 'close 94,270 is 0.8% above the 20-day average 93,536'}",momentum
+2025-03-03,sell,1.0,0.73,"close 86,221 is 7.3% below the 20-day average 93,058",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.73, 'reason': 'close 86,221 is 7.3% below the 20-day average 93,058'}",momentum
+2025-03-04,hold,0.0,0.57,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.57, 'reason': 'no change in trend'}",momentum
+2025-03-05,hold,0.0,0.18,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.18, 'reason': 'no change in trend'}",momentum
+2025-03-06,hold,0.0,0.21,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.21, 'reason': 'no change in trend'}",momentum
+2025-03-07,hold,0.0,0.49,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.49, 'reason': 'no change in trend'}",momentum
+2025-03-08,hold,0.0,0.51,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.51, 'reason': 'no change in trend'}",momentum
+2025-03-09,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-03-10,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-03-11,hold,0.0,0.63,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.63, 'reason': 'no change in trend'}",momentum
+2025-03-12,hold,0.0,0.47,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.47, 'reason': 'no change in trend'}",momentum
+2025-03-13,hold,0.0,0.68,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.68, 'reason': 'no change in trend'}",momentum
+2025-03-14,hold,0.0,0.28,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.28, 'reason': 'no change in trend'}",momentum
+2025-03-15,hold,0.0,0.17,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.17, 'reason': 'no change in trend'}",momentum
+2025-03-16,hold,0.0,0.33,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.33, 'reason': 'no change in trend'}",momentum
+2025-03-17,hold,0.0,0.13,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.13, 'reason': 'no change in trend'}",momentum
+2025-03-18,hold,0.0,0.28,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.28, 'reason': 'no change in trend'}",momentum
+2025-03-19,buy,1.0,0.2,"close 86,846 is 2.0% above the 20-day average 85,164",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.2, 'reason': 'close 86,846 is 2.0% above the 20-day average 85,164'}",momentum
+2025-03-20,sell,1.0,0.11,"close 84,223 is 1.1% below the 20-day average 85,157",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.11, 'reason': 'close 84,223 is 1.1% below the 20-day average 85,157'}",momentum
+2025-03-21,hold,0.0,0.11,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.11, 'reason': 'no change in trend'}",momentum
+2025-03-22,hold,0.0,0.08,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.08, 'reason': 'no change in trend'}",momentum
+2025-03-23,buy,1.0,0.18,"close 86,082 is 1.8% above the 20-day average 84,530",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.18, 'reason': 'close 86,082 is 1.8% above the 20-day average 84,530'}",momentum
+2025-03-24,hold,0.0,0.35,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.35, 'reason': 'no change in trend'}",momentum
+2025-03-25,hold,0.0,0.36,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.36, 'reason': 'no change in trend'}",momentum
+2025-03-26,hold,0.0,0.32,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.32, 'reason': 'no change in trend'}",momentum
+2025-03-27,hold,0.0,0.35,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.35, 'reason': 'no change in trend'}",momentum
+2025-03-28,hold,0.0,0.03,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.03, 'reason': 'no change in trend'}",momentum
+2025-03-29,sell,1.0,0.19,"close 82,649 is 1.9% below the 20-day average 84,257",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.19, 'reason': 'close 82,649 is 1.9% below the 20-day average 84,257'}",momentum
+2025-03-30,hold,0.0,0.24,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.24, 'reason': 'no change in trend'}",momentum
+2025-03-31,hold,0.0,0.22,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.22, 'reason': 'no change in trend'}",momentum
+2025-04-01,buy,1.0,0.08,"close 85,158 is 0.8% above the 20-day average 84,501",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.08, 'reason': 'close 85,158 is 0.8% above the 20-day average 84,501'}",momentum
+2025-04-02,sell,1.0,0.24,"close 82,516 is 2.4% below the 20-day average 84,571",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.24, 'reason': 'close 82,516 is 2.4% below the 20-day average 84,571'}",momentum
+2025-04-03,hold,0.0,0.16,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.16, 'reason': 'no change in trend'}",momentum
+2025-04-04,hold,0.0,0.07,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.07, 'reason': 'no change in trend'}",momentum
+2025-04-05,hold,0.0,0.12,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.12, 'reason': 'no change in trend'}",momentum
+2025-04-06,hold,0.0,0.69,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.69, 'reason': 'no change in trend'}",momentum
+2025-04-07,hold,0.0,0.59,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.59, 'reason': 'no change in trend'}",momentum
+2025-04-08,hold,0.0,0.87,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.87, 'reason': 'no change in trend'}",momentum
+2025-04-09,hold,0.0,0.11,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.11, 'reason': 'no change in trend'}",momentum
+2025-04-10,hold,0.0,0.44,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.44, 'reason': 'no change in trend'}",momentum
+2025-04-11,buy,1.0,0.02,"close 83,424 is 0.2% above the 20-day average 83,250",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.02, 'reason': 'close 83,424 is 0.2% above the 20-day average 83,250'}",momentum
+2025-04-12,hold,0.0,0.25,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.25, 'reason': 'no change in trend'}",momentum
+2025-04-13,hold,0.0,0.09,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.09, 'reason': 'no change in trend'}",momentum
+2025-04-14,hold,0.0,0.21,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.21, 'reason': 'no change in trend'}",momentum
+2025-04-15,hold,0.0,0.11,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.11, 'reason': 'no change in trend'}",momentum
+2025-04-16,hold,0.0,0.18,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.18, 'reason': 'no change in trend'}",momentum
+2025-04-17,hold,0.0,0.29,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.29, 'reason': 'no change in trend'}",momentum
+2025-04-18,hold,0.0,0.22,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.22, 'reason': 'no change in trend'}",momentum
+2025-04-19,hold,0.0,0.27,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.27, 'reason': 'no change in trend'}",momentum
+2025-04-20,hold,0.0,0.27,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.27, 'reason': 'no change in trend'}",momentum
+2025-04-21,hold,0.0,0.54,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.54, 'reason': 'no change in trend'}",momentum
+2025-04-22,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-04-23,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-04-24,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-04-25,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-04-26,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-04-27,hold,0.0,0.81,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.81, 'reason': 'no change in trend'}",momentum
+2025-04-28,hold,0.0,0.84,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.84, 'reason': 'no change in trend'}",momentum
+2025-04-29,hold,0.0,0.68,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.68, 'reason': 'no change in trend'}",momentum
+2025-04-30,hold,0.0,0.58,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.58, 'reason': 'no change in trend'}",momentum
+2025-05-01,hold,0.0,0.77,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.77, 'reason': 'no change in trend'}",momentum
+2025-05-02,hold,0.0,0.74,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.74, 'reason': 'no change in trend'}",momentum
+2025-05-03,hold,0.0,0.56,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.56, 'reason': 'no change in trend'}",momentum
+2025-05-04,hold,0.0,0.33,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.33, 'reason': 'no change in trend'}",momentum
+2025-05-05,hold,0.0,0.31,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.31, 'reason': 'no change in trend'}",momentum
+2025-05-06,hold,0.0,0.47,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.47, 'reason': 'no change in trend'}",momentum
+2025-05-07,hold,0.0,0.42,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.42, 'reason': 'no change in trend'}",momentum
+2025-05-08,hold,0.0,0.98,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.98, 'reason': 'no change in trend'}",momentum
+2025-05-09,hold,0.0,0.85,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.85, 'reason': 'no change in trend'}",momentum
+2025-05-10,hold,0.0,0.93,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.93, 'reason': 'no change in trend'}",momentum
+2025-05-11,hold,0.0,0.76,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.76, 'reason': 'no change in trend'}",momentum
+2025-05-12,hold,0.0,0.57,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.57, 'reason': 'no change in trend'}",momentum
+2025-05-13,hold,0.0,0.65,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.65, 'reason': 'no change in trend'}",momentum
+2025-05-14,hold,0.0,0.54,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.54, 'reason': 'no change in trend'}",momentum
+2025-05-15,hold,0.0,0.52,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.52, 'reason': 'no change in trend'}",momentum
+2025-05-16,hold,0.0,0.44,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.44, 'reason': 'no change in trend'}",momentum
+2025-05-17,hold,0.0,0.36,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.36, 'reason': 'no change in trend'}",momentum
+2025-05-18,hold,0.0,0.63,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.63, 'reason': 'no change in trend'}",momentum
+2025-05-19,hold,0.0,0.48,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.48, 'reason': 'no change in trend'}",momentum
+2025-05-20,hold,0.0,0.54,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.54, 'reason': 'no change in trend'}",momentum
+2025-05-21,hold,0.0,0.75,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.75, 'reason': 'no change in trend'}",momentum
+2025-05-22,hold,0.0,0.87,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.87, 'reason': 'no change in trend'}",momentum
+2025-05-23,hold,0.0,0.39,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.39, 'reason': 'no change in trend'}",momentum
+2025-05-24,hold,0.0,0.36,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.36, 'reason': 'no change in trend'}",momentum
+2025-05-25,hold,0.0,0.41,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.41, 'reason': 'no change in trend'}",momentum
+2025-05-26,hold,0.0,0.39,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.39, 'reason': 'no change in trend'}",momentum
+2025-05-27,hold,0.0,0.28,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.28, 'reason': 'no change in trend'}",momentum
+2025-05-28,hold,0.0,0.15,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.15, 'reason': 'no change in trend'}",momentum
+2025-05-29,sell,1.0,0.07,"close 105,590 is 0.7% below the 20-day average 106,287",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.07, 'reason': 'close 105,590 is 0.7% below the 20-day average 106,287'}",momentum
+2025-05-30,hold,0.0,0.21,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.21, 'reason': 'no change in trend'}",momentum
+2025-05-31,hold,0.0,0.16,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.16, 'reason': 'no change in trend'}",momentum
+2025-06-01,hold,0.0,0.07,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.07, 'reason': 'no change in trend'}",momentum
+2025-06-02,hold,0.0,0.06,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.06, 'reason': 'no change in trend'}",momentum
+2025-06-03,hold,0.0,0.11,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.11, 'reason': 'no change in trend'}",momentum
+2025-06-04,hold,0.0,0.18,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.18, 'reason': 'no change in trend'}",momentum
+2025-06-05,hold,0.0,0.47,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.47, 'reason': 'no change in trend'}",momentum
+2025-06-06,hold,0.0,0.22,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.22, 'reason': 'no change in trend'}",momentum
+2025-06-07,hold,0.0,0.09,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.09, 'reason': 'no change in trend'}",momentum
+2025-06-08,hold,0.0,0.08,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.08, 'reason': 'no change in trend'}",momentum
+2025-06-09,buy,1.0,0.33,"close 110,263 is 3.3% above the 20-day average 106,733",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.33, 'reason': 'close 110,263 is 3.3% above the 20-day average 106,733'}",momentum
+2025-06-10,hold,0.0,0.33,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.33, 'reason': 'no change in trend'}",momentum
+2025-06-11,hold,0.0,0.19,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.19, 'reason': 'no change in trend'}",momentum
+2025-06-12,sell,1.0,0.08,"close 105,672 is 0.8% below the 20-day average 106,530",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.08, 'reason': 'close 105,672 is 0.8% below the 20-day average 106,530'}",momentum
+2025-06-13,hold,0.0,0.04,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.04, 'reason': 'no change in trend'}",momentum
+2025-06-14,hold,0.0,0.08,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.08, 'reason': 'no change in trend'}",momentum
+2025-06-15,hold,0.0,0.05,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.05, 'reason': 'no change in trend'}",momentum
+2025-06-16,buy,1.0,0.08,"close 106,795 is 0.8% above the 20-day average 105,967",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.08, 'reason': 'close 106,795 is 0.8% above the 20-day average 105,967'}",momentum
+2025-06-17,sell,1.0,0.12,"close 104,551 is 1.2% below the 20-day average 105,805",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.12, 'reason': 'close 104,551 is 1.2% below the 20-day average 105,805'}",momentum
+2025-06-18,hold,0.0,0.08,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.08, 'reason': 'no change in trend'}",momentum
+2025-06-19,hold,0.0,0.11,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.11, 'reason': 'no change in trend'}",momentum
+2025-06-20,hold,0.0,0.23,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.23, 'reason': 'no change in trend'}",momentum
+2025-06-21,hold,0.0,0.33,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.33, 'reason': 'no change in trend'}",momentum
+2025-06-22,hold,0.0,0.41,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.41, 'reason': 'no change in trend'}",momentum
+2025-06-23,buy,1.0,0.0,"close 105,334 is 0.0% above the 20-day average 105,316",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.0, 'reason': 'close 105,334 is 0.0% above the 20-day average 105,316'}",momentum
+2025-06-24,hold,0.0,0.07,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.07, 'reason': 'no change in trend'}",momentum
+2025-06-25,hold,0.0,0.16,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.16, 'reason': 'no change in trend'}",momentum
+2025-06-26,hold,0.0,0.11,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.11, 'reason': 'no change in trend'}",momentum
+2025-06-27,hold,0.0,0.11,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.11, 'reason': 'no change in trend'}",momentum
+2025-06-28,hold,0.0,0.13,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.13, 'reason': 'no change in trend'}",momentum
+2025-06-29,hold,0.0,0.24,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.24, 'reason': 'no change in trend'}",momentum
+2025-06-30,hold,0.0,0.14,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.14, 'reason': 'no change in trend'}",momentum
+2025-07-01,hold,0.0,0.01,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.01, 'reason': 'no change in trend'}",momentum
+2025-07-02,hold,0.0,0.3,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.3, 'reason': 'no change in trend'}",momentum
+2025-07-03,hold,0.0,0.35,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.35, 'reason': 'no change in trend'}",momentum
+2025-07-04,hold,0.0,0.18,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.18, 'reason': 'no change in trend'}",momentum
+2025-07-05,hold,0.0,0.19,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.19, 'reason': 'no change in trend'}",momentum
+2025-07-06,hold,0.0,0.28,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.28, 'reason': 'no change in trend'}",momentum
+2025-07-07,hold,0.0,0.17,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.17, 'reason': 'no change in trend'}",momentum
+2025-07-08,hold,0.0,0.21,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.21, 'reason': 'no change in trend'}",momentum
+2025-07-09,hold,0.0,0.4,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.4, 'reason': 'no change in trend'}",momentum
+2025-07-10,hold,0.0,0.78,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.78, 'reason': 'no change in trend'}",momentum
+2025-07-11,hold,0.0,0.84,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.84, 'reason': 'no change in trend'}",momentum
+2025-07-12,hold,0.0,0.75,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.75, 'reason': 'no change in trend'}",momentum
+2025-07-13,hold,0.0,0.84,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.84, 'reason': 'no change in trend'}",momentum
+2025-07-14,hold,0.0,0.84,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.84, 'reason': 'no change in trend'}",momentum
+2025-07-15,hold,0.0,0.6,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.6, 'reason': 'no change in trend'}",momentum
+2025-07-16,hold,0.0,0.62,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.62, 'reason': 'no change in trend'}",momentum
+2025-07-17,hold,0.0,0.61,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.61, 'reason': 'no change in trend'}",momentum
+2025-07-18,hold,0.0,0.45,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.45, 'reason': 'no change in trend'}",momentum
+2025-07-19,hold,0.0,0.4,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.4, 'reason': 'no change in trend'}",momentum
+2025-07-20,hold,0.0,0.3,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.3, 'reason': 'no change in trend'}",momentum
+2025-07-21,hold,0.0,0.26,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.26, 'reason': 'no change in trend'}",momentum
+2025-07-22,hold,0.0,0.43,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.43, 'reason': 'no change in trend'}",momentum
+2025-07-23,hold,0.0,0.29,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.29, 'reason': 'no change in trend'}",momentum
+2025-07-24,hold,0.0,0.21,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.21, 'reason': 'no change in trend'}",momentum
+2025-07-25,hold,0.0,0.1,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.1, 'reason': 'no change in trend'}",momentum
+2025-07-26,hold,0.0,0.09,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.09, 'reason': 'no change in trend'}",momentum
+2025-07-27,hold,0.0,0.17,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.17, 'reason': 'no change in trend'}",momentum
+2025-07-28,hold,0.0,0.02,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.02, 'reason': 'no change in trend'}",momentum
+2025-07-29,sell,1.0,0.02,"close 117,951 is 0.2% below the 20-day average 118,194",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.02, 'reason': 'close 117,951 is 0.2% below the 20-day average 118,194'}",momentum
+2025-07-30,hold,0.0,0.04,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.04, 'reason': 'no change in trend'}",momentum
+2025-07-31,hold,0.0,0.21,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.21, 'reason': 'no change in trend'}",momentum
+2025-08-01,hold,0.0,0.4,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.4, 'reason': 'no change in trend'}",momentum
+2025-08-02,hold,0.0,0.43,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.43, 'reason': 'no change in trend'}",momentum
+2025-08-03,hold,0.0,0.27,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.27, 'reason': 'no change in trend'}",momentum
+2025-08-04,hold,0.0,0.19,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.19, 'reason': 'no change in trend'}",momentum
+2025-08-05,hold,0.0,0.25,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.25, 'reason': 'no change in trend'}",momentum
+2025-08-06,hold,0.0,0.16,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.16, 'reason': 'no change in trend'}",momentum
+2025-08-07,buy,1.0,0.06,"close 117,472 is 0.6% above the 20-day average 116,790",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.06, 'reason': 'close 117,472 is 0.6% above the 20-day average 116,790'}",momentum
+2025-08-08,sell,1.0,0.0,"close 116,675 is 0.0% below the 20-day average 116,732",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.0, 'reason': 'close 116,675 is 0.0% below the 20-day average 116,732'}",momentum
+2025-08-09,hold,0.0,0.02,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.02, 'reason': 'no change in trend'}",momentum
+2025-08-10,buy,1.0,0.21,"close 119,294 is 2.1% above the 20-day average 116,788",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.21, 'reason': 'close 119,294 is 2.1% above the 20-day average 116,788'}",momentum
+2025-08-11,hold,0.0,0.17,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.17, 'reason': 'no change in trend'}",momentum
+2025-08-12,hold,0.0,0.29,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.29, 'reason': 'no change in trend'}",momentum
+2025-08-13,hold,0.0,0.54,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.54, 'reason': 'no change in trend'}",momentum
+2025-08-14,hold,0.0,0.1,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.1, 'reason': 'no change in trend'}",momentum
+2025-08-15,hold,0.0,0.03,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.03, 'reason': 'no change in trend'}",momentum
+2025-08-16,hold,0.0,0.04,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.04, 'reason': 'no change in trend'}",momentum
+2025-08-17,hold,0.0,0.04,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.04, 'reason': 'no change in trend'}",momentum
+2025-08-18,sell,1.0,0.05,"close 116,227 is 0.5% below the 20-day average 116,826",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.05, 'reason': 'close 116,227 is 0.5% below the 20-day average 116,826'}",momentum
+2025-08-19,hold,0.0,0.32,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.32, 'reason': 'no change in trend'}",momentum
+2025-08-20,hold,0.0,0.19,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.19, 'reason': 'no change in trend'}",momentum
+2025-08-21,hold,0.0,0.34,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.34, 'reason': 'no change in trend'}",momentum
+2025-08-22,buy,1.0,0.02,"close 116,936 is 0.2% above the 20-day average 116,682",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.02, 'reason': 'close 116,936 is 0.2% above the 20-day average 116,682'}",momentum
+2025-08-23,sell,1.0,0.11,"close 115,438 is 1.1% below the 20-day average 116,744",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.11, 'reason': 'close 115,438 is 1.1% below the 20-day average 116,744'}",momentum
+2025-08-24,hold,0.0,0.27,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.27, 'reason': 'no change in trend'}",momentum
+2025-08-25,hold,0.0,0.55,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.55, 'reason': 'no change in trend'}",momentum
+2025-08-26,hold,0.0,0.39,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.39, 'reason': 'no change in trend'}",momentum
+2025-08-27,hold,0.0,0.41,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.41, 'reason': 'no change in trend'}",momentum
+2025-08-28,hold,0.0,0.28,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.28, 'reason': 'no change in trend'}",momentum
+2025-08-29,hold,0.0,0.61,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.61, 'reason': 'no change in trend'}",momentum
+2025-08-30,hold,0.0,0.53,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.53, 'reason': 'no change in trend'}",momentum
+2025-08-31,hold,0.0,0.53,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.53, 'reason': 'no change in trend'}",momentum
+2025-09-01,hold,0.0,0.4,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.4, 'reason': 'no change in trend'}",momentum
+2025-09-02,hold,0.0,0.17,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.17, 'reason': 'no change in trend'}",momentum
+2025-09-03,hold,0.0,0.1,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.1, 'reason': 'no change in trend'}",momentum
+2025-09-04,hold,0.0,0.16,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.16, 'reason': 'no change in trend'}",momentum
+2025-09-05,hold,0.0,0.14,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.14, 'reason': 'no change in trend'}",momentum
+2025-09-06,hold,0.0,0.15,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.15, 'reason': 'no change in trend'}",momentum
+2025-09-07,hold,0.0,0.04,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.04, 'reason': 'no change in trend'}",momentum
+2025-09-08,buy,1.0,0.05,"close 112,065 is 0.5% above the 20-day average 111,537",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.05, 'reason': 'close 112,065 is 0.5% above the 20-day average 111,537'}",momentum
+2025-09-09,hold,0.0,0.01,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.01, 'reason': 'no change in trend'}",momentum
+2025-09-10,hold,0.0,0.22,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.22, 'reason': 'no change in trend'}",momentum
+2025-09-11,hold,0.0,0.37,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.37, 'reason': 'no change in trend'}",momentum
+2025-09-12,hold,0.0,0.41,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.41, 'reason': 'no change in trend'}",momentum
+2025-09-13,hold,0.0,0.39,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.39, 'reason': 'no change in trend'}",momentum
+2025-09-14,hold,0.0,0.31,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.31, 'reason': 'no change in trend'}",momentum
+2025-09-15,hold,0.0,0.3,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.3, 'reason': 'no change in trend'}",momentum
+2025-09-16,hold,0.0,0.4,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.4, 'reason': 'no change in trend'}",momentum
+2025-09-17,hold,0.0,0.35,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.35, 'reason': 'no change in trend'}",momentum
+2025-09-18,hold,0.0,0.37,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.37, 'reason': 'no change in trend'}",momentum
+2025-09-19,hold,0.0,0.21,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.21, 'reason': 'no change in trend'}",momentum
+2025-09-20,hold,0.0,0.18,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.18, 'reason': 'no change in trend'}",momentum
+2025-09-21,hold,0.0,0.12,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.12, 'reason': 'no change in trend'}",momentum
+2025-09-22,sell,1.0,0.12,"close 112,651 is 1.2% below the 20-day average 113,978",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.12, 'reason': 'close 112,651 is 1.2% below the 20-day average 113,978'}",momentum
+2025-09-23,hold,0.0,0.17,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.17, 'reason': 'no change in trend'}",momentum
+2025-09-24,hold,0.0,0.07,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.07, 'reason': 'no change in trend'}",momentum
+2025-09-25,hold,0.0,0.44,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.44, 'reason': 'no change in trend'}",momentum
+2025-09-26,hold,0.0,0.38,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.38, 'reason': 'no change in trend'}",momentum
+2025-09-27,hold,0.0,0.38,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.38, 'reason': 'no change in trend'}",momentum
+2025-09-28,hold,0.0,0.16,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.16, 'reason': 'no change in trend'}",momentum
+2025-09-29,buy,1.0,0.02,"close 114,312 is 0.2% above the 20-day average 114,079",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.02, 'reason': 'close 114,312 is 0.2% above the 20-day average 114,079'}",momentum
+2025-09-30,sell,1.0,0.0,"close 114,049 is 0.0% below the 20-day average 114,083",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.0, 'reason': 'close 114,049 is 0.0% below the 20-day average 114,083'}",momentum
+2025-10-01,buy,1.0,0.38,"close 118,595 is 3.8% above the 20-day average 114,239",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.38, 'reason': 'close 118,595 is 3.8% above the 20-day average 114,239'}",momentum
+2025-10-02,hold,0.0,0.53,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.53, 'reason': 'no change in trend'}",momentum
+2025-10-03,hold,0.0,0.65,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.65, 'reason': 'no change in trend'}",momentum
+2025-10-04,hold,0.0,0.63,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.63, 'reason': 'no change in trend'}",momentum
+2025-10-05,hold,0.0,0.69,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.69, 'reason': 'no change in trend'}",momentum
+2025-10-06,hold,0.0,0.75,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.75, 'reason': 'no change in trend'}",momentum
+2025-10-07,hold,0.0,0.44,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.44, 'reason': 'no change in trend'}",momentum
+2025-10-08,hold,0.0,0.58,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.58, 'reason': 'no change in trend'}",momentum
+2025-10-09,hold,0.0,0.42,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.42, 'reason': 'no change in trend'}",momentum
+2025-10-10,sell,1.0,0.33,"close 112,774 is 3.3% below the 20-day average 116,648",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.33, 'reason': 'close 112,774 is 3.3% below the 20-day average 116,648'}",momentum
+2025-10-11,hold,0.0,0.5,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'no change in trend'}",momentum
+2025-10-12,hold,0.0,0.14,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.14, 'reason': 'no change in trend'}",momentum
+2025-10-13,hold,0.0,0.13,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.13, 'reason': 'no change in trend'}",momentum
+2025-10-14,hold,0.0,0.31,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.31, 'reason': 'no change in trend'}",momentum
+2025-10-15,hold,0.0,0.51,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.51, 'reason': 'no change in trend'}",momentum
+2025-10-16,hold,0.0,0.73,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.73, 'reason': 'no change in trend'}",momentum
+2025-10-17,hold,0.0,0.87,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.87, 'reason': 'no change in trend'}",momentum
+2025-10-18,hold,0.0,0.78,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.78, 'reason': 'no change in trend'}",momentum
+2025-10-19,hold,0.0,0.63,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.63, 'reason': 'no change in trend'}",momentum
+2025-10-20,hold,0.0,0.46,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.46, 'reason': 'no change in trend'}",momentum
+2025-10-21,hold,0.0,0.61,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.61, 'reason': 'no change in trend'}",momentum
+2025-10-22,hold,0.0,0.62,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.62, 'reason': 'no change in trend'}",momentum
+2025-10-23,hold,0.0,0.35,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.35, 'reason': 'no change in trend'}",momentum
+2025-10-24,hold,0.0,0.22,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.22, 'reason': 'no change in trend'}",momentum
+2025-10-25,hold,0.0,0.11,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.11, 'reason': 'no change in trend'}",momentum
+2025-10-26,buy,1.0,0.19,"close 114,559 is 1.9% above the 20-day average 112,389",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.19, 'reason': 'close 114,559 is 1.9% above the 20-day average 112,389'}",momentum
+2025-10-27,hold,0.0,0.19,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.19, 'reason': 'no change in trend'}",momentum
+2025-10-28,hold,0.0,0.12,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.12, 'reason': 'no change in trend'}",momentum
+2025-10-29,sell,1.0,0.08,"close 110,021 is 0.8% below the 20-day average 110,925",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.08, 'reason': 'close 110,021 is 0.8% below the 20-day average 110,925'}",momentum
+2025-10-30,hold,0.0,0.21,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.21, 'reason': 'no change in trend'}",momentum
+2025-10-31,hold,0.0,0.09,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.09, 'reason': 'no change in trend'}",momentum
+2025-11-01,hold,0.0,0.03,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.03, 'reason': 'no change in trend'}",momentum
+2025-11-02,buy,1.0,0.03,"close 110,541 is 0.3% above the 20-day average 110,176",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.03, 'reason': 'close 110,541 is 0.3% above the 20-day average 110,176'}",momentum
+2025-11-03,sell,1.0,0.3,"close 106,583 is 3.0% below the 20-day average 109,854",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.3, 'reason': 'close 106,583 is 3.0% below the 20-day average 109,854'}",momentum
+2025-11-04,hold,0.0,0.72,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.72, 'reason': 'no change in trend'}",momentum
+2025-11-05,hold,0.0,0.48,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.48, 'reason': 'no change in trend'}",momentum
+2025-11-06,hold,0.0,0.7,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.7, 'reason': 'no change in trend'}",momentum
+2025-11-07,hold,0.0,0.5,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'no change in trend'}",momentum
+2025-11-08,hold,0.0,0.56,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.56, 'reason': 'no change in trend'}",momentum
+2025-11-09,hold,0.0,0.31,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.31, 'reason': 'no change in trend'}",momentum
+2025-11-10,hold,0.0,0.18,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.18, 'reason': 'no change in trend'}",momentum
+2025-11-11,hold,0.0,0.44,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.44, 'reason': 'no change in trend'}",momentum
+2025-11-12,hold,0.0,0.53,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.53, 'reason': 'no change in trend'}",momentum
+2025-11-13,hold,0.0,0.67,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.67, 'reason': 'no change in trend'}",momentum
+2025-11-14,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-11-15,hold,0.0,0.9,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.9, 'reason': 'no change in trend'}",momentum
+2025-11-16,hold,0.0,0.94,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.94, 'reason': 'no change in trend'}",momentum
+2025-11-17,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-11-18,hold,0.0,0.9,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.9, 'reason': 'no change in trend'}",momentum
+2025-11-19,hold,0.0,0.96,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.96, 'reason': 'no change in trend'}",momentum
+2025-11-20,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-11-21,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-11-22,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-11-23,hold,0.0,1.0,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 1.0, 'reason': 'no change in trend'}",momentum
+2025-11-24,hold,0.0,0.8,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.8, 'reason': 'no change in trend'}",momentum
+2025-11-25,hold,0.0,0.81,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.81, 'reason': 'no change in trend'}",momentum
+2025-11-26,hold,0.0,0.43,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.43, 'reason': 'no change in trend'}",momentum
+2025-11-27,hold,0.0,0.28,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.28, 'reason': 'no change in trend'}",momentum
+2025-11-28,hold,0.0,0.27,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.27, 'reason': 'no change in trend'}",momentum
+2025-11-29,hold,0.0,0.21,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.21, 'reason': 'no change in trend'}",momentum
+2025-11-30,hold,0.0,0.17,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.17, 'reason': 'no change in trend'}",momentum
+2025-12-01,hold,0.0,0.53,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.53, 'reason': 'no change in trend'}",momentum
+2025-12-02,buy,1.0,0.08,"close 91,278 is 0.8% above the 20-day average 90,566",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.08, 'reason': 'close 91,278 is 0.8% above the 20-day average 90,566'}",momentum
+2025-12-03,hold,0.0,0.35,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.35, 'reason': 'no change in trend'}",momentum
+2025-12-04,hold,0.0,0.22,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.22, 'reason': 'no change in trend'}",momentum
+2025-12-05,sell,1.0,0.05,"close 89,330 is 0.5% below the 20-day average 89,814",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.05, 'reason': 'close 89,330 is 0.5% below the 20-day average 89,814'}",momentum
+2025-12-06,hold,0.0,0.04,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.04, 'reason': 'no change in trend'}",momentum
+2025-12-07,buy,1.0,0.1,"close 90,395 is 1.0% above the 20-day average 89,471",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.1, 'reason': 'close 90,395 is 1.0% above the 20-day average 89,471'}",momentum
+2025-12-08,hold,0.0,0.14,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.14, 'reason': 'no change in trend'}",momentum
+2025-12-09,hold,0.0,0.37,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.37, 'reason': 'no change in trend'}",momentum
+2025-12-10,hold,0.0,0.26,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.26, 'reason': 'no change in trend'}",momentum
+2025-12-11,hold,0.0,0.27,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.27, 'reason': 'no change in trend'}",momentum
+2025-12-12,sell,1.0,0.01,"close 90,268 is 0.1% below the 20-day average 90,326",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.01, 'reason': 'close 90,268 is 0.1% below the 20-day average 90,326'}",momentum
+2025-12-13,hold,0.0,0.03,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.03, 'reason': 'no change in trend'}",momentum
+2025-12-14,hold,0.0,0.26,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.26, 'reason': 'no change in trend'}",momentum
+2025-12-15,hold,0.0,0.44,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.44, 'reason': 'no change in trend'}",momentum
+2025-12-16,hold,0.0,0.27,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.27, 'reason': 'no change in trend'}",momentum
+2025-12-17,hold,0.0,0.42,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.42, 'reason': 'no change in trend'}",momentum
+2025-12-18,hold,0.0,0.48,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.48, 'reason': 'no change in trend'}",momentum
+2025-12-19,hold,0.0,0.17,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.17, 'reason': 'no change in trend'}",momentum
+2025-12-20,hold,0.0,0.13,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.13, 'reason': 'no change in trend'}",momentum
+2025-12-21,hold,0.0,0.11,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.11, 'reason': 'no change in trend'}",momentum
+2025-12-22,hold,0.0,0.1,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.1, 'reason': 'no change in trend'}",momentum
+2025-12-23,hold,0.0,0.2,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.2, 'reason': 'no change in trend'}",momentum
+2025-12-24,hold,0.0,0.15,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.15, 'reason': 'no change in trend'}",momentum
+2025-12-25,hold,0.0,0.19,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.19, 'reason': 'no change in trend'}",momentum
+2025-12-26,hold,0.0,0.16,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.16, 'reason': 'no change in trend'}",momentum
+2025-12-27,hold,0.0,0.09,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.09, 'reason': 'no change in trend'}",momentum
+2025-12-28,hold,0.0,0.07,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.07, 'reason': 'no change in trend'}",momentum
+2025-12-29,hold,0.0,0.12,no change in trend,hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.12, 'reason': 'no change in trend'}",momentum
+2025-12-30,buy,1.0,0.04,"close 88,485 is 0.4% above the 20-day average 88,116",buy,0.75,position limit: buy shrunk from 1.00 to 0.75,"{'action': 'buy', 'size': 1.0, 'confidence': 0.04, 'reason': 'close 88,485 is 0.4% above the 20-day average 88,116'}",momentum
+2025-12-31,sell,1.0,0.03,"close 87,648 is 0.3% below the 20-day average 87,873",sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.03, 'reason': 'close 87,648 is 0.3% below the 20-day average 87,873'}",momentum
+2025-01-01,hold,0.0,0.0,"only 1 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 1 days of data, need 15'}",cautious
+2025-01-02,hold,0.0,0.0,"only 2 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 2 days of data, need 15'}",cautious
+2025-01-03,hold,0.0,0.0,"only 3 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 3 days of data, need 15'}",cautious
+2025-01-04,hold,0.0,0.0,"only 4 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 4 days of data, need 15'}",cautious
+2025-01-05,hold,0.0,0.0,"only 5 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 5 days of data, need 15'}",cautious
+2025-01-06,hold,0.0,0.0,"only 6 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 6 days of data, need 15'}",cautious
+2025-01-07,hold,0.0,0.0,"only 7 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 7 days of data, need 15'}",cautious
+2025-01-08,hold,0.0,0.0,"only 8 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 8 days of data, need 15'}",cautious
+2025-01-09,hold,0.0,0.0,"only 9 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 9 days of data, need 15'}",cautious
+2025-01-10,hold,0.0,0.0,"only 10 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 10 days of data, need 15'}",cautious
+2025-01-11,hold,0.0,0.0,"only 11 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 11 days of data, need 15'}",cautious
+2025-01-12,hold,0.0,0.0,"only 12 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 12 days of data, need 15'}",cautious
+2025-01-13,hold,0.0,0.0,"only 13 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 13 days of data, need 15'}",cautious
+2025-01-14,hold,0.0,0.0,"only 14 days of data, need 15",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.0, 'reason': 'only 14 days of data, need 15'}",cautious
+2025-01-15,hold,0.0,0.5,"volatility 2.55%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.55%, no change'}",cautious
+2025-01-16,hold,0.0,0.5,"volatility 2.49%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.49%, no change'}",cautious
+2025-01-17,hold,0.0,0.5,"volatility 2.69%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.69%, no change'}",cautious
+2025-01-18,hold,0.0,0.5,"volatility 2.68%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.68%, no change'}",cautious
+2025-01-19,hold,0.0,0.5,"volatility 2.85%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.85%, no change'}",cautious
+2025-01-20,hold,0.0,0.5,"volatility 2.66%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.66%, no change'}",cautious
+2025-01-21,hold,0.0,0.5,"volatility 2.37%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.37%, no change'}",cautious
+2025-01-22,hold,0.0,0.5,"volatility 2.40%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.40%, no change'}",cautious
+2025-01-23,hold,0.0,0.5,"volatility 2.22%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.22%, no change'}",cautious
+2025-01-24,hold,0.0,0.5,"volatility 2.17%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.17%, no change'}",cautious
+2025-01-25,hold,0.0,0.5,"volatility 2.17%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.17%, no change'}",cautious
+2025-01-26,hold,0.0,0.5,"volatility 2.29%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.29%, no change'}",cautious
+2025-01-27,hold,0.0,0.5,"volatility 2.31%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.31%, no change'}",cautious
+2025-01-28,hold,0.0,0.5,"volatility 2.28%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.28%, no change'}",cautious
+2025-01-29,hold,0.0,0.5,"volatility 2.11%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.11%, no change'}",cautious
+2025-01-30,hold,0.0,0.5,"volatility 2.11%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.11%, no change'}",cautious
+2025-01-31,buy,0.5,0.05,calm market: 14-day volatility 1.91% is below 2%,buy,0.5,,"{'action': 'buy', 'size': 0.5, 'confidence': 0.05, 'reason': 'calm market: 14-day volatility 1.91% is below 2%'}",cautious
+2025-02-01,hold,0.0,0.5,"volatility 1.95%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.95%, no change'}",cautious
+2025-02-02,hold,0.0,0.5,"volatility 1.93%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.93%, no change'}",cautious
+2025-02-03,hold,0.0,0.5,"volatility 2.19%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.19%, no change'}",cautious
+2025-02-04,hold,0.0,0.5,"volatility 2.07%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.07%, no change'}",cautious
+2025-02-05,hold,0.0,0.5,"volatility 2.02%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.02%, no change'}",cautious
+2025-02-06,hold,0.0,0.5,"volatility 2.01%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.01%, no change'}",cautious
+2025-02-07,hold,0.0,0.5,"volatility 1.98%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.98%, no change'}",cautious
+2025-02-08,hold,0.0,0.5,"volatility 1.98%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.98%, no change'}",cautious
+2025-02-09,hold,0.0,0.5,"volatility 1.94%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.94%, no change'}",cautious
+2025-02-10,hold,0.0,0.5,"volatility 1.97%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.97%, no change'}",cautious
+2025-02-11,hold,0.0,0.5,"volatility 2.01%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.01%, no change'}",cautious
+2025-02-12,hold,0.0,0.5,"volatility 1.99%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.99%, no change'}",cautious
+2025-02-13,hold,0.0,0.5,"volatility 1.96%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.96%, no change'}",cautious
+2025-02-14,hold,0.0,0.5,"volatility 1.94%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.94%, no change'}",cautious
+2025-02-15,hold,0.0,0.5,"volatility 1.89%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.89%, no change'}",cautious
+2025-02-16,hold,0.0,0.5,"volatility 1.77%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.77%, no change'}",cautious
+2025-02-17,hold,0.0,0.5,"volatility 1.39%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.39%, no change'}",cautious
+2025-02-18,hold,0.0,0.5,"volatility 1.06%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.06%, no change'}",cautious
+2025-02-19,hold,0.0,0.5,"volatility 1.06%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.06%, no change'}",cautious
+2025-02-20,hold,0.0,0.5,"volatility 1.15%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.15%, no change'}",cautious
+2025-02-21,hold,0.0,0.5,"volatility 1.31%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.31%, no change'}",cautious
+2025-02-22,hold,0.0,0.5,"volatility 1.31%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.31%, no change'}",cautious
+2025-02-23,hold,0.0,0.5,"volatility 1.31%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.31%, no change'}",cautious
+2025-02-24,hold,0.0,0.5,"volatility 1.81%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.81%, no change'}",cautious
+2025-02-25,hold,0.0,0.5,"volatility 1.93%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.93%, no change'}",cautious
+2025-02-26,hold,0.0,0.5,"volatility 2.10%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.10%, no change'}",cautious
+2025-02-27,hold,0.0,0.5,"volatility 2.14%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.14%, no change'}",cautious
+2025-02-28,hold,0.0,0.5,"volatility 2.08%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.08%, no change'}",cautious
+2025-03-01,hold,0.0,0.5,"volatility 2.22%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.22%, no change'}",cautious
+2025-03-02,sell,1.0,0.18,wild market: 14-day volatility 3.54% is above 3%,sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.18, 'reason': 'wild market: 14-day volatility 3.54% is above 3%'}",cautious
+2025-03-03,hold,0.0,0.5,"volatility 4.20%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.20%, no change'}",cautious
+2025-03-04,hold,0.0,0.5,"volatility 4.23%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.23%, no change'}",cautious
+2025-03-05,hold,0.0,0.5,"volatility 4.38%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.38%, no change'}",cautious
+2025-03-06,hold,0.0,0.5,"volatility 4.34%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.34%, no change'}",cautious
+2025-03-07,hold,0.0,0.5,"volatility 4.39%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.39%, no change'}",cautious
+2025-03-08,hold,0.0,0.5,"volatility 4.38%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.38%, no change'}",cautious
+2025-03-09,hold,0.0,0.5,"volatility 4.63%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.63%, no change'}",cautious
+2025-03-10,hold,0.0,0.5,"volatility 4.52%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.52%, no change'}",cautious
+2025-03-11,hold,0.0,0.5,"volatility 4.79%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.79%, no change'}",cautious
+2025-03-12,hold,0.0,0.5,"volatility 4.61%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.61%, no change'}",cautious
+2025-03-13,hold,0.0,0.5,"volatility 4.68%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.68%, no change'}",cautious
+2025-03-14,hold,0.0,0.5,"volatility 4.79%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.79%, no change'}",cautious
+2025-03-15,hold,0.0,0.5,"volatility 4.75%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 4.75%, no change'}",cautious
+2025-03-16,hold,0.0,0.5,"volatility 3.89%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.89%, no change'}",cautious
+2025-03-17,hold,0.0,0.5,"volatility 3.25%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.25%, no change'}",cautious
+2025-03-18,hold,0.0,0.5,"volatility 3.24%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.24%, no change'}",cautious
+2025-03-19,hold,0.0,0.5,"volatility 3.37%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.37%, no change'}",cautious
+2025-03-20,hold,0.0,0.5,"volatility 3.45%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.45%, no change'}",cautious
+2025-03-21,hold,0.0,0.5,"volatility 3.34%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.34%, no change'}",cautious
+2025-03-22,hold,0.0,0.5,"volatility 3.33%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.33%, no change'}",cautious
+2025-03-23,hold,0.0,0.5,"volatility 2.88%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.88%, no change'}",cautious
+2025-03-24,hold,0.0,0.5,"volatility 2.75%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.75%, no change'}",cautious
+2025-03-25,hold,0.0,0.5,"volatility 2.39%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.39%, no change'}",cautious
+2025-03-26,hold,0.0,0.5,"volatility 2.40%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.40%, no change'}",cautious
+2025-03-27,hold,0.0,0.5,"volatility 2.20%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.20%, no change'}",cautious
+2025-03-28,hold,0.0,0.5,"volatility 2.23%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.23%, no change'}",cautious
+2025-03-29,hold,0.0,0.5,"volatility 2.30%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.30%, no change'}",cautious
+2025-03-30,hold,0.0,0.5,"volatility 2.23%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.23%, no change'}",cautious
+2025-03-31,hold,0.0,0.5,"volatility 2.18%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.18%, no change'}",cautious
+2025-04-01,hold,0.0,0.5,"volatility 2.30%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.30%, no change'}",cautious
+2025-04-02,hold,0.0,0.5,"volatility 2.01%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.01%, no change'}",cautious
+2025-04-03,buy,0.5,0.06,calm market: 14-day volatility 1.87% is below 2%,buy,0.5,,"{'action': 'buy', 'size': 0.5, 'confidence': 0.06, 'reason': 'calm market: 14-day volatility 1.87% is below 2%'}",cautious
+2025-04-04,hold,0.0,0.5,"volatility 1.89%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.89%, no change'}",cautious
+2025-04-05,hold,0.0,0.5,"volatility 1.89%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.89%, no change'}",cautious
+2025-04-06,hold,0.0,0.5,"volatility 2.34%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.34%, no change'}",cautious
+2025-04-07,hold,0.0,0.5,"volatility 2.29%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.29%, no change'}",cautious
+2025-04-08,hold,0.0,0.5,"volatility 2.41%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.41%, no change'}",cautious
+2025-04-09,sell,1.0,0.15,wild market: 14-day volatility 3.44% is above 3%,sell,1.0,,"{'action': 'sell', 'size': 1.0, 'confidence': 0.15, 'reason': 'wild market: 14-day volatility 3.44% is above 3%'}",cautious
+2025-04-10,hold,0.0,0.5,"volatility 3.55%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.55%, no change'}",cautious
+2025-04-11,hold,0.0,0.5,"volatility 3.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.73%, no change'}",cautious
+2025-04-12,hold,0.0,0.5,"volatility 3.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.73%, no change'}",cautious
+2025-04-13,hold,0.0,0.5,"volatility 3.76%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.76%, no change'}",cautious
+2025-04-14,hold,0.0,0.5,"volatility 3.77%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.77%, no change'}",cautious
+2025-04-15,hold,0.0,0.5,"volatility 3.69%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.69%, no change'}",cautious
+2025-04-16,hold,0.0,0.5,"volatility 3.58%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.58%, no change'}",cautious
+2025-04-17,hold,0.0,0.5,"volatility 3.59%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.59%, no change'}",cautious
+2025-04-18,hold,0.0,0.5,"volatility 3.59%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.59%, no change'}",cautious
+2025-04-19,hold,0.0,0.5,"volatility 3.59%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.59%, no change'}",cautious
+2025-04-20,hold,0.0,0.5,"volatility 3.10%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.10%, no change'}",cautious
+2025-04-21,hold,0.0,0.5,"volatility 3.15%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.15%, no change'}",cautious
+2025-04-22,hold,0.0,0.5,"volatility 3.26%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 3.26%, no change'}",cautious
+2025-04-23,hold,0.0,0.5,"volatility 2.63%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.63%, no change'}",cautious
+2025-04-24,hold,0.0,0.5,"volatility 2.29%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.29%, no change'}",cautious
+2025-04-25,hold,0.0,0.5,"volatility 2.05%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.05%, no change'}",cautious
+2025-04-26,hold,0.0,0.5,"volatility 2.03%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.03%, no change'}",cautious
+2025-04-27,buy,0.5,0.02,calm market: 14-day volatility 1.96% is below 2%,buy,0.5,,"{'action': 'buy', 'size': 0.5, 'confidence': 0.02, 'reason': 'calm market: 14-day volatility 1.96% is below 2%'}",cautious
+2025-04-28,hold,0.0,0.5,"volatility 1.96%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.96%, no change'}",cautious
+2025-04-29,hold,0.0,0.5,"volatility 1.94%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.94%, no change'}",cautious
+2025-04-30,hold,0.0,0.5,"volatility 1.95%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.95%, no change'}",cautious
+2025-05-01,hold,0.0,0.5,"volatility 2.00%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.00%, no change'}",cautious
+2025-05-02,hold,0.0,0.5,"volatility 1.96%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.96%, no change'}",cautious
+2025-05-03,hold,0.0,0.5,"volatility 2.04%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.04%, no change'}",cautious
+2025-05-04,hold,0.0,0.5,"volatility 2.14%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.14%, no change'}",cautious
+2025-05-05,hold,0.0,0.5,"volatility 2.06%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.06%, no change'}",cautious
+2025-05-06,hold,0.0,0.5,"volatility 1.18%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.18%, no change'}",cautious
+2025-05-07,hold,0.0,0.5,"volatility 1.18%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.18%, no change'}",cautious
+2025-05-08,hold,0.0,0.5,"volatility 2.03%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.03%, no change'}",cautious
+2025-05-09,hold,0.0,0.5,"volatility 2.05%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.05%, no change'}",cautious
+2025-05-10,hold,0.0,0.5,"volatility 2.06%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.06%, no change'}",cautious
+2025-05-11,hold,0.0,0.5,"volatility 2.04%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.04%, no change'}",cautious
+2025-05-12,hold,0.0,0.5,"volatility 2.11%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.11%, no change'}",cautious
+2025-05-13,hold,0.0,0.5,"volatility 2.07%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.07%, no change'}",cautious
+2025-05-14,hold,0.0,0.5,"volatility 2.09%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.09%, no change'}",cautious
+2025-05-15,hold,0.0,0.5,"volatility 2.03%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.03%, no change'}",cautious
+2025-05-16,hold,0.0,0.5,"volatility 2.04%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.04%, no change'}",cautious
+2025-05-17,hold,0.0,0.5,"volatility 2.01%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.01%, no change'}",cautious
+2025-05-18,hold,0.0,0.5,"volatility 2.02%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.02%, no change'}",cautious
+2025-05-19,hold,0.0,0.5,"volatility 2.07%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.07%, no change'}",cautious
+2025-05-20,hold,0.0,0.5,"volatility 2.04%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.04%, no change'}",cautious
+2025-05-21,hold,0.0,0.5,"volatility 2.09%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.09%, no change'}",cautious
+2025-05-22,hold,0.0,0.5,"volatility 1.41%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.41%, no change'}",cautious
+2025-05-23,hold,0.0,0.5,"volatility 1.85%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.85%, no change'}",cautious
+2025-05-24,hold,0.0,0.5,"volatility 1.80%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.80%, no change'}",cautious
+2025-05-25,hold,0.0,0.5,"volatility 1.80%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.80%, no change'}",cautious
+2025-05-26,hold,0.0,0.5,"volatility 1.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.73%, no change'}",cautious
+2025-05-27,hold,0.0,0.5,"volatility 1.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.73%, no change'}",cautious
+2025-05-28,hold,0.0,0.5,"volatility 1.76%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.76%, no change'}",cautious
+2025-05-29,hold,0.0,0.5,"volatility 1.87%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.87%, no change'}",cautious
+2025-05-30,hold,0.0,0.5,"volatility 1.92%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.92%, no change'}",cautious
+2025-05-31,hold,0.0,0.5,"volatility 1.92%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.92%, no change'}",cautious
+2025-06-01,hold,0.0,0.5,"volatility 1.72%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.72%, no change'}",cautious
+2025-06-02,hold,0.0,0.5,"volatility 1.71%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.71%, no change'}",cautious
+2025-06-03,hold,0.0,0.5,"volatility 1.68%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.68%, no change'}",cautious
+2025-06-04,hold,0.0,0.5,"volatility 1.49%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.49%, no change'}",cautious
+2025-06-05,hold,0.0,0.5,"volatility 1.51%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.51%, no change'}",cautious
+2025-06-06,hold,0.0,0.5,"volatility 1.46%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.46%, no change'}",cautious
+2025-06-07,hold,0.0,0.5,"volatility 1.50%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.50%, no change'}",cautious
+2025-06-08,hold,0.0,0.5,"volatility 1.46%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.46%, no change'}",cautious
+2025-06-09,hold,0.0,0.5,"volatility 1.89%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.89%, no change'}",cautious
+2025-06-10,hold,0.0,0.5,"volatility 1.88%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.88%, no change'}",cautious
+2025-06-11,hold,0.0,0.5,"volatility 1.91%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.91%, no change'}",cautious
+2025-06-12,hold,0.0,0.5,"volatility 1.97%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.97%, no change'}",cautious
+2025-06-13,hold,0.0,0.5,"volatility 1.92%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.92%, no change'}",cautious
+2025-06-14,hold,0.0,0.5,"volatility 1.93%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.93%, no change'}",cautious
+2025-06-15,hold,0.0,0.5,"volatility 1.91%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.91%, no change'}",cautious
+2025-06-16,hold,0.0,0.5,"volatility 1.93%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.93%, no change'}",cautious
+2025-06-17,hold,0.0,0.5,"volatility 2.02%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.02%, no change'}",cautious
+2025-06-18,hold,0.0,0.5,"volatility 2.01%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.01%, no change'}",cautious
+2025-06-19,hold,0.0,0.5,"volatility 1.81%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.81%, no change'}",cautious
+2025-06-20,hold,0.0,0.5,"volatility 1.70%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.70%, no change'}",cautious
+2025-06-21,hold,0.0,0.5,"volatility 1.68%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.68%, no change'}",cautious
+2025-06-22,hold,0.0,0.5,"volatility 1.69%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.69%, no change'}",cautious
+2025-06-23,hold,0.0,0.5,"volatility 1.70%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.70%, no change'}",cautious
+2025-06-24,hold,0.0,0.5,"volatility 1.72%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.72%, no change'}",cautious
+2025-06-25,hold,0.0,0.5,"volatility 1.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.73%, no change'}",cautious
+2025-06-26,hold,0.0,0.5,"volatility 1.55%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.55%, no change'}",cautious
+2025-06-27,hold,0.0,0.5,"volatility 1.55%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.55%, no change'}",cautious
+2025-06-28,hold,0.0,0.5,"volatility 1.54%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.54%, no change'}",cautious
+2025-06-29,hold,0.0,0.5,"volatility 1.55%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.55%, no change'}",cautious
+2025-06-30,hold,0.0,0.5,"volatility 1.57%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.57%, no change'}",cautious
+2025-07-01,hold,0.0,0.5,"volatility 1.50%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.50%, no change'}",cautious
+2025-07-02,hold,0.0,0.5,"volatility 1.69%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.69%, no change'}",cautious
+2025-07-03,hold,0.0,0.5,"volatility 1.69%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.69%, no change'}",cautious
+2025-07-04,hold,0.0,0.5,"volatility 1.70%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.70%, no change'}",cautious
+2025-07-05,hold,0.0,0.5,"volatility 1.65%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.65%, no change'}",cautious
+2025-07-06,hold,0.0,0.5,"volatility 1.59%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.59%, no change'}",cautious
+2025-07-07,hold,0.0,0.5,"volatility 1.20%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.20%, no change'}",cautious
+2025-07-08,hold,0.0,0.5,"volatility 1.20%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.20%, no change'}",cautious
+2025-07-09,hold,0.0,0.5,"volatility 1.28%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.28%, no change'}",cautious
+2025-07-10,hold,0.0,0.5,"volatility 1.66%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.66%, no change'}",cautious
+2025-07-11,hold,0.0,0.5,"volatility 1.66%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.66%, no change'}",cautious
+2025-07-12,hold,0.0,0.5,"volatility 1.67%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.67%, no change'}",cautious
+2025-07-13,hold,0.0,0.5,"volatility 1.68%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.68%, no change'}",cautious
+2025-07-14,hold,0.0,0.5,"volatility 1.60%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.60%, no change'}",cautious
+2025-07-15,hold,0.0,0.5,"volatility 1.64%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.64%, no change'}",cautious
+2025-07-16,hold,0.0,0.5,"volatility 1.51%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.51%, no change'}",cautious
+2025-07-17,hold,0.0,0.5,"volatility 1.51%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.51%, no change'}",cautious
+2025-07-18,hold,0.0,0.5,"volatility 1.47%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.47%, no change'}",cautious
+2025-07-19,hold,0.0,0.5,"volatility 1.48%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.48%, no change'}",cautious
+2025-07-20,hold,0.0,0.5,"volatility 1.51%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.51%, no change'}",cautious
+2025-07-21,hold,0.0,0.5,"volatility 1.46%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.46%, no change'}",cautious
+2025-07-22,hold,0.0,0.5,"volatility 1.52%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.52%, no change'}",cautious
+2025-07-23,hold,0.0,0.5,"volatility 1.53%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.53%, no change'}",cautious
+2025-07-24,hold,0.0,0.5,"volatility 1.07%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.07%, no change'}",cautious
+2025-07-25,hold,0.0,0.5,"volatility 1.03%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.03%, no change'}",cautious
+2025-07-26,hold,0.0,0.5,"volatility 1.03%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.03%, no change'}",cautious
+2025-07-27,hold,0.0,0.5,"volatility 1.02%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.02%, no change'}",cautious
+2025-07-28,hold,0.0,0.5,"volatility 1.05%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.05%, no change'}",cautious
+2025-07-29,hold,0.0,0.5,"volatility 0.94%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.94%, no change'}",cautious
+2025-07-30,hold,0.0,0.5,"volatility 0.91%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.91%, no change'}",cautious
+2025-07-31,hold,0.0,0.5,"volatility 1.01%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.01%, no change'}",cautious
+2025-08-01,hold,0.0,0.5,"volatility 1.11%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.11%, no change'}",cautious
+2025-08-02,hold,0.0,0.5,"volatility 1.12%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.12%, no change'}",cautious
+2025-08-03,hold,0.0,0.5,"volatility 1.21%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.21%, no change'}",cautious
+2025-08-04,hold,0.0,0.5,"volatility 1.24%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.24%, no change'}",cautious
+2025-08-05,hold,0.0,0.5,"volatility 1.05%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.05%, no change'}",cautious
+2025-08-06,hold,0.0,0.5,"volatility 1.07%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.07%, no change'}",cautious
+2025-08-07,hold,0.0,0.5,"volatility 1.24%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.24%, no change'}",cautious
+2025-08-08,hold,0.0,0.5,"volatility 1.24%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.24%, no change'}",cautious
+2025-08-09,hold,0.0,0.5,"volatility 1.24%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.24%, no change'}",cautious
+2025-08-10,hold,0.0,0.5,"volatility 1.37%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.37%, no change'}",cautious
+2025-08-11,hold,0.0,0.5,"volatility 1.34%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.34%, no change'}",cautious
+2025-08-12,hold,0.0,0.5,"volatility 1.37%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.37%, no change'}",cautious
+2025-08-13,hold,0.0,0.5,"volatility 1.53%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.53%, no change'}",cautious
+2025-08-14,hold,0.0,0.5,"volatility 1.86%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.86%, no change'}",cautious
+2025-08-15,hold,0.0,0.5,"volatility 1.76%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.76%, no change'}",cautious
+2025-08-16,hold,0.0,0.5,"volatility 1.74%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.74%, no change'}",cautious
+2025-08-17,hold,0.0,0.5,"volatility 1.71%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.71%, no change'}",cautious
+2025-08-18,hold,0.0,0.5,"volatility 1.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.73%, no change'}",cautious
+2025-08-19,hold,0.0,0.5,"volatility 1.90%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.90%, no change'}",cautious
+2025-08-20,hold,0.0,0.5,"volatility 1.92%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.92%, no change'}",cautious
+2025-08-21,hold,0.0,0.5,"volatility 1.85%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.85%, no change'}",cautious
+2025-08-22,hold,0.0,0.5,"volatility 2.16%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.16%, no change'}",cautious
+2025-08-23,hold,0.0,0.5,"volatility 2.19%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.19%, no change'}",cautious
+2025-08-24,hold,0.0,0.5,"volatility 2.11%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.11%, no change'}",cautious
+2025-08-25,hold,0.0,0.5,"volatility 2.22%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.22%, no change'}",cautious
+2025-08-26,hold,0.0,0.5,"volatility 2.24%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.24%, no change'}",cautious
+2025-08-27,hold,0.0,0.5,"volatility 2.05%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.05%, no change'}",cautious
+2025-08-28,hold,0.0,0.5,"volatility 1.86%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.86%, no change'}",cautious
+2025-08-29,hold,0.0,0.5,"volatility 2.07%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.07%, no change'}",cautious
+2025-08-30,hold,0.0,0.5,"volatility 2.08%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.08%, no change'}",cautious
+2025-08-31,hold,0.0,0.5,"volatility 2.07%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.07%, no change'}",cautious
+2025-09-01,hold,0.0,0.5,"volatility 2.11%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.11%, no change'}",cautious
+2025-09-02,hold,0.0,0.5,"volatility 2.06%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.06%, no change'}",cautious
+2025-09-03,hold,0.0,0.5,"volatility 2.03%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.03%, no change'}",cautious
+2025-09-04,hold,0.0,0.5,"volatility 2.00%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.00%, no change'}",cautious
+2025-09-05,hold,0.0,0.5,"volatility 1.63%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.63%, no change'}",cautious
+2025-09-06,hold,0.0,0.5,"volatility 1.61%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.61%, no change'}",cautious
+2025-09-07,hold,0.0,0.5,"volatility 1.59%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.59%, no change'}",cautious
+2025-09-08,hold,0.0,0.5,"volatility 1.38%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.38%, no change'}",cautious
+2025-09-09,hold,0.0,0.5,"volatility 1.33%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.33%, no change'}",cautious
+2025-09-10,hold,0.0,0.5,"volatility 1.44%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.44%, no change'}",cautious
+2025-09-11,hold,0.0,0.5,"volatility 1.45%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.45%, no change'}",cautious
+2025-09-12,hold,0.0,0.5,"volatility 0.91%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.91%, no change'}",cautious
+2025-09-13,hold,0.0,0.5,"volatility 0.92%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.92%, no change'}",cautious
+2025-09-14,hold,0.0,0.5,"volatility 0.92%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.92%, no change'}",cautious
+2025-09-15,hold,0.0,0.5,"volatility 0.92%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.92%, no change'}",cautious
+2025-09-16,hold,0.0,0.5,"volatility 0.86%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.86%, no change'}",cautious
+2025-09-17,hold,0.0,0.5,"volatility 0.88%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.88%, no change'}",cautious
+2025-09-18,hold,0.0,0.5,"volatility 0.81%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.81%, no change'}",cautious
+2025-09-19,hold,0.0,0.5,"volatility 0.91%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.91%, no change'}",cautious
+2025-09-20,hold,0.0,0.5,"volatility 0.89%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.89%, no change'}",cautious
+2025-09-21,hold,0.0,0.5,"volatility 0.90%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.90%, no change'}",cautious
+2025-09-22,hold,0.0,0.5,"volatility 1.10%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.10%, no change'}",cautious
+2025-09-23,hold,0.0,0.5,"volatility 1.11%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.11%, no change'}",cautious
+2025-09-24,hold,0.0,0.5,"volatility 0.99%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 0.99%, no change'}",cautious
+2025-09-25,hold,0.0,0.5,"volatility 1.33%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.33%, no change'}",cautious
+2025-09-26,hold,0.0,0.5,"volatility 1.34%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.34%, no change'}",cautious
+2025-09-27,hold,0.0,0.5,"volatility 1.34%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.34%, no change'}",cautious
+2025-09-28,hold,0.0,0.5,"volatility 1.52%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.52%, no change'}",cautious
+2025-09-29,hold,0.0,0.5,"volatility 1.62%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.62%, no change'}",cautious
+2025-09-30,hold,0.0,0.5,"volatility 1.58%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.58%, no change'}",cautious
+2025-10-01,hold,0.0,0.5,"volatility 1.92%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.92%, no change'}",cautious
+2025-10-02,hold,0.0,0.5,"volatility 1.96%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.96%, no change'}",cautious
+2025-10-03,hold,0.0,0.5,"volatility 1.94%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.94%, no change'}",cautious
+2025-10-04,hold,0.0,0.5,"volatility 1.94%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.94%, no change'}",cautious
+2025-10-05,hold,0.0,0.5,"volatility 1.93%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.93%, no change'}",cautious
+2025-10-06,hold,0.0,0.5,"volatility 1.76%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.76%, no change'}",cautious
+2025-10-07,hold,0.0,0.5,"volatility 1.96%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.96%, no change'}",cautious
+2025-10-08,hold,0.0,0.5,"volatility 1.97%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.97%, no change'}",cautious
+2025-10-09,hold,0.0,0.5,"volatility 1.62%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.62%, no change'}",cautious
+2025-10-10,hold,0.0,0.5,"volatility 2.71%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.71%, no change'}",cautious
+2025-10-11,hold,0.0,0.5,"volatility 2.77%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.77%, no change'}",cautious
+2025-10-12,hold,0.0,0.5,"volatility 2.90%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.90%, no change'}",cautious
+2025-10-13,hold,0.0,0.5,"volatility 2.85%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.85%, no change'}",cautious
+2025-10-14,hold,0.0,0.5,"volatility 2.90%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.90%, no change'}",cautious
+2025-10-15,hold,0.0,0.5,"volatility 2.70%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.70%, no change'}",cautious
+2025-10-16,hold,0.0,0.5,"volatility 2.67%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.67%, no change'}",cautious
+2025-10-17,hold,0.0,0.5,"volatility 2.61%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.61%, no change'}",cautious
+2025-10-18,hold,0.0,0.5,"volatility 2.63%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.63%, no change'}",cautious
+2025-10-19,hold,0.0,0.5,"volatility 2.66%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.66%, no change'}",cautious
+2025-10-20,hold,0.0,0.5,"volatility 2.71%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.71%, no change'}",cautious
+2025-10-21,hold,0.0,0.5,"volatility 2.68%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.68%, no change'}",cautious
+2025-10-22,hold,0.0,0.5,"volatility 2.59%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.59%, no change'}",cautious
+2025-10-23,hold,0.0,0.5,"volatility 2.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.73%, no change'}",cautious
+2025-10-24,hold,0.0,0.5,"volatility 1.97%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.97%, no change'}",cautious
+2025-10-25,hold,0.0,0.5,"volatility 1.90%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.90%, no change'}",cautious
+2025-10-26,hold,0.0,0.5,"volatility 1.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.73%, no change'}",cautious
+2025-10-27,hold,0.0,0.5,"volatility 1.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.73%, no change'}",cautious
+2025-10-28,hold,0.0,0.5,"volatility 1.68%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.68%, no change'}",cautious
+2025-10-29,hold,0.0,0.5,"volatility 1.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.73%, no change'}",cautious
+2025-10-30,hold,0.0,0.5,"volatility 1.66%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.66%, no change'}",cautious
+2025-10-31,hold,0.0,0.5,"volatility 1.62%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.62%, no change'}",cautious
+2025-11-01,hold,0.0,0.5,"volatility 1.61%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.61%, no change'}",cautious
+2025-11-02,hold,0.0,0.5,"volatility 1.58%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.58%, no change'}",cautious
+2025-11-03,hold,0.0,0.5,"volatility 1.79%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.79%, no change'}",cautious
+2025-11-04,hold,0.0,0.5,"volatility 2.12%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.12%, no change'}",cautious
+2025-11-05,hold,0.0,0.5,"volatility 2.25%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.25%, no change'}",cautious
+2025-11-06,hold,0.0,0.5,"volatility 2.19%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.19%, no change'}",cautious
+2025-11-07,hold,0.0,0.5,"volatility 2.27%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.27%, no change'}",cautious
+2025-11-08,hold,0.0,0.5,"volatility 2.25%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.25%, no change'}",cautious
+2025-11-09,hold,0.0,0.5,"volatility 2.22%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.22%, no change'}",cautious
+2025-11-10,hold,0.0,0.5,"volatility 2.27%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.27%, no change'}",cautious
+2025-11-11,hold,0.0,0.5,"volatility 2.35%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.35%, no change'}",cautious
+2025-11-12,hold,0.0,0.5,"volatility 2.30%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.30%, no change'}",cautious
+2025-11-13,hold,0.0,0.5,"volatility 2.31%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.31%, no change'}",cautious
+2025-11-14,hold,0.0,0.5,"volatility 2.55%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.55%, no change'}",cautious
+2025-11-15,hold,0.0,0.5,"volatility 2.58%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.58%, no change'}",cautious
+2025-11-16,hold,0.0,0.5,"volatility 2.55%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.55%, no change'}",cautious
+2025-11-17,hold,0.0,0.5,"volatility 2.47%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.47%, no change'}",cautious
+2025-11-18,hold,0.0,0.5,"volatility 2.26%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.26%, no change'}",cautious
+2025-11-19,hold,0.0,0.5,"volatility 2.10%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.10%, no change'}",cautious
+2025-11-20,hold,0.0,0.5,"volatility 2.39%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.39%, no change'}",cautious
+2025-11-21,hold,0.0,0.5,"volatility 2.23%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.23%, no change'}",cautious
+2025-11-22,hold,0.0,0.5,"volatility 2.24%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.24%, no change'}",cautious
+2025-11-23,hold,0.0,0.5,"volatility 2.25%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.25%, no change'}",cautious
+2025-11-24,hold,0.0,0.5,"volatility 2.30%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.30%, no change'}",cautious
+2025-11-25,hold,0.0,0.5,"volatility 2.26%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.26%, no change'}",cautious
+2025-11-26,hold,0.0,0.5,"volatility 2.58%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.58%, no change'}",cautious
+2025-11-27,hold,0.0,0.5,"volatility 2.60%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.60%, no change'}",cautious
+2025-11-28,hold,0.0,0.5,"volatility 2.25%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.25%, no change'}",cautious
+2025-11-29,hold,0.0,0.5,"volatility 2.22%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.22%, no change'}",cautious
+2025-11-30,hold,0.0,0.5,"volatility 2.20%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.20%, no change'}",cautious
+2025-12-01,hold,0.0,0.5,"volatility 2.43%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.43%, no change'}",cautious
+2025-12-02,hold,0.0,0.5,"volatility 2.94%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.94%, no change'}",cautious
+2025-12-03,hold,0.0,0.5,"volatility 2.98%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.98%, no change'}",cautious
+2025-12-04,hold,0.0,0.5,"volatility 2.57%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.57%, no change'}",cautious
+2025-12-05,hold,0.0,0.5,"volatility 2.67%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.67%, no change'}",cautious
+2025-12-06,hold,0.0,0.5,"volatility 2.66%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.66%, no change'}",cautious
+2025-12-07,hold,0.0,0.5,"volatility 2.61%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.61%, no change'}",cautious
+2025-12-08,hold,0.0,0.5,"volatility 2.58%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.58%, no change'}",cautious
+2025-12-09,hold,0.0,0.5,"volatility 2.61%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.61%, no change'}",cautious
+2025-12-10,hold,0.0,0.5,"volatility 2.46%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.46%, no change'}",cautious
+2025-12-11,hold,0.0,0.5,"volatility 2.45%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.45%, no change'}",cautious
+2025-12-12,hold,0.0,0.5,"volatility 2.54%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.54%, no change'}",cautious
+2025-12-13,hold,0.0,0.5,"volatility 2.54%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.54%, no change'}",cautious
+2025-12-14,hold,0.0,0.5,"volatility 2.61%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.61%, no change'}",cautious
+2025-12-15,hold,0.0,0.5,"volatility 2.36%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 2.36%, no change'}",cautious
+2025-12-16,hold,0.0,0.5,"volatility 1.78%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.78%, no change'}",cautious
+2025-12-17,hold,0.0,0.5,"volatility 1.65%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.65%, no change'}",cautious
+2025-12-18,hold,0.0,0.5,"volatility 1.64%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.64%, no change'}",cautious
+2025-12-19,hold,0.0,0.5,"volatility 1.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.73%, no change'}",cautious
+2025-12-20,hold,0.0,0.5,"volatility 1.73%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.73%, no change'}",cautious
+2025-12-21,hold,0.0,0.5,"volatility 1.69%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.69%, no change'}",cautious
+2025-12-22,hold,0.0,0.5,"volatility 1.69%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.69%, no change'}",cautious
+2025-12-23,hold,0.0,0.5,"volatility 1.56%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.56%, no change'}",cautious
+2025-12-24,hold,0.0,0.5,"volatility 1.57%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.57%, no change'}",cautious
+2025-12-25,hold,0.0,0.5,"volatility 1.55%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.55%, no change'}",cautious
+2025-12-26,hold,0.0,0.5,"volatility 1.44%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.44%, no change'}",cautious
+2025-12-27,hold,0.0,0.5,"volatility 1.45%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.45%, no change'}",cautious
+2025-12-28,hold,0.0,0.5,"volatility 1.32%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.32%, no change'}",cautious
+2025-12-29,hold,0.0,0.5,"volatility 1.22%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.22%, no change'}",cautious
+2025-12-30,hold,0.0,0.5,"volatility 1.20%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.20%, no change'}",cautious
+2025-12-31,hold,0.0,0.5,"volatility 1.11%, no change",hold,0.0,,"{'action': 'hold', 'size': 0.0, 'confidence': 0.5, 'reason': 'volatility 1.11%, no change'}",cautious

@@ -8,6 +8,10 @@ It prints a scorecard and saves three files in evals/results/:
 - season_2025_equity.csv   each strategy's portfolio value on every day
 - season_2025_risk_log.csv every time the risk manager changed an agent's decision, and why
 - season_2025_decisions.csv every decision on every day: action, size, confidence, reason
+- season_2025_random.csv    the random trader's score for each of its 20 seeds
+
+The random trader is run once per seed (20 times). The scorecard shows its average,
+and the printout shows the range from its worst to its best seed.
 
 The agents (Momentum, Cautious) play with the risk manager on. Buy-and-hold plays
 without it, so it stays a plain reference point. Everything here is plain code:
@@ -20,6 +24,7 @@ import pandas as pd
 
 from arena.agents.cautious import cautious
 from arena.agents.momentum import momentum
+from arena.agents.random_trader import SEEDS, make_random_trader
 from arena.metrics import summarize
 from arena.prices import load_verified_prices
 from arena.risk import RiskManager
@@ -35,8 +40,29 @@ LINEUP = [
 ]
 
 
-def play_season(prices: pd.DataFrame):
-    """Run every strategy in LINEUP. Returns (scores, equity, risk_log, decisions) as tables."""
+def play_random(prices: pd.DataFrame, seeds=SEEDS) -> pd.DataFrame:
+    """Run the random trader once per seed, under the same risk manager as the agents."""
+    rows = []
+    for seed in seeds:
+        result = run_season(prices, make_random_trader(seed), name=f"random-seed-{seed}",
+                            risk=RiskManager())
+        rows.append({"seed": seed, **summarize(result)})
+    return pd.DataFrame(rows)
+
+
+def random_summary(per_seed: pd.DataFrame) -> dict:
+    """One scorecard row for the random trader: the average over all seeds."""
+    numbers = ["final_value", "total_return_%", "max_drawdown_%", "sharpe", "num_trades", "fees_paid"]
+    row = {"strategy": f"random (mean of {len(per_seed)})", "start_value": per_seed["start_value"].iloc[0]}
+    row.update({k: round(float(per_seed[k].mean()), 2) for k in numbers})
+    return row
+
+
+def play_season(prices: pd.DataFrame, seeds=SEEDS):
+    """Run every strategy in LINEUP plus the random trader.
+
+    Returns (scores, equity, risk_log, decisions, random_per_seed) as tables.
+    """
     scores, equity, risk_rows, decisions = [], [], [], []
     for name, strategy, use_risk in LINEUP:
         risk = RiskManager() if use_risk else None
@@ -48,30 +74,36 @@ def play_season(prices: pd.DataFrame):
             risk_rows.append({"strategy": name, "date": note.date, "asked": str(note.asked),
                               "approved": str(note.approved), "reason": note.reason})
     risk_log = pd.DataFrame(risk_rows, columns=["strategy", "date", "asked", "approved", "reason"])
+    per_seed = play_random(prices, seeds)
+    scores.append(random_summary(per_seed))
     return (pd.DataFrame(scores), pd.concat(equity, ignore_index=True), risk_log,
-            pd.concat(decisions, ignore_index=True))
+            pd.concat(decisions, ignore_index=True), per_seed)
 
 
 def main():
     prices = load_verified_prices()  # stops if prices.duckdb was edited
-    scores, equity, risk_log, decisions = play_season(prices)
+    scores, equity, risk_log, decisions, per_seed = play_season(prices)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     scores.to_csv(RESULTS_DIR / "season_2025_scores.csv", index=False)
     equity.to_csv(RESULTS_DIR / "season_2025_equity.csv", index=False)
     risk_log.to_csv(RESULTS_DIR / "season_2025_risk_log.csv", index=False)
     decisions.to_csv(RESULTS_DIR / "season_2025_decisions.csv", index=False)
+    per_seed.to_csv(RESULTS_DIR / "season_2025_random.csv", index=False)
 
     first, last = (pd.Timestamp(prices["date"].iloc[i]).date() for i in (0, -1))
     print(f"Season {first} to {last} ({len(prices)} days), $10,000 fake money each.\n")
     print(scores.to_string(index=False))
     baseline = scores.loc[scores["strategy"] == "buy-and-hold", "total_return_%"].iloc[0]
     print()
-    for _, row in scores[scores["strategy"] != "buy-and-hold"].iterrows():
+    r = per_seed["total_return_%"]
+    print(f"Random trader over {len(per_seed)} seeds: return from {r.min()}% to {r.max()}%, "
+          f"average {round(r.mean(), 2)}%. {int((r > baseline).sum())} of {len(r)} seeds beat buy-and-hold.")
+    for _, row in scores[scores["strategy"].isin([n for n, _, _ in LINEUP if n != "buy-and-hold"])].iterrows():
         verdict = "beat" if row["total_return_%"] > baseline else "did NOT beat"
         print(f"{row['strategy']} {verdict} buy-and-hold on return "
               f"({row['total_return_%']}% vs {baseline}%).")
-    print(f"\nRisk manager changed {len(risk_log)} decisions "
+    print(f"\nRisk manager changed {len(risk_log)} agent decisions "
           f"({risk_log['reason'].str.split(':').str[0].value_counts().to_dict()}). "
           f"Files saved in {RESULTS_DIR}/")
 
