@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 import duckdb
 
-from arena.prices import klines_to_dataframe, save_to_duckdb
+from arena.prices import klines_to_dataframe, read_snapshot, save_to_duckdb
 
 DAY_MS = 24 * 60 * 60 * 1000
 START_MS = int(datetime(2025, 1, 1, tzinfo=timezone.utc).timestamp() * 1000)
@@ -109,3 +109,36 @@ def test_snapshot_is_never_overwritten_by_accident(tmp_path):
     df, csv, sha = _snapshot(tmp_path)
     with pytest.raises(FileExistsError):
         write_snapshot(df, csv, sha)
+
+
+# ---------- the season refuses an edited database ----------
+
+def test_verified_load_accepts_a_fresh_build(tmp_path):
+    from arena.prices import load_verified_prices
+    db = str(tmp_path / "prices.duckdb")
+    save_to_duckdb(read_snapshot(), db)
+    assert len(load_verified_prices(db)) == 365
+
+
+def test_verified_load_refuses_an_edited_database(tmp_path):
+    import duckdb
+    from arena.prices import load_verified_prices
+    db = str(tmp_path / "prices.duckdb")
+    save_to_duckdb(read_snapshot(), db)
+    con = duckdb.connect(db)
+    con.execute("UPDATE btc_daily SET close = close * 1.01 WHERE date = DATE '2025-06-01'")
+    con.close()
+    with pytest.raises(ValueError, match="does not match the frozen snapshot"):
+        load_verified_prices(db)
+
+
+def test_verified_load_refuses_a_database_with_a_missing_day(tmp_path):
+    import duckdb
+    from arena.prices import load_verified_prices
+    db = str(tmp_path / "prices.duckdb")
+    save_to_duckdb(read_snapshot(), db)
+    con = duckdb.connect(db)
+    con.execute("DELETE FROM btc_daily WHERE date = DATE '2025-12-31'")
+    con.close()
+    with pytest.raises(ValueError):
+        load_verified_prices(db)

@@ -136,9 +136,9 @@ def buy_and_hold(history: pd.DataFrame, wallet: dict) -> dict:
 if __name__ == "__main__":
     # Run buy-and-hold on the real prices and print the scorecard.
     from arena.metrics import summarize
-    from arena.replay import load_prices
+    from arena.prices import load_verified_prices
 
-    result = run_season(load_prices(), buy_and_hold, name="buy-and-hold")
+    result = run_season(load_verified_prices(), buy_and_hold, name="buy-and-hold")
     eq = result.equity
     print(f"Season: {eq['date'].iloc[0]} to {eq['date'].iloc[-1]} ({len(eq)} days)")
     for key, value in summarize(result).items():

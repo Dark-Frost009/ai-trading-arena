@@ -20,7 +20,7 @@ import pandas as pd
 from arena.agents.cautious import cautious
 from arena.agents.momentum import momentum
 from arena.metrics import summarize
-from arena.replay import load_prices
+from arena.prices import load_verified_prices
 from arena.risk import RiskManager
 from arena.season import buy_and_hold, run_season
 
@@ -50,7 +50,7 @@ def play_season(prices: pd.DataFrame):
 
 
 def main():
-    prices = load_prices()
+    prices = load_verified_prices()  # stops if prices.duckdb was edited
     scores, equity, risk_log = play_season(prices)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)

@@ -118,6 +118,29 @@ def read_snapshot(csv_path: Path = SNAPSHOT_PATH, checksum_path: Path = CHECKSUM
     return df
 
 
+def load_verified_prices(db_path: str = DB_PATH, table: str = "btc_daily") -> pd.DataFrame:
+    """Load the season from DuckDB, but only if it exactly matches the frozen snapshot.
+
+    The CSV snapshot has a checksum; the DuckDB file does not. So before a season
+    starts we check the checksum of the CSV, then compare every price in DuckDB with it.
+    If someone edited prices.duckdb (or it is out of date), we stop with an error.
+    """
+    from arena.replay import ALLOWED_COLUMNS, load_prices  # imported here to avoid a loop
+
+    snapshot = read_snapshot()
+    db = load_prices(db_path, table)
+    a = snapshot[ALLOWED_COLUMNS].assign(date=pd.to_datetime(snapshot["date"]).dt.date)
+    b = db[ALLOWED_COLUMNS].assign(date=pd.to_datetime(db["date"]).dt.date)
+    try:
+        # Exact comparison of every value (no rounding allowed); number types may differ.
+        pd.testing.assert_frame_equal(a.reset_index(drop=True), b.reset_index(drop=True),
+                                      check_dtype=False, check_exact=True)
+    except AssertionError:
+        raise ValueError(f"{db_path} does not match the frozen snapshot {SNAPSHOT_PATH}. "
+                         "Rebuild it with: python -m arena.prices build") from None
+    return db
+
+
 def save_to_duckdb(df: pd.DataFrame, db_path: str, table: str = "btc_daily") -> None:
     """Write the table into DuckDB, replacing any older copy."""
     con = duckdb.connect(db_path)
