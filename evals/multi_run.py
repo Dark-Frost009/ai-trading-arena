@@ -3,6 +3,7 @@
 Run it with:
     python -m evals.multi_run --estimate   # only prints the expected time; calls nothing
     python -m evals.multi_run              # plays every run that isn't finished yet
+    python -m evals.multi_run --runs 2     # only runs 1 and 2 (about 6 hours instead of 9)
 
 Why: an LLM can answer the same question differently, so one season could be lucky or
 unlucky. We play the same window RUNS times at temperature 0.7 (the model may pick a less
@@ -148,11 +149,15 @@ def ollama_client(n: int):
 def main():
     parser = argparse.ArgumentParser(description="Repeat LLM runs on Q1 2025 (free, local).")
     parser.add_argument("--estimate", action="store_true", help="print the expected time and stop")
+    parser.add_argument("--runs", type=int, default=RUNS, help=f"how many repeat runs (default {RUNS})")
     args = parser.parse_args()
+    if args.runs < 1:
+        raise SystemExit("--runs must be 1 or more")
+    runs = range(1, args.runs + 1)
 
     prices = window_prices(load_verified_prices())
-    est = estimate(len(prices), seconds_per_call())
-    print(f"Window {WINDOW[0]} to {WINDOW[1]} ({len(prices)} days). {RUNS} runs x {est['calls_per_run']} calls.")
+    est = estimate(len(prices), seconds_per_call(), runs)
+    print(f"Window {WINDOW[0]} to {WINDOW[1]} ({len(prices)} days). {args.runs} runs x {est['calls_per_run']} calls.")
     print(f"Calls still to make: {est['missing_calls']}, at about {est['seconds_per_call']} s each "
           f"(measured on this computer) = about {est['hours']} hours. Cost: $0 (local model).")
     if args.estimate:
@@ -164,7 +169,7 @@ def main():
     per_seed.to_csv(OUT / "random_seeds.csv", index=False)
     print("Baselines and temperature-0 agents done (from the cache, $0).")
 
-    for n in range(1, RUNS + 1):
+    for n in runs:
         if is_finished(n):
             print(f"Run {n}: already finished, skipped.")
             continue

@@ -103,3 +103,8 @@ def test_temperature_0_agents_replay_q1_from_the_main_cache_for_free(folders):
 def test_cache_only_client_never_calls_a_model():
     with pytest.raises(llm.LLMServiceFailed, match="never calls"):
         llm.CacheOnlyClient("x").complete("s", "u")
+
+
+def test_estimate_for_fewer_runs(folders):
+    assert multi_run.estimate(90, 58.7, range(1, 3))["missing_calls"] == 2 * 180
+    assert multi_run.estimate(90, 58.7, range(1, 3))["hours"] == 5.9
