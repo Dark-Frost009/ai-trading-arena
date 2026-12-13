@@ -19,6 +19,7 @@ import hashlib
 import json
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 from arena.season import StopSeason
@@ -58,11 +59,38 @@ def estimate_cost(calls: int, input_tokens_per_call: int, output_tokens_per_call
     return calls * cost_usd(input_tokens_per_call, output_tokens_per_call, price_per_mtok)
 
 
+# Why the model stopped writing. "stop" / "end_turn" = it finished; "length" / "max_tokens" =
+# it hit the answer-length limit and was CUT OFF, so its JSON is usually unfinished.
+CUT_OFF_REASONS = {"length", "max_tokens"}
+OLLAMA_MAX_ANSWER_TOKENS = 300  # num_predict below
+
+
 @dataclass
 class Reply:
     text: str
     input_tokens: int
     output_tokens: int
+    done_reason: str = "unknown"  # the model's own stop reason, as the service reported it
+
+
+def was_cut_off(entry: dict) -> bool:
+    """True if this answer was cut off by the length limit.
+
+    New entries carry the model's done_reason. Answers saved before done_reason was recorded
+    (the first 2025 season) don't, so for those we use the next best sign: the answer used
+    the whole token limit."""
+    reason = entry.get("done_reason", "unknown")
+    if reason != "unknown":
+        return reason in CUT_OFF_REASONS
+    return entry.get("output_tokens", 0) >= OLLAMA_MAX_ANSWER_TOKENS
+
+
+def count_cut_off(entries) -> dict:
+    """How many answers were cut off, and how many of those we only inferred from token counts."""
+    entries = list(entries)
+    cut = [e for e in entries if was_cut_off(e)]
+    inferred = [e for e in cut if e.get("done_reason", "unknown") == "unknown"]
+    return {"answers": len(entries), "cut_off": len(cut), "cut_off_inferred_from_tokens": len(inferred)}
 
 
 class CallCapReached(StopSeason):
@@ -123,7 +151,8 @@ class AnthropicClient:
             text = ""  # becomes a logged "hold" through the risk manager
         else:
             text = next((b.text for b in response.content if b.type == "text"), "")
-        return Reply(text, response.usage.input_tokens, response.usage.output_tokens)
+        return Reply(text, response.usage.input_tokens, response.usage.output_tokens,
+                     done_reason=str(response.stop_reason))
 
 
 class OllamaClient:
@@ -151,7 +180,7 @@ class OllamaClient:
             "stream": False,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "format": DECISION_SCHEMA,  # Ollama "structured outputs": answer must match the schema
-            "options": {"temperature": 0, "seed": 42, "num_predict": 300},
+            "options": {"temperature": 0, "seed": 42, "num_predict": OLLAMA_MAX_ANSWER_TOKENS},
         }
         try:
             response = requests.post(f"{self.host}/api/chat", json=body, timeout=self.timeout)
@@ -160,7 +189,8 @@ class OllamaClient:
             text = data["message"]["content"]
         except Exception as err:  # Ollama not running, model not pulled, timeout, anything
             raise LLMServiceFailed(f"Ollama failed ({self.model}): {type(err).__name__}: {err}") from err
-        return Reply(text, int(data.get("prompt_eval_count", 0)), int(data.get("eval_count", 0)))
+        return Reply(text, int(data.get("prompt_eval_count", 0)), int(data.get("eval_count", 0)),
+                     done_reason=str(data.get("done_reason", "unknown")))
 
 
 class FakeClient:
@@ -175,7 +205,8 @@ class FakeClient:
 
     def complete(self, system: str, user: str) -> Reply:
         self.calls += 1
-        return Reply(self.answer(system, user), input_tokens=len(user) // 4, output_tokens=30)
+        return Reply(self.answer(system, user), input_tokens=len(user) // 4, output_tokens=30,
+                     done_reason="stop")
 
 
 class LLMGateway:
@@ -222,6 +253,8 @@ class LLMGateway:
                      "response": reply.text,
                      "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
                      "seconds": round(time.perf_counter() - started, 3),
+                     "answered_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                     "done_reason": reply.done_reason,
                      "cost_usd": cost_usd(reply.input_tokens, reply.output_tokens,
                                           self.client.price_per_mtok)}
             self._cache[key] = entry
@@ -230,6 +263,10 @@ class LLMGateway:
         _append_jsonl(self.log_path, {
             "agent": agent, "day": str(day), "model": self.client.model_id, "cached": cached,
             "seconds": round(time.perf_counter() - started, 3),
+            "logged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "answered_at": entry.get("answered_at", "unknown"),   # when the model wrote it
+            "done_reason": entry.get("done_reason", "unknown"),
+            "cut_off": was_cut_off(entry),
             "input_tokens": entry["input_tokens"], "output_tokens": entry["output_tokens"],
             "cost_usd": 0.0 if cached else entry["cost_usd"],
             "original_cost_usd": entry["cost_usd"],

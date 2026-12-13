@@ -198,6 +198,9 @@ def main():
             "seconds_waiting_this_run": round(sum(c["seconds"] for c in calls), 1),
             "seconds_per_new_call": round(sum(c["seconds"] for c in calls if not c["cached"])
                                           / max(gateway.paid_calls, 1), 2),
+            # Answers cut off at the length limit (their JSON is usually unfinished -> a hold).
+            "cut_off_by_agent": {agent: llm.count_cut_off(c for c in calls if c["agent"] == agent)
+                                 for agent in sorted({c["agent"] for c in calls})},
         }
         (RESULTS_DIR / "season_2025_llm_cost.json").write_text(json.dumps(summary, indent=2) + "\n")
         print("LLM usage:", summary)
