@@ -140,3 +140,93 @@ What happened:
 The run took about 14 hours on a laptop CPU (about 65-75 seconds per call once the prompts reached full length). It also needed one resume after a power cut: the season stopped at 550 of 730 answers, and re-running reused those from the cache and asked only the missing 180. Re-running now reads all 730 answers from `evals/llm_cache/llm_answers.jsonl`, takes seconds and costs $0. A golden test (`tests/test_golden.py`) replays the season from the cache alone and checks that the numbers are identical.
 
 Limits of this result: one year, one coin, one small model and one run per agent. It says nothing about future prices, and none of this is financial advice.
+
+## Week 3: leaderboard, fact-checker, repeat runs, skill vs luck
+
+### The model, and how slow it is
+
+Both LLM agents use `qwen3:4b-instruct` through Ollama: a 4.0-billion-parameter Qwen3 model in GGUF format, quantized to **Q4_K_M** (weights stored in about 4 bits, so the file is 2.5 GB and fits on a laptop). These details come from Ollama's model manifest on my laptop, the same information `ollama show qwen3:4b-instruct` prints.
+
+Speed is the biggest practical limit. On my laptop CPU an answer took about 30 seconds on day 1 and about 60-75 seconds once the prompt held the full 30 days (the average prompt was about 1,450 tokens). The average over 2025 was 64 seconds per answer for llm_momentum and 70 for llm_cautious, so a full season (730 answers) takes about 14 hours. That is why the repeat runs below use only Q1. A small 4-bit model is also more likely to misread numbers than a large one, which is part of what the fact-checker measures.
+
+### Answer metadata: timestamps and cut-off answers
+
+Every new answer now saves the time it was written (`answered_at`, UTC) and the model's own stop reason (`done_reason`). `"length"` means the answer hit the 300-token limit and was cut off, usually before its JSON was finished, so the risk manager turned it into a hold.
+
+```
+python -m evals.cut_off_count
+```
+
+In the 2025 season, 70 of llm_cautious's 365 answers were cut off and none of llm_momentum's. Those answers were saved before `done_reason` existed, so for them the count uses the next best sign: the answer used all 300 tokens. The cache key did not change, so all 730 saved answers still replay for $0.
+
+### Leaderboard
+
+```
+python -m evals.leaderboard
+```
+
+It ranks every strategy by return, using the saved results only (nothing is replayed), and compares each one with buy-and-hold. A tie is not a win, and the random trader is a baseline, so it never counts as an agent win. Output: `evals/results/leaderboard_2025.md` and `.csv`.
+
+| Rank | Strategy | Kind | Return | vs buy-and-hold | Max drawdown | Trades |
+|---|---|---|---|---|---|---|
+| 1 | llm_cautious | LLM agent | -1.53% | +6.00 pts | 2.00% | 19 |
+| 2 | random (mean of 20) | baseline | -6.75% | +0.78 pts | 19.74% | 33.25 |
+| 3 | buy-and-hold | baseline | -7.53% | 0 | 32.02% | 2 |
+| 4 | rule_cautious | rule agent | -7.71% | -0.18 pts | 18.27% | 6 |
+| 5 | rule_momentum | rule agent | -12.53% | -5.00 pts | 18.74% | 42 |
+| 6 | llm_momentum | LLM agent | -12.86% | -5.33 pts | 19.68% | 319 |
+
+llm_cautious is the only agent above buy-and-hold, and as Step 10 explains, that is because it stayed in cash in a falling year, not because it timed the market.
+
+### Fact-checker
+
+```
+python -m evals.fact_check
+```
+
+`arena/fact_check.py` checks each LLM reason against the exact table that agent saw that day (rebuilt from the data up to that day only, so it can't use the future). It is plain code: no model and no cost. It checks two kinds of claims:
+
+1. **Quoted prices.** Every price-like number must be in the table. Rounding is allowed: 111.6 matches 111.63.
+2. **Up or down.** "Rising", "falling" and similar words are compared with how the close really moved over 1, 7 and 30 days. A claim is only called wrong if it disagrees with all three, so a fair reading of a short dip isn't punished.
+
+Percentages, small counts ("3 days"), levels ("below 90"), vague claims ("strong momentum") and sentences with "not" in them are not checked. For a cut-off answer, only the part of the reason the model had written is checked.
+
+| Agent | Reasons | Had something checkable | Wrong | Wrong % of checkable |
+|---|---|---|---|---|
+| llm_momentum | 365 | 356 | 11 (all up/down claims) | 3.1% |
+| llm_cautious | 365 | 168 | 13 (12 up/down, 1 price) | 7.7% |
+
+An example it caught: on 2025-08-23 llm_momentum wrote "the close on day 0 is above the previous day's close", when it had fallen by 1.58. The checker is deliberately lenient, so it misses some mistakes too. On 2025-01-10 llm_momentum said prices were "near a recent high" and "trending upward over the last 10 days" after a fall from about 108. It passed, because the close had risen over 1 day and was just above 100 over the season. So read these numbers as a lower bound on how often the reasons are wrong. When I first ran the checker on the real reasons it was unfair in three ways: it read numbers out of the error note of cut-off answers, it treated "below 90" as a quote, and it didn't know 100 is the season start. I fixed those and added tests before counting.
+
+### Repeat runs on Q1 2025 (the spread)
+
+```
+python -m evals.multi_run --estimate   # expected time only
+python -m evals.multi_run              # plays the runs, resumable
+python -m evals.multi_run_report
+```
+
+At temperature 0 the model gives the same answer every time, so one run tells us nothing about how much the result could vary. Here each LLM agent plays Q1 2025 (90 days) three more times at temperature 0.7, with seed 1, 2 and 3. No run reuses the main cache. Each run saves its own answers in `evals/llm_cache/q1_runs/`, so if the laptop sleeps, the script waits, tries again, and carries on where it stopped. The baselines and the temperature-0 agents are replayed on the same 90 days from the cache for $0.
+
+On the same 90 days (played once): buy-and-hold -12.90%, rule_momentum -14.38%, rule_cautious -4.08%, llm_momentum at temperature 0 -7.30%, llm_cautious at temperature 0 -1.63%, random trader average -8.52% (worst -19.96%, best +0.71%).
+
+The repeat runs take about 9 hours on my laptop (540 answers at about 59 seconds each). **Results: not run yet.**
+
+### Skill vs luck
+
+```
+python -m evals.skill_vs_luck
+```
+
+The 20 random-trader runs show what luck alone produces on the same days. Each agent is ranked against them: beating 19 or 20 of 20 is the rough line for "better than luck usually gives". With 20 runs and one period, this is a rough guide, not proof.
+
+| Agent (full 2025 season) | Return | Random runs beaten | Verdict |
+|---|---|---|---|
+| rule_momentum | -12.53% | 7 of 20 | inside the range luck gives |
+| rule_cautious | -7.71% | 10 of 20 | inside the range luck gives |
+| llm_momentum | -12.86% | 7 of 20 | inside the range luck gives |
+| llm_cautious | -1.53% | 15 of 20 | inside the range luck gives |
+
+No agent, rule-based or LLM, shows skill above luck in 2025.
+
+Limits: one coin, one year (and one quarter for the repeat runs), one small local model, fake money. None of this says anything about future prices, and none of it is financial advice.
