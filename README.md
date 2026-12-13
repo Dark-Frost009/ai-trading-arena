@@ -202,15 +202,27 @@ An example it caught: on 2025-08-23 llm_momentum wrote "the close on day 0 is ab
 
 ```
 python -m evals.multi_run --estimate   # expected time only
-python -m evals.multi_run              # plays the runs, resumable
+python -m evals.multi_run --runs 2     # plays the runs, resumable
 python -m evals.multi_run_report
 ```
 
-At temperature 0 the model gives the same answer every time, so one run tells us nothing about how much the result could vary. Here each LLM agent plays Q1 2025 (90 days) three more times at temperature 0.7, with seed 1, 2 and 3. No run reuses the main cache. Each run saves its own answers in `evals/llm_cache/q1_runs/`, so if the laptop sleeps, the script waits, tries again, and carries on where it stopped. The baselines and the temperature-0 agents are replayed on the same 90 days from the cache for $0.
+At temperature 0 the model gives the same answer every time, so one run tells us nothing about how much the result could vary. Here each LLM agent plays Q1 2025 (90 days) two more times at temperature 0.7, with seed 1 and 2. (I planned three, but on my laptop that would have taken about 9 hours, so I chose two.) No run reuses the main cache. Each run saves its own answers in `evals/llm_cache/q1_runs/`, so if the laptop sleeps, the script waits, tries again, and carries on where it stopped. The baselines and the temperature-0 agents are replayed on the same 90 days from the cache for $0.
 
 On the same 90 days (played once): buy-and-hold -12.90%, rule_momentum -14.38%, rule_cautious -4.08%, llm_momentum at temperature 0 -7.30%, llm_cautious at temperature 0 -1.63%, random trader average -8.52% (worst -19.96%, best +0.71%).
 
-The repeat runs take about 9 hours on my laptop (540 answers at about 59 seconds each). **Results: not run yet.**
+Results of the two repeat runs (`evals/results/q1/report.md`):
+
+| Agent | Temperature 0 | Run 1 | Run 2 | Average | Beat buy-and-hold (-12.90%) |
+|---|---|---|---|---|---|
+| llm_momentum | -7.30% | -8.65% | -11.09% | -9.87% | 2 of 2 runs |
+| llm_cautious | -1.63% | -1.16% | -0.51% | -0.83% | 2 of 2 runs |
+
+What this shows:
+- **Both agents lost money in every run.** They lost less than buy-and-hold, but Q1 2025 was a falling quarter (BTC down about 13%), so losing less mostly means holding less BTC.
+- **llm_momentum varied more.** Its result moved by 2.4 points between the two runs (and by 3.8 points from the temperature-0 run). It traded about 85 times in each run, so small changes in its answers add up. llm_cautious stayed within about 1 point, because it barely traded (11 trades per run).
+- **Two runs is a small sample.** The spread here is a first look, not a reliable range.
+- **llm_cautious still gets cut off.** 13 of its 90 answers in run 1 and 14 in run 2 hit the 300-token limit (Ollama's done_reason was "length"), so they became holds. llm_momentum had none.
+- **Time:** run 1 took 198 minutes of model time (66 s per answer) and run 2 took 227 minutes (76 s per answer), so about 7 hours in total. One answer timed out after 5 minutes. The script waited, retried, and carried on from the 49 answers it had already saved, so nothing was lost or asked twice. Cost: $0.
 
 ### Skill vs luck
 
@@ -228,5 +240,14 @@ The 20 random-trader runs show what luck alone produces on the same days. Each a
 | llm_cautious | -1.53% | 15 of 20 | inside the range luck gives |
 
 No agent, rule-based or LLM, shows skill above luck in 2025.
+
+| Agent (Q1 2025) | Return | Random runs beaten | Verdict |
+|---|---|---|---|
+| rule_momentum | -14.38% | 1 of 20 | inside the range luck gives |
+| rule_cautious | -4.08% | 18 of 20 | inside the range luck gives |
+| llm_momentum (temp 0 / run 1 / run 2) | -7.30% / -8.65% / -11.09% | 12 / 10 / 5 of 20 | inside the range luck gives |
+| llm_cautious (temp 0 / run 1 / run 2) | -1.63% / -1.16% / -0.51% | 19 / 19 / 19 of 20 | better than luck usually gives |
+
+llm_cautious passes the line in Q1 in all three runs, but I don't read that as trading skill. The random trader always holds some BTC, so in a falling quarter almost any strategy that sits in cash beats most dice runs. Simply holding cash all quarter (0.00%) would have done better than every llm_cautious run. What the test does show is that its "stay out when it looks risky" style held up the same way across runs. It doesn't show that it can pick good moments to buy. A fairer next check would add an all-cash baseline and a rising period.
 
 Limits: one coin, one year (and one quarter for the repeat runs), one small local model, fake money. None of this says anything about future prices, and none of it is financial advice.

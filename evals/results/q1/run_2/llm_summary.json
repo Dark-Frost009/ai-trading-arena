@@ -1,0 +1,18 @@
+{
+  "model": "ollama:qwen3:4b-instruct@temperature=0.7,seed=2",
+  "answers": 180,
+  "seconds_of_model_time": 13596.3,
+  "cost_usd": 0.0,
+  "cut_off_by_agent": {
+    "llm_momentum": {
+      "answers": 90,
+      "cut_off": 0,
+      "cut_off_inferred_from_tokens": 0
+    },
+    "llm_cautious": {
+      "answers": 90,
+      "cut_off": 14,
+      "cut_off_inferred_from_tokens": 0
+    }
+  }
+}
