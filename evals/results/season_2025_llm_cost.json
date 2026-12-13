@@ -1,0 +1,12 @@
+{
+  "model": "ollama:qwen3:4b-instruct",
+  "calls": 730,
+  "paid_calls_this_run": 180,
+  "cached_calls_this_run": 550,
+  "cost_this_run_usd": 0.0,
+  "cost_of_all_answers_usd": 0.0,
+  "input_tokens": 1060139,
+  "output_tokens": 71026,
+  "seconds_waiting_this_run": 13815.7,
+  "seconds_per_new_call": 76.75
+}
