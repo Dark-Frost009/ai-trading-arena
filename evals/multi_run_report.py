@@ -87,9 +87,14 @@ def build_report(baselines: pd.DataFrame, runs: pd.DataFrame, summaries: list[di
             lines.append(f"| {a} | {_pct(temp0)} | {s['runs']} | {_pct(s['worst_%'])} | {_pct(s['best_%'])} "
                          f"| {_pct(s['mean_%'])} | {std} | {s['beat_buy_and_hold']} of {s['runs']} |")
         lines.append("")
+        cash = base["total_return_%"].get("all-cash")
         for a in agents:
             s = spread(runs, a, bh)
-            lines.append(f"- {a} beat buy-and-hold ({_pct(bh)}) in {s['beat_buy_and_hold']} of {s['runs']} runs.")
+            line = f"- {a} beat buy-and-hold ({_pct(bh)}) in {s['beat_buy_and_hold']} of {s['runs']} runs"
+            if cash is not None and not pd.isna(cash):
+                r = runs.loc[runs["strategy"] == a, "total_return_%"]
+                line += f", and beat simply holding cash ({_pct(cash)}) in {int((r > cash).sum())} of {s['runs']}"
+            lines.append(line + ".")
         if any(spread(runs, a, bh)["runs"] < 2 for a in agents):
             lines.append("- Fewer than 2 runs for some agents: no spread can be measured for them yet.")
 

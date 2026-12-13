@@ -175,6 +175,15 @@ def _carry_out(decision: dict, portfolio: Portfolio, price: float, date) -> None
 
 # ---------- baselines: simple strategies the AI agents must beat ----------
 
+def all_cash(history: pd.DataFrame, wallet: dict) -> dict:
+    """Never buy anything: keep all the cash, all season. Its return is always exactly 0%.
+
+    Why have it? In a falling market, any strategy that holds less BTC loses less.
+    Beating buy-and-hold or the random trader there can just mean "stayed in cash".
+    If an agent can't beat simply doing nothing, its trading added nothing."""
+    return {"action": "hold", "size": 0.0}
+
+
 def buy_and_hold(history: pd.DataFrame, wallet: dict) -> dict:
     """Decide to put all the cash into BTC on day 1 (filled at day 2's open), then do nothing."""
     if len(history) == 1:

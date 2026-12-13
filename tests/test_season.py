@@ -177,3 +177,11 @@ def test_selling_with_no_btc_is_simply_ignored():
     result = run_season(make_prices([100, 101, 102]), lambda h, w: {"action": "sell", "size": 1.0}, risk=NoLimits())
     assert result.portfolio.trades == []
     assert result.portfolio.cash == result.portfolio.starting_cash
+
+
+def test_all_cash_never_trades_and_ends_at_exactly_its_starting_cash():
+    from arena.risk import NoLimits
+    from arena.season import all_cash
+    result = run_season(make_prices([100 + (i * 7) % 13 for i in range(30)]), all_cash, risk=NoLimits())
+    assert result.portfolio.trades == [] and result.portfolio.fees_paid == 0
+    assert (result.equity["value"] == 10_000).all()

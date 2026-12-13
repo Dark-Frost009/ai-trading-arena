@@ -12,6 +12,11 @@ how many of the 20 random runs it beat:
 20 runs is a small sample and this is one market period, so the top-5% line is a rough
 guide, not a proof of skill. It reads saved files only and costs nothing.
 
+The random trader always holds some BTC, so in a falling market a strategy that just sits
+in cash beats most random runs without any skill. That is why each agent is also compared
+with the all-cash baseline (never buys, always 0%): "beats cash?" says whether its trading
+did better than doing nothing at all.
+
 It writes evals/results/skill_vs_luck.md, covering:
 - the full 2025 season (evals/results/season_2025_scores.csv and season_2025_random.csv)
 - Q1 2025 (evals/results/q1/), including every finished repeat run, if those files exist.
@@ -40,13 +45,19 @@ def luck_rank(agent_return: float, random_returns) -> dict:
     return {"beaten": beaten, "of": len(r), "verdict": verdict}
 
 
+BASELINES = ["buy-and-hold", "all-cash"]
+
+
 def table(scores: pd.DataFrame, random_returns, period: str) -> pd.DataFrame:
-    agents = scores[~scores["strategy"].isin(["buy-and-hold"]) & ~scores["strategy"].str.startswith("random")]
+    agents = scores[~scores["strategy"].isin(BASELINES) & ~scores["strategy"].str.startswith("random")]
+    cash_rows = scores.loc[scores["strategy"] == "all-cash", "total_return_%"]
+    cash = float(cash_rows.iloc[0]) if len(cash_rows) else None
     out = []
     for _, s in agents.iterrows():
         label = s["strategy"] if "run" not in s or pd.isna(s.get("run")) else f"{s['strategy']} run {int(s['run'])}"
         out.append({"period": period, "agent": label, "return_%": s["total_return_%"],
-                    **luck_rank(s["total_return_%"], random_returns)})
+                    **luck_rank(s["total_return_%"], random_returns),
+                    "beats_cash": None if cash is None else bool(s["total_return_%"] > cash)})
     return pd.DataFrame(out)
 
 
@@ -59,9 +70,11 @@ def to_markdown(t: pd.DataFrame, random_returns_by_period: dict) -> str:
         r = pd.Series(rr)
         lines += [f"## {period}", "",
                   f"Random runs: worst {r.min():+.2f}%, median {r.median():+.2f}%, best {r.max():+.2f}%.", "",
-                  "| Agent | Return | Random runs beaten | Verdict |", "|---|---|---|---|"]
+                  "| Agent | Return | Random runs beaten | Verdict | Beats cash (0%)? |", "|---|---|---|---|---|"]
         for row in t[t["period"] == period].to_dict("records"):
-            lines.append(f"| {row['agent']} | {row['return_%']:+.2f}% | {row['beaten']} of {row['of']} | {row['verdict']} |")
+            cash = "-" if row["beats_cash"] is None or pd.isna(row["beats_cash"]) else ("yes" if row["beats_cash"] else "no")
+            lines.append(f"| {row['agent']} | {row['return_%']:+.2f}% | {row['beaten']} of {row['of']} "
+                         f"| {row['verdict']} | {cash} |")
         lines.append("")
     return "\n".join(lines)
 

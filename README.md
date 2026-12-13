@@ -250,4 +250,10 @@ No agent, rule-based or LLM, shows skill above luck in 2025.
 
 llm_cautious passes the line in Q1 in all three runs, but I don't read that as trading skill. The random trader always holds some BTC, so in a falling quarter almost any strategy that sits in cash beats most dice runs. Simply holding cash all quarter (0.00%) would have done better than every llm_cautious run. What the test does show is that its "stay out when it looks risky" style held up the same way across runs. It doesn't show that it can pick good moments to buy. A fairer next check would add an all-cash baseline and a rising period.
 
+### All-cash baseline
+
+`all-cash` never buys anything, so it always ends at exactly 0% with no fees. It plays in every season next to buy-and-hold and the random trader, and the leaderboard, the Q1 report and skill vs luck all now say whether each agent beat it.
+
+No agent beat holding cash, in either period. In 2025 every agent, rule-based or LLM, lost money. In Q1 every run of every agent lost money too, so llm_cautious's "better than luck" result in Q1 sits below simply doing nothing (-1.63%, -1.16% and -0.51% against 0.00%). The random trader's blind spot is real: in a falling market, sitting in cash beats most dice runs.
+
 Limits: one coin, one year (and one quarter for the repeat runs), one small local model, fake money. None of this says anything about future prices, and none of it is financial advice.

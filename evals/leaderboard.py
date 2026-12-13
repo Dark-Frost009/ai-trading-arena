@@ -26,6 +26,7 @@ RESULTS_DIR = Path("evals/results")
 SCORES_FILE = RESULTS_DIR / "season_2025_scores.csv"
 RANDOM_FILE = RESULTS_DIR / "season_2025_random.csv"
 BASELINE = "buy-and-hold"
+CASH = "all-cash"
 
 COLUMNS = ["rank", "strategy", "kind", "total_return_%", "vs_buy_and_hold_pts",
            "beats_buy_and_hold", "max_drawdown_%", "sharpe", "num_trades", "fees_paid"]
@@ -36,7 +37,7 @@ NOTE = ("One season (2025), one coin (BTC), fake money. "
 
 def kind_of(strategy: str) -> str:
     """Label each row so a reader can tell baselines from agents."""
-    if strategy == BASELINE or strategy.startswith("random"):
+    if strategy in (BASELINE, CASH) or strategy.startswith("random"):
         return "baseline"
     if strategy.startswith("llm_"):
         return "LLM agent"
@@ -89,6 +90,11 @@ def to_markdown(board: pd.DataFrame, random_note: str | None = None) -> str:
     winners = agents[agents["beats_buy_and_hold"]]["strategy"].tolist()
     lines.append("")
     lines.append(f"Agents that beat buy-and-hold on return: {', '.join(winners) if winners else 'none'}.")
+    if CASH in set(board["strategy"]):
+        cash = float(board.loc[board["strategy"] == CASH, "total_return_%"].iloc[0])
+        above_cash = agents[agents["total_return_%"] > cash]["strategy"].tolist()
+        lines.append(f"Agents that beat simply holding cash ({cash:+.2f}%): "
+                     f"{', '.join(above_cash) if above_cash else 'none'}.")
     if random_note:
         lines.append(f"Random trader range: {random_note}. Its row above is the average.")
     lines.append(NOTE)

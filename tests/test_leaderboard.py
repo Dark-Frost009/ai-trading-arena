@@ -93,3 +93,9 @@ def test_markdown_has_one_line_per_strategy():
     rows = [line for line in to_markdown(board).splitlines() if line.startswith("| ") and line[2].isdigit()]
     assert len(rows) == 4
     assert rows[0].startswith("| 1 | random (mean of 20) | baseline | -6.75% | +0.78 pts |")
+
+
+def test_all_cash_is_a_baseline_and_agents_are_compared_with_it():
+    assert kind_of("all-cash") == "baseline"
+    text = to_markdown(build_leaderboard(scores(REAL_2025 + [("all-cash", 0.0), ("llm_cautious", -1.53)])))
+    assert "Agents that beat simply holding cash (+0.00%): none." in text

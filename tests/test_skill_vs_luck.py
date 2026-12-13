@@ -34,7 +34,7 @@ def test_baselines_are_not_ranked_and_runs_are_labelled():
     assert t["agent"].tolist() == ["llm_momentum (temp 0)", "llm_momentum run 2"]
     assert t["beaten"].tolist() == [3, 20]
     text = to_markdown(t, {"Q1 2025": RANDOM})
-    assert "| llm_momentum run 2 | +9.50% | 20 of 20 | better than luck usually gives |" in text
+    assert "| llm_momentum run 2 | +9.50% | 20 of 20 | better than luck usually gives | - |" in text
 
 
 def test_real_2025_season_no_agent_is_above_luck():
@@ -59,3 +59,18 @@ def test_q1_section_appears_when_q1_results_exist(tmp_path, monkeypatch):
     skill_vs_luck.main()
     text = (tmp_path / "skill_vs_luck.md").read_text()
     assert "## Q1 2025" in text and "| llm_cautious run 1 | -2.00% | 8 of 20 |" in text
+
+
+def test_agents_are_compared_with_holding_cash():
+    scores = pd.DataFrame([
+        {"strategy": "buy-and-hold", "total_return_%": -12.9},
+        {"strategy": "all-cash", "total_return_%": 0.0},
+        {"strategy": "llm_cautious", "total_return_%": -0.51},
+        {"strategy": "llm_momentum", "total_return_%": 3.0},
+    ])
+    t = table(scores, RANDOM, "Q1 2025").set_index("agent")
+    assert "all-cash" not in t.index                      # a baseline, not ranked
+    assert t.loc["llm_cautious", "beats_cash"] == False   # noqa: E712
+    assert t.loc["llm_momentum", "beats_cash"] == True    # noqa: E712
+    text = to_markdown(t.reset_index(), {"Q1 2025": RANDOM})
+    assert "| llm_cautious | -0.51% | 10 of 20 | inside the range luck gives | no |" in text

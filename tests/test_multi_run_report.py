@@ -28,6 +28,7 @@ def test_report_shows_temp0_separately_and_counts_wins():
     text = build_report(BASE, THREE, [])
     assert "| llm_momentum | -7.30% | 3 | -14.00% | -6.00% | -10.00% | 4.00 pts | 2 of 3 |" in text
     assert "llm_cautious beat buy-and-hold (-12.90%) in 3 of 3 runs." in text
+    assert "holding cash" not in text   # no all-cash row in these made-up baselines
     assert "Not financial advice" in text
 
 
@@ -52,3 +53,10 @@ def test_cost_time_and_cut_off_table():
 def test_missing_buy_and_hold_is_an_error():
     with pytest.raises(ValueError, match="buy-and-hold"):
         build_report(BASE[BASE["strategy"] != "buy-and-hold"], THREE, [])
+
+
+def test_runs_are_compared_with_holding_cash():
+    base = pd.concat([BASE, pd.DataFrame([{"strategy": "all-cash", "total_return_%": 0.0,
+                                           "max_drawdown_%": 0.0, "num_trades": 0.0}])])
+    text = build_report(base, THREE, [])
+    assert "llm_cautious beat buy-and-hold (-12.90%) in 3 of 3 runs, and beat simply holding cash (+0.00%) in 0 of 3." in text

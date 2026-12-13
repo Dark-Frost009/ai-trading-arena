@@ -41,7 +41,7 @@ from arena import llm
 from arena.metrics import summarize
 from arena.prices import load_verified_prices
 from arena.risk import NoLimits, RiskManager
-from arena.season import buy_and_hold, run_season
+from arena.season import all_cash, buy_and_hold, run_season
 
 RESULTS_DIR = Path("evals/results")
 LLM_CACHE = Path("evals/llm_cache/llm_answers.jsonl")   # kept in git, so anyone can re-run for $0
@@ -53,9 +53,13 @@ DEFAULT_LOCAL_MODEL = "qwen3:4b-instruct"
 TYPICAL_TOKENS = (900, 60)    # (input, output) per call
 WORST_TOKENS = (1500, 400)
 
+# Plain-code reference points that every agent is compared with (no risk manager).
+BASELINES = ("buy-and-hold", "all-cash")
+
 # (name, strategy, referee). A fresh referee is made for every run.
 LINEUP = [
     ("buy-and-hold", buy_and_hold, NoLimits),
+    ("all-cash", all_cash, NoLimits),
     ("rule_momentum", rule_momentum, RiskManager),
     ("rule_cautious", rule_cautious, RiskManager),
 ]
@@ -176,7 +180,7 @@ def main():
     r = per_seed["total_return_%"]
     print(f"Random trader over {len(per_seed)} seeds: return from {r.min()}% to {r.max()}%, "
           f"average {round(r.mean(), 2)}%. {int((r > baseline).sum())} of {len(r)} seeds beat buy-and-hold.")
-    agent_names = [n for n, _, _ in list(LINEUP) + extra if n != "buy-and-hold"]
+    agent_names = [n for n, _, _ in list(LINEUP) + extra if n not in BASELINES]
     for _, row in scores[scores["strategy"].isin(agent_names)].iterrows():
         verdict = "beat" if row["total_return_%"] > baseline else "did NOT beat"
         print(f"{row['strategy']} {verdict} buy-and-hold on return "

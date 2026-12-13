@@ -19,6 +19,8 @@ from evals.first_season import LINEUP, LLM_CACHE, llm_lineup, play_season
 GOLDEN_SCORES = {
     "buy-and-hold": {"final_value": 9247.42, "total_return_%": -7.53, "max_drawdown_%": 32.02,
                      "sharpe": 0.02, "num_trades": 2, "fees_paid": 19.26},
+    "all-cash": {"final_value": 10000.0, "total_return_%": 0.0, "max_drawdown_%": 0.0,
+                 "sharpe": 0.0, "num_trades": 0, "fees_paid": 0.0},
     "rule_momentum": {"final_value": 8747.09, "total_return_%": -12.53, "max_drawdown_%": 18.74,
                  "sharpe": -0.64, "num_trades": 42, "fees_paid": 298.29},
     "rule_cautious": {"final_value": 9228.90, "total_return_%": -7.71, "max_drawdown_%": 18.27,
@@ -90,7 +92,7 @@ def test_llm_season_replays_from_cache_for_free(tmp_path):
 def test_lineup_risk_flags():
     """Agents play under the risk manager; only buy-and-hold has no limits."""
     referees = {name: referee for name, _, referee in LINEUP}
-    assert referees == {"buy-and-hold": NoLimits, "rule_momentum": RiskManager,
+    assert referees == {"buy-and-hold": NoLimits, "all-cash": NoLimits, "rule_momentum": RiskManager,
                         "rule_cautious": RiskManager}
 
 
