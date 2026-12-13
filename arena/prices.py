@@ -10,8 +10,15 @@ and write down its checksum (a fingerprint of the file's exact bytes).
 Every later run checks the fingerprint first, so a changed file is caught.
 
 Commands (run from the project folder):
-    python -m arena.prices download   # one time only, needs internet
-    python -m arena.prices build      # check the snapshot, then load it into DuckDB
+    python -m arena.prices download           # one time only, needs internet
+    python -m arena.prices build              # check the snapshot, then load it into DuckDB
+    python -m arena.prices download-rising    # the second, rising-market snapshot (one time only)
+
+There are two frozen snapshots:
+- 2025 (the main season): a mostly falling year.
+- Q4 2023 (RISING_*): 1 Oct to 31 Dec 2023, a quarter when BTC went clearly up, used to
+  check whether an agent only looks good in falling markets. It is small (92 days), so it
+  is read straight from its checked CSV, with no DuckDB copy.
 """
 
 import hashlib
@@ -36,6 +43,13 @@ SEASON_END = date(2025, 12, 31)
 SNAPSHOT_PATH = Path("data/btc_daily_2025.csv")
 CHECKSUM_PATH = Path("data/btc_daily_2025.csv.sha256")
 DB_PATH = "data/prices.duckdb"
+
+# The rising-market snapshot. Chosen because BTC went from about 27,000 to about 42,300
+# (+57%) with its worst fall from a high only about 7%: a clear, steady climb.
+RISING_START = date(2023, 10, 1)
+RISING_END = date(2023, 12, 31)
+RISING_SNAPSHOT_PATH = Path("data/btc_daily_2023q4.csv")
+RISING_CHECKSUM_PATH = Path("data/btc_daily_2023q4.csv.sha256")
 
 
 def fetch_klines(start: date, end: date, symbol: str = "BTCUSDT") -> list:
@@ -141,6 +155,19 @@ def load_verified_prices(db_path: str = DB_PATH, table: str = "btc_daily") -> pd
     return db
 
 
+def load_rising_prices() -> pd.DataFrame:
+    """The rising-market season (Q4 2023), only after checking its checksum and contents.
+
+    Returned in the same shape as load_verified_prices: the replay columns, dates as
+    timestamps, oldest day first."""
+    from arena.replay import ALLOWED_COLUMNS  # imported here to avoid a loop
+
+    df = read_snapshot(RISING_SNAPSHOT_PATH, RISING_CHECKSUM_PATH, start=RISING_START, end=RISING_END)
+    df = df[ALLOWED_COLUMNS].copy()
+    df["date"] = pd.to_datetime(df["date"])
+    return df.sort_values("date").reset_index(drop=True)
+
+
 def save_to_duckdb(df: pd.DataFrame, db_path: str, table: str = "btc_daily") -> None:
     """Write the table into DuckDB, replacing any older copy."""
     con = duckdb.connect(db_path)
@@ -152,13 +179,14 @@ def save_to_duckdb(df: pd.DataFrame, db_path: str, table: str = "btc_daily") -> 
 
 # ---------- commands ----------
 
-def download() -> None:
-    raw = fetch_klines(SEASON_START, SEASON_END)
+def download(start: date = SEASON_START, end: date = SEASON_END,
+             csv_path: Path = SNAPSHOT_PATH, checksum_path: Path = CHECKSUM_PATH) -> None:
+    raw = fetch_klines(start, end)
     df = klines_to_dataframe(raw)
-    df = df[(df["date"] >= SEASON_START) & (df["date"] <= SEASON_END)].reset_index(drop=True)
-    validate_prices(df, start=SEASON_START, end=SEASON_END)
-    digest = write_snapshot(df)
-    print(f"Saved {len(df)} days ({SEASON_START} to {SEASON_END}) to {SNAPSHOT_PATH}")
+    df = df[(df["date"] >= start) & (df["date"] <= end)].reset_index(drop=True)
+    validate_prices(df, start=start, end=end)
+    digest = write_snapshot(df, csv_path, checksum_path)  # refuses to overwrite a frozen file
+    print(f"Saved {len(df)} days ({start} to {end}) to {csv_path}")
     print(f"SHA-256: {digest}")
 
 
@@ -176,7 +204,9 @@ if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "download":
         download()
+    elif command == "download-rising":
+        download(RISING_START, RISING_END, RISING_SNAPSHOT_PATH, RISING_CHECKSUM_PATH)
     elif command == "build":
         build()
     else:
-        print("Usage: python -m arena.prices download | build")
+        print("Usage: python -m arena.prices download | download-rising | build")
