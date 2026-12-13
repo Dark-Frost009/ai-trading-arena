@@ -1,0 +1,7 @@
+rank,strategy,kind,total_return_%,vs_buy_and_hold_pts,beats_buy_and_hold,max_drawdown_%,sharpe,num_trades,fees_paid
+1,llm_cautious,LLM agent,-1.53,6.0,True,2.0,-0.86,19.0,5.85
+2,random (mean of 20),baseline,-6.75,0.78,True,19.74,-0.25,33.25,94.34
+3,buy-and-hold,baseline,-7.53,0.0,False,32.02,0.02,2.0,19.26
+4,rule_cautious,rule agent,-7.71,-0.18,False,18.27,-0.37,6.0,28.38
+5,rule_momentum,rule agent,-12.53,-5.0,False,18.74,-0.64,42.0,298.29
+6,llm_momentum,LLM agent,-12.86,-5.33,False,19.68,-0.61,319.0,624.07
