@@ -112,3 +112,31 @@ Cost and safety controls (`arena/llm.py`):
 - **Service failures stop the run.** If the model service itself fails (Ollama not running, bad key, no internet, rate limit), the season stops with an error instead of logging holds, so a broken run can't pass for an agent that chose to sit still. Re-running picks up from the cache for free.
 
 To see the exact prompt for a day without calling anything: `python -m evals.llm_preview llm_momentum 2025-06-15`. Add `--run` to also ask the local model and time its answer.
+
+## Step 10: first season with LLM agents (free, local)
+
+```
+python -m evals.first_season --llm
+```
+
+Both LLM agents played 2025 with `qwen3:4b-instruct` running on my laptop through Ollama. That was 730 calls (365 days × 2 agents), at a cost of $0. Each agent starts with $10,000 of fake money and plays under the same risk manager as the rule agents.
+
+| Strategy | Final value | Return | Max drawdown | Sharpe | Trades | Fees |
+|---|---|---|---|---|---|---|
+| Buy-and-hold | $9,247.42 | -7.53% | 32.02% | 0.02 | 2 | $19.26 |
+| rule_momentum | $8,747.09 | -12.53% | 18.74% | -0.64 | 42 | $298.29 |
+| rule_cautious | $9,228.90 | -7.71% | 18.27% | -0.37 | 6 | $28.38 |
+| llm_momentum | $8,714.18 | -12.86% | 19.68% | -0.61 | 319 | $624.07 |
+| llm_cautious | $9,847.18 | -1.53% | 2.00% | -0.86 | 19 | $5.85 |
+| Random trader (mean of 20 seeds) | $9,325.14 | -6.75% | 19.74% | -0.25 | 33.25 | $94.34 |
+
+What happened:
+- **llm_momentum did not beat buy-and-hold, and did slightly worse than the rule version.** It traded 319 times, almost every day. The $624 it paid in fees (about 6% of the starting money) explains most of its loss. The risk manager cut 71 of its buys down to the 75% position limit.
+- **llm_cautious lost only 1.53%, but that is not skill.** It sat almost entirely in cash all year, with about 1% of its value in BTC on average. In a year when the price fell, staying out lost little. Its Sharpe (-0.86) is the worst in the table, and in a rising year the same behaviour would most likely have lost to buy-and-hold.
+- **70 of llm_cautious's 365 answers (19%) were unreadable.** The model wrote long explanations, and they were cut off at the 300-token answer limit before the JSON was finished. The safe fallback turned each one into a logged hold. All 70 had begun with `"action": "hold"`, so the result would very likely be the same, but it is still a weakness. A shorter required reason should fix it.
+- **The written reasons sometimes misread the numbers.** For example, on 10 January llm_momentum said prices were "trending upward over the last 10 days", although they had just fallen from about 108 to 100. The reasons are the model's own text, not a checked explanation of the decision.
+- The risk manager's loss limit and cooldown never triggered for either LLM agent.
+
+The run took about 14 hours on a laptop CPU (about 65-75 seconds per call once the prompts reached full length). It also needed one resume after a power cut: the season stopped at 550 of 730 answers, and re-running reused those from the cache and asked only the missing 180. Re-running now reads all 730 answers from `evals/llm_cache/llm_answers.jsonl`, takes seconds and costs $0. A golden test (`tests/test_golden.py`) replays the season from the cache alone and checks that the numbers are identical.
+
+Limits of this result: one year, one coin, one small model and one run per agent. It says nothing about future prices, and none of this is financial advice.
