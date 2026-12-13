@@ -1,8 +1,8 @@
 # Multi-run report: Q1 2025
 
-Q1 2025 only (90 days), one coin (BTC), fake money. Past results say nothing about future prices. Not financial advice.
+Q1 2025 only (90 days, a falling quarter), one coin (BTC), fake money. Past results say nothing about future prices. Not financial advice.
 
-## Same 90 days, played once (plain code, or LLM at temperature 0 from the cache)
+## The same days, played once (plain code, or the LLM agents at temperature 0)
 
 | Strategy | Return | Max drawdown | Trades |
 |---|---|---|---|

@@ -19,7 +19,8 @@ did better than doing nothing at all.
 
 It writes evals/results/skill_vs_luck.md, covering:
 - the full 2025 season (evals/results/season_2025_scores.csv and season_2025_random.csv)
-- Q1 2025 (evals/results/q1/), including every finished repeat run, if those files exist.
+- Q1 2025, a falling quarter (evals/results/q1/), and Q4 2023, a rising quarter
+  (evals/results/rising/), each including every finished repeat run, if those files exist.
 """
 
 from pathlib import Path
@@ -28,6 +29,7 @@ import pandas as pd
 
 RESULTS = Path("evals/results")
 Q1 = RESULTS / "q1"
+RISING = RESULTS / "rising"
 SKILL_LINE = 19  # beat at least 19 of 20 random runs (top 5%)
 
 
@@ -84,10 +86,13 @@ def main():
     full = pd.read_csv(RESULTS / "season_2025_scores.csv")
     rr = pd.read_csv(RESULTS / "season_2025_random.csv")["total_return_%"].tolist()
     parts.append(table(full, rr, "Full 2025 season")); randoms["Full 2025 season"] = rr
-    if (Q1 / "baselines.csv").exists():
-        q1_rr = pd.read_csv(Q1 / "random_seeds.csv")["total_return_%"].tolist()
-        q1 = [pd.read_csv(Q1 / "baselines.csv")] + [pd.read_csv(f) for f in sorted(Q1.glob("run_*/scores.csv"))]
-        parts.append(table(pd.concat(q1, ignore_index=True), q1_rr, "Q1 2025")); randoms["Q1 2025"] = q1_rr
+    for folder, period in ((Q1, "Q1 2025"), (RISING, "Q4 2023 (rising)")):
+        if (folder / "baselines.csv").exists():
+            rr_p = pd.read_csv(folder / "random_seeds.csv")["total_return_%"].tolist()
+            tables = [pd.read_csv(folder / "baselines.csv")]
+            tables += [pd.read_csv(f) for f in sorted(folder.glob("run_*/scores.csv"))]
+            parts.append(table(pd.concat(tables, ignore_index=True), rr_p, period))
+            randoms[period] = rr_p
     t = pd.concat(parts, ignore_index=True)
     text = to_markdown(t, randoms)
     (RESULTS / "skill_vs_luck.md").write_text(text, encoding="utf-8")

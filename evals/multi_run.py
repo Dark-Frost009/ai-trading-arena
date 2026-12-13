@@ -4,6 +4,7 @@ Run it with:
     python -m evals.multi_run --estimate   # only prints the expected time; calls nothing
     python -m evals.multi_run              # plays every run that isn't finished yet
     python -m evals.multi_run --runs 2     # only runs 1 and 2 (about 6 hours instead of 9)
+    python -m evals.multi_run --period rising --runs 2 --estimate   # the rising-market check
 
 Why: an LLM can answer the same question differently, so one season could be lucky or
 unlucky. We play the same window RUNS times at temperature 0.7 (the model may pick a less
@@ -26,6 +27,11 @@ are all in the main cache already, so that part is free and calls no model.
 
 Results go to evals/results/q1/: baselines.csv, random_seeds.csv and one folder per run.
 Then `python -m evals.multi_run_report` writes the report.
+
+--period rising plays the same thing on the second frozen snapshot, Q4 2023 (1 Oct to
+31 Dec 2023, 92 days, BTC up about 57%), saved in evals/results/rising/. Its temperature-0
+answers are NOT cached yet, so they are asked live (free, local) and saved in the main
+answer cache, which makes that part resumable too.
 """
 
 import argparse
@@ -38,7 +44,7 @@ import pandas as pd
 from arena import llm
 from arena.agents.llm_agent import LLMAgent
 from arena.metrics import summarize
-from arena.prices import load_verified_prices
+from arena.prices import load_rising_prices, load_verified_prices
 from arena.risk import RiskManager
 from arena.season import run_season
 from evals.first_season import DEFAULT_LOCAL_MODEL, LLM_CACHE, play_season
@@ -51,6 +57,29 @@ OUT = Path("evals/results/q1")
 RUN_CACHE_DIR = Path("evals/llm_cache/q1_runs")
 RETRIES = 5            # tries per run before giving up (e.g. the laptop went to sleep)
 RETRY_WAIT_SECONDS = 60
+TEMP0_LIVE = False     # Q1: temperature-0 answers are already cached, so never call the model
+
+# The two periods. "q1" is the falling quarter; "rising" is the rising-market check.
+PERIODS = {
+    "q1": {"window": ("2025-01-01", "2025-03-31"), "out": Path("evals/results/q1"),
+           "cache_dir": Path("evals/llm_cache/q1_runs"), "temp0_live": False},
+    "rising": {"window": ("2023-10-01", "2023-12-31"), "out": Path("evals/results/rising"),
+               "cache_dir": Path("evals/llm_cache/rising_runs"), "temp0_live": True},
+}
+
+
+def use_period(name: str) -> None:
+    """Point every function in this file at one period's dates and folders."""
+    global WINDOW, OUT, RUN_CACHE_DIR, TEMP0_LIVE
+    p = PERIODS[name]
+    WINDOW, OUT, RUN_CACHE_DIR, TEMP0_LIVE = p["window"], p["out"], p["cache_dir"], p["temp0_live"]
+
+
+def period_prices(name: str) -> pd.DataFrame:
+    """The checked prices for a period: Q1 is cut from the 2025 data, rising has its own file."""
+    if name == "rising":
+        return load_rising_prices()
+    return window_prices(load_verified_prices(), PERIODS[name]["window"])
 
 
 def window_prices(prices: pd.DataFrame, window=WINDOW) -> pd.DataFrame:
@@ -74,31 +103,50 @@ def answers_saved(path: Path) -> int:
     return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip()) if path.exists() else 0
 
 
-def seconds_per_call(cache_path: Path = LLM_CACHE, window=WINDOW) -> float:
-    """Average time of one answer on THIS computer, measured from the main run's saved answers
-    for the same days (each saved answer records how long it took)."""
-    entries = [json.loads(line) for line in cache_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+def _entries(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()] if path.exists() else []
+
+
+def seconds_per_call(cache_path: Path | None = None, window=None) -> float:
+    """Average time of one answer on THIS computer, measured from saved answers
+    (each saved answer records how long it took). Q1 uses the main run's answers for the
+    same days; the rising period has none yet, so it uses the Q1 repeat runs' answers."""
+    window, cache_path = window or WINDOW, cache_path or LLM_CACHE
     start, end = (pd.Timestamp(d) for d in window)
-    times = [e["seconds"] for e in entries if start <= pd.Timestamp(e["day"]) <= end]
+    times = [e["seconds"] for e in _entries(cache_path) if start <= pd.Timestamp(e["day"]) <= end]
     if not times:
-        raise ValueError("No saved answers for this window to time from")
+        times = [e["seconds"] for f in sorted(PERIODS["q1"]["cache_dir"].glob("run_*.jsonl")) for e in _entries(f)]
+    if not times:
+        raise ValueError("No saved answers to time from")
     return sum(times) / len(times)
+
+
+def temp0_answers_saved(cache_path: Path | None = None, window=None) -> int:
+    """How many temperature-0 answers for this period's days are already in the main cache."""
+    window, cache_path = window or WINDOW, cache_path or LLM_CACHE
+    start, end = (pd.Timestamp(d) for d in window)
+    return sum(1 for e in _entries(cache_path) if e["model"] == f"ollama:{DEFAULT_LOCAL_MODEL}"
+               and e["agent"] in AGENTS and start <= pd.Timestamp(e["day"]) <= end)
 
 
 def estimate(days: int, per_call: float, runs=range(1, RUNS + 1)) -> dict:
     """Expected time for the calls that are still missing (finished answers are skipped)."""
     calls_per_run = days * len(AGENTS)
     missing = sum(0 if is_finished(n) else max(calls_per_run - answers_saved(run_cache(n)), 0) for n in runs)
-    return {"calls_per_run": calls_per_run, "missing_calls": missing,
+    temp0_missing = max(calls_per_run - temp0_answers_saved(), 0) if TEMP0_LIVE else 0
+    missing += temp0_missing
+    return {"calls_per_run": calls_per_run, "missing_calls": missing, "temp0_missing": temp0_missing,
             "seconds_per_call": round(per_call, 1), "hours": round(missing * per_call / 3600, 1)}
 
 
-def play_baselines(prices: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def play_baselines(prices: pd.DataFrame, client=None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Baselines, rule agents, random seeds and the temperature-0 LLM agents, on the window.
 
-    The LLM part replays the main cache only (CacheOnlyClient), so it is free."""
-    gateway = llm.LLMGateway(llm.CacheOnlyClient(f"ollama:{DEFAULT_LOCAL_MODEL}"),
-                             cache_path=LLM_CACHE, log_path=OUT / "main_replay_calls.jsonl")
+    By default the LLM part replays the main cache only (CacheOnlyClient), so it is free.
+    For a period with no cached answers, pass the real temperature-0 client: new answers
+    are saved in the main cache as they arrive, so a stopped run resumes."""
+    client = client or llm.CacheOnlyClient(f"ollama:{DEFAULT_LOCAL_MODEL}")
+    gateway = llm.LLMGateway(client, cache_path=LLM_CACHE, log_path=OUT / "main_replay_calls.jsonl")
     extra = [(name, LLMAgent(name, gateway), RiskManager) for name in AGENTS]
     scores, _, _, _, per_seed = play_season(prices, extra_lineup=extra)
     scores = scores.replace({"strategy": {a: f"{a} (temp 0)" for a in AGENTS}})
@@ -129,17 +177,23 @@ def play_run(prices: pd.DataFrame, n: int, client) -> pd.DataFrame:
     return table
 
 
-def play_run_with_retries(prices, n, make_client, retries=RETRIES, wait=RETRY_WAIT_SECONDS, sleep=time.sleep):
-    """Play run n; if the model service fails (sleep, Ollama restart), wait and resume."""
+def with_retries(play, label: str, retries=RETRIES, wait=RETRY_WAIT_SECONDS, sleep=time.sleep):
+    """Call play(); if the model service fails (sleep, Ollama restart), wait and try again.
+    Every answer received so far is saved, so each new try carries on where the last stopped."""
     for attempt in range(1, retries + 1):
         try:
-            return play_run(prices, n, make_client(n))
+            return play()
         except llm.LLMServiceFailed as err:
-            print(f"  run {n}, try {attempt} of {retries} failed: {err}")
+            print(f"  {label}, try {attempt} of {retries} failed: {err}")
             if attempt == retries:
                 raise
-            print(f"  waiting {wait} s, then carrying on from the {answers_saved(run_cache(n))} saved answers")
+            print(f"  waiting {wait} s, then carrying on from the saved answers")
             sleep(wait)
+
+
+def play_run_with_retries(prices, n, make_client, retries=RETRIES, wait=RETRY_WAIT_SECONDS, sleep=time.sleep):
+    """Play run n; if the model service fails (sleep, Ollama restart), wait and resume."""
+    return with_retries(lambda: play_run(prices, n, make_client(n)), f"run {n}", retries, wait, sleep)
 
 
 def ollama_client(n: int):
@@ -150,24 +204,34 @@ def main():
     parser = argparse.ArgumentParser(description="Repeat LLM runs on Q1 2025 (free, local).")
     parser.add_argument("--estimate", action="store_true", help="print the expected time and stop")
     parser.add_argument("--runs", type=int, default=RUNS, help=f"how many repeat runs (default {RUNS})")
+    parser.add_argument("--period", choices=sorted(PERIODS), default="q1",
+                        help="q1 = Q1 2025 (falling, default); rising = Q4 2023 (rising)")
     args = parser.parse_args()
-    if args.runs < 1:
-        raise SystemExit("--runs must be 1 or more")
+    use_period(args.period)
+    if args.runs < 0:
+        raise SystemExit("--runs must be 0 or more (0 = only the baselines and temperature-0 agents)")
     runs = range(1, args.runs + 1)
 
-    prices = window_prices(load_verified_prices())
+    prices = period_prices(args.period)
     est = estimate(len(prices), seconds_per_call(), runs)
     print(f"Window {WINDOW[0]} to {WINDOW[1]} ({len(prices)} days). {args.runs} runs x {est['calls_per_run']} calls.")
     print(f"Calls still to make: {est['missing_calls']}, at about {est['seconds_per_call']} s each "
           f"(measured on this computer) = about {est['hours']} hours. Cost: $0 (local model).")
+    if TEMP0_LIVE:
+        print(f"  of which {est['temp0_missing']} are the temperature-0 answers (not cached yet for this period).")
     if args.estimate:
         return
 
     OUT.mkdir(parents=True, exist_ok=True)
-    scores, per_seed = play_baselines(prices)
+    if TEMP0_LIVE:
+        temp0 = llm.OllamaClient(DEFAULT_LOCAL_MODEL)   # temperature 0, seed 42, same as the main season
+        print(f"Temperature-0 agents: playing ({temp0_answers_saved()} answers already saved) ...")
+        scores, per_seed = with_retries(lambda: play_baselines(prices, temp0), "temperature-0 agents")
+    else:
+        scores, per_seed = play_baselines(prices)
     scores.to_csv(OUT / "baselines.csv", index=False)
     per_seed.to_csv(OUT / "random_seeds.csv", index=False)
-    print("Baselines and temperature-0 agents done (from the cache, $0).")
+    print("Baselines and temperature-0 agents done ($0).")
 
     for n in runs:
         if is_finished(n):
