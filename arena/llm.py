@@ -162,13 +162,24 @@ class OllamaClient:
     on http://localhost:11434. No account, no API key, no cost; it just uses your CPU/GPU.
     Here we can set temperature 0 (always pick the most likely next word) and a fixed seed,
     which makes answers as repeatable as the hardware allows. The cache still guarantees it.
+    For repeat runs (evals/multi_run.py) we use temperature 0.7, so the model sometimes picks
+    a less likely word and its answers vary, and a different seed per run.
     """
 
     price_per_mtok = FREE
 
-    def __init__(self, model: str, host: str = "http://localhost:11434", timeout: float = 300):
+    def __init__(self, model: str, host: str = "http://localhost:11434", timeout: float = 300,
+                 temperature: float = 0, seed: int = 42):
         self.model = model
-        self.model_id = f"ollama:{model}"
+        self.temperature = temperature
+        self.seed = seed
+        # The model id is part of the cache key. The default settings keep the plain id,
+        # so answers already cached for the main run still match. Any other temperature
+        # or seed gets its own id, so answers from different settings are never mixed up.
+        if (temperature, seed) == (0, 42):
+            self.model_id = f"ollama:{model}"
+        else:
+            self.model_id = f"ollama:{model}@temperature={temperature},seed={seed}"
         self.host = host.rstrip("/")
         self.timeout = timeout
 
@@ -180,7 +191,8 @@ class OllamaClient:
             "stream": False,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "format": DECISION_SCHEMA,  # Ollama "structured outputs": answer must match the schema
-            "options": {"temperature": 0, "seed": 42, "num_predict": OLLAMA_MAX_ANSWER_TOKENS},
+            "options": {"temperature": self.temperature, "seed": self.seed,
+                        "num_predict": OLLAMA_MAX_ANSWER_TOKENS},
         }
         try:
             response = requests.post(f"{self.host}/api/chat", json=body, timeout=self.timeout)
@@ -191,6 +203,19 @@ class OllamaClient:
             raise LLMServiceFailed(f"Ollama failed ({self.model}): {type(err).__name__}: {err}") from err
         return Reply(text, int(data.get("prompt_eval_count", 0)), int(data.get("eval_count", 0)),
                      done_reason=str(data.get("done_reason", "unknown")))
+
+
+class CacheOnlyClient:
+    """For replaying a run that is already fully cached: any answer not in the cache stops
+    the run instead of calling the model."""
+
+    price_per_mtok = FREE
+
+    def __init__(self, model_id: str):
+        self.model_id = model_id
+
+    def complete(self, system: str, user: str) -> Reply:
+        raise LLMServiceFailed(f"Answer not in the cache for {self.model_id}; this replay never calls a model.")
 
 
 class FakeClient:

@@ -19,3 +19,5 @@ data/*.duckdb.wal
 
 # LLM call log (prompts and answers for one run); the cache in evals/llm_cache/ is kept
 evals/results/llm_calls.jsonl
+evals/results/q1/main_replay_calls.jsonl
+evals/results/q1/run_*/llm_calls.jsonl
