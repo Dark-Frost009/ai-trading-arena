@@ -2,7 +2,7 @@
 
 Run it with:
     python -m evals.cut_off_count                                   # the main answer cache
-    python -m evals.cut_off_count evals/llm_cache/q1_runs/run_1.jsonl --examples 2
+    python -m evals.cut_off_count evals/llm_cache/before_fix/q1_runs/run_1.jsonl --examples 2
 
 A cut-off answer usually has unfinished JSON, so the risk manager turns it into a hold.
 Answers saved since done_reason was recorded carry the model's own reason ("length" means
