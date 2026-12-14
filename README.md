@@ -133,7 +133,7 @@ Both LLM agents played 2025 with `qwen3:4b-instruct` running on my laptop throug
 What happened:
 - **llm_momentum did not beat buy-and-hold, and did slightly worse than the rule version.** It traded 319 times, almost every day. The $624 it paid in fees (about 6% of the starting money) explains most of its loss. The risk manager cut 71 of its buys down to the 75% position limit.
 - **llm_cautious lost only 1.53%, but that is not skill.** It sat almost entirely in cash all year, with about 1% of its value in BTC on average. In a year when the price fell, staying out lost little. Its Sharpe (-0.86) is the worst in the table, and in a rising year the same behaviour would most likely have lost to buy-and-hold.
-- **70 of llm_cautious's 365 answers (19%) were unreadable.** The model wrote long explanations, and they were cut off at the 300-token answer limit before the JSON was finished. The safe fallback turned each one into a logged hold. All 70 had begun with `"action": "hold"`, so the result would very likely be the same, but it is still a weakness. A shorter required reason should fix it.
+- **70 of llm_cautious's 365 answers (19%) were unreadable.** The model wrote long explanations, and they were cut off at the 300-token answer limit before the JSON was finished. The safe fallback turned each one into a logged hold. All 70 had begun with `"action": "hold"`, so the result would very likely be the same, but it is still a weakness. This was fixed later (see "Bug found and fixed" below). The 2025 season was not re-run, so these numbers are still from before the fix, and the 70 days are now counted as errors.
 - **The written reasons sometimes misread the numbers.** For example, on 10 January llm_momentum said prices were "trending upward over the last 10 days", although they had just fallen from about 108 to 100. The reasons are the model's own text, not a checked explanation of the decision.
 - The risk manager's loss limit and cooldown never triggered for either LLM agent.
 
@@ -208,9 +208,11 @@ python -m evals.multi_run_report
 
 At temperature 0 the model gives the same answer every time, so one run tells us nothing about how much the result could vary. Here each LLM agent plays Q1 2025 (90 days) two more times at temperature 0.7, with seed 1 and 2. (I planned three, but on my laptop that would have taken about 9 hours, so I chose two.) No run reuses the main cache. Each run saves its own answers in `evals/llm_cache/q1_runs/`, so if the laptop sleeps, the script waits, tries again, and carries on where it stopped. The baselines and the temperature-0 agents are replayed on the same 90 days from the cache for $0.
 
-On the same 90 days (played once): buy-and-hold -12.90%, rule_momentum -14.38%, rule_cautious -4.08%, llm_momentum at temperature 0 -7.30%, llm_cautious at temperature 0 -1.63%, random trader average -8.52% (worst -19.96%, best +0.71%).
+On the same 90 days (played once): buy-and-hold -12.90%, rule_momentum -14.38%, rule_cautious -4.08%, llm_momentum at temperature 0 -7.30%, llm_cautious at temperature 0 **-0.30%** (after the cut-off fix; -1.63% before it), random trader average -8.52% (worst -19.96%, best +0.71%).
 
-Results of the two repeat runs (`evals/results/q1/report.md`):
+The two repeat runs below were played **before** the cut-off fix and were not re-run (that would have taken about 8 more hours). Their llm_cautious numbers include 13-14 cut-off answers per run that became holds.
+
+Results of the two repeat runs (before the fix; `evals/results/before_fix/q1/report.md`):
 
 | Agent | Temperature 0 | Run 1 | Run 2 | Average | Beat buy-and-hold (-12.90%) |
 |---|---|---|---|---|---|
@@ -246,9 +248,10 @@ No agent, rule-based or LLM, shows skill above luck in 2025.
 | rule_momentum | -14.38% | 1 of 20 | inside the range luck gives |
 | rule_cautious | -4.08% | 18 of 20 | inside the range luck gives |
 | llm_momentum (temp 0 / run 1 / run 2) | -7.30% / -8.65% / -11.09% | 12 / 10 / 5 of 20 | inside the range luck gives |
-| llm_cautious (temp 0 / run 1 / run 2) | -1.63% / -1.16% / -0.51% | 19 / 19 / 19 of 20 | better than luck usually gives |
+| llm_cautious, temp 0, after the fix | -0.30% | 19 of 20 | better than luck usually gives |
+| llm_cautious, before the fix (temp 0 / run 1 / run 2) | -1.63% / -1.16% / -0.51% | 19 / 19 / 19 of 20 | better than luck usually gives |
 
-llm_cautious passes the line in Q1 in all three runs, but I don't read that as trading skill. The random trader always holds some BTC, so in a falling quarter almost any strategy that sits in cash beats most dice runs. Simply holding cash all quarter (0.00%) would have done better than every llm_cautious run. What the test does show is that its "stay out when it looks risky" style held up the same way across runs. It doesn't show that it can pick good moments to buy. A fairer next check would add an all-cash baseline and a rising period.
+llm_cautious passes the line in Q1 in every run, before and after the fix, but I don't read that as trading skill. The random trader always holds some BTC, so in a falling quarter almost any strategy that sits in cash beats most dice runs. Simply holding cash all quarter (0.00%) would have done better than every llm_cautious run. What the test does show is that its "stay out when it looks risky" style held up the same way across runs. It doesn't show that it can pick good moments to buy. A fairer next check would add an all-cash baseline and a rising period.
 
 ### All-cash baseline
 
@@ -273,16 +276,51 @@ The question: does llm_cautious only look good because 2025 and Q1 2025 were fal
 | llm_momentum (temp 0 / run 1 / run 2) | +21.90% / +22.85% / +19.88% |
 | rule_momentum | +20.20% |
 | rule_cautious | +12.34% |
-| llm_cautious (temp 0 / run 1 / run 2) | +8.82% / +10.13% / +10.60% |
 | all-cash | 0.00% |
+| **llm_cautious, temp 0, after the cut-off fix** | **-1.29%** |
 
-**Answer: yes, llm_cautious's good results came mostly from holding cash.** In the rising quarter it made only about +9-11%, against +51% for buy-and-hold, and it beat only 2 of the 20 random runs in every run, close to the bottom of what luck gives. In the falling quarter the same habit put it near the top (19 of 20). It answered "hold" with size 0 on most days in both periods. So it is a "mostly stay out" agent, not one that can tell good times from bad.
+Before the cut-off fix, llm_cautious made +8.82% at temperature 0 and +10.13% / +10.60% in the two repeat runs. Those runs had 15-21 cut-off answers each, and every one became a hold. The repeat runs were not re-run after the fix.
+
+**Answer: yes, llm_cautious's good results came mostly from holding cash.** After the cut-off fix it **lost 1.29%** in a quarter when buy-and-hold made +51%. That is worse than every one of the 20 random runs and worse than holding cash. Before the fix it made about +9-11% and beat 2 of 20. In the falling quarter the same habit put it near the top (19 of 20). It answered "hold" with size 0 on most days in both periods. So it is a "mostly stay out" agent, not one that can tell good times from bad.
 
 llm_momentum did about as well as the random trader's average (+20-23%, 10-13 of 20 random runs beaten) and far below buy-and-hold. Every agent beat holding cash here, but none came close to simply buying and holding. Across the falling and rising quarters, no agent showed skill above luck.
 
 Other findings from this run:
-- llm_cautious's answers were cut off even more often here: 21 of 92 at temperature 0, and 20 and 15 of 92 in the repeat runs (llm_momentum: none). Each one became a hold, which pushes it further towards cash. Fixing the cut-offs (a shorter reason or a higher token limit) could change its numbers, so that is the next thing to fix before judging it further.
+- Before the fix, llm_cautious's answers were cut off even more often here: 21 of 92 at temperature 0, and 20 and 15 of 92 in the repeat runs (llm_momentum: none). See the next section.
 - Time: about 10.2 hours of model time for 552 answers (64-70 seconds each), $0, no errors and no retries needed.
 - The temperature-0 answers for Q4 2023 are now in the main cache (914 answers in total), so this period also replays for free.
 
 Limits: one coin, one year plus one extra quarter (and two quarters for the repeat runs), one small local model, fake money. None of this says anything about future prices, and none of it is financial advice.
+
+### Bug found and fixed: cut-off answers
+
+```
+python -m evals.cut_off_count evals/llm_cache/before_fix/q1_runs/run_1.jsonl --examples 2
+python -m evals.multi_run --period q1 --runs 0 --agents llm_cautious
+python -m evals.multi_run --period rising --runs 0 --agents llm_cautious
+python -m evals.answer_quality
+```
+
+**The bug.** Some of llm_cautious's answers were cut off and then silently counted as "hold". Every cut-off answer stopped at exactly 300 tokens, the answer limit (Ollama's `num_predict`), with `done_reason` "length". Finished answers never used more than 197 tokens. The model wasn't writing a long, useful answer. It got stuck repeating itself inside the "reason" text ("I hold. I do not trade. I hold...") and never closed the JSON. The JSON schema (Ollama's `format` option) was already on. It fixes the shape of the answer, but it can't stop the model rambling inside one text field. llm_momentum never had the problem.
+
+**The fix** (`arena/agents/llm_agent.py`, `arena/llm.py`):
+1. A new prompt (v2) asks for a reason of at most 25 words and says "do not repeat yourself". The old prompt (v1) is kept word for word, and a test pins it, so the 2025 season still replays from the saved answers.
+2. The schema caps the reason at 200 characters, and the answer limit went up from 300 to 512 tokens.
+3. Every answer is checked: cut off, not JSON, or a field missing or out of range. An unusable answer is asked again **once**, with a note saying what was wrong. If it still fails, the day is marked **error**. No trade happens, but it is counted apart from a real hold. Every decision now has `answer_status`: ok, retried or error.
+
+**Before and after** (llm_cautious, temperature 0; full table with every run in `evals/results/answer_quality.md`):
+
+| Quarter | Cut off / errors before | Errors after | Return before | Return after |
+|---|---|---|---|---|
+| Q1 2025 (falling) | 14 of 90 (15.6%) | 0 of 90 | -1.63% | -0.30% |
+| Q4 2023 (rising) | 21 of 92 (22.8%) | 0 of 92 | +8.82% | -1.29% |
+
+Across all runs before the fix, llm_cautious had 13-21 cut-offs per run (14-23% of days), and llm_momentum had 0. After the fix, no answer was cut off and none needed a retry. I only re-ran llm_cautious at temperature 0 (182 answers, about 2.7 hours, 53 s per answer, $0). llm_momentum keeps its old answers, labelled "old prompt" in the reports, because it never had a cut-off. The results from before the fix are kept in `evals/results/before_fix/` and `evals/llm_cache/before_fix/`.
+
+**What changed in the results.** In the rising quarter llm_cautious went from +8.82% to -1.29%. It now beats 0 of 20 random runs instead of 2, and it loses to cash. In Q1 it went from -1.63% to -0.30% (still 19 of 20, still below cash). So the bug was hiding how badly this agent does when the market goes up. The conclusion above stays the same, but it is now stronger.
+
+**What is still not right:**
+- The model often ignores "at most 25 words". In 82 of the 182 new answers (45%), the reason hit the 200-character cap and was cut mid-word. The decision itself is complete, but those reasons end half-way through a sentence. `answer_quality.md` counts them as "trimmed".
+- In 7 answers the model slipped into Chinese for a word (for example "避免", "avoid"). That is cosmetic, but it shows a small model's limits. They are counted as "other script".
+- The 2025 season and the Q1 and Q4 2023 repeat runs were not re-run, so their llm_cautious numbers are still from before the fix.
+
