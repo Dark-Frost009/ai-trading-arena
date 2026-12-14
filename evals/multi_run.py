@@ -53,7 +53,8 @@ from evals.first_season import DEFAULT_LOCAL_MODEL, LLM_CACHE, play_season
 WINDOW = ("2025-01-01", "2025-03-31")   # Q1 2025, 90 days
 RUNS = 3
 TEMPERATURE = 0.7                       # chosen before any repeat run was played, not tuned
-AGENTS = ("llm_momentum", "llm_cautious")
+ALL_AGENTS = ("llm_momentum", "llm_cautious")
+AGENTS = ALL_AGENTS     # the agents played with the current prompt; --agents can pick fewer
 OUT = Path("evals/results/q1")
 RUN_CACHE_DIR = Path("evals/llm_cache/q1_runs")
 RETRIES = 5            # tries per run before giving up (e.g. the laptop went to sleep)
@@ -154,11 +155,20 @@ def play_baselines(prices: pd.DataFrame, client=None) -> tuple[pd.DataFrame, pd.
     client = client or llm.CacheOnlyClient(f"ollama:{DEFAULT_LOCAL_MODEL}")
     gateway = llm.LLMGateway(client, cache_path=LLM_CACHE, log_path=OUT / "main_replay_calls.jsonl")
     extra = [(name, LLMAgent(name, gateway, version=PROMPT_VERSION), RiskManager) for name in AGENTS]
+    # Agents left out with --agents are not re-asked: their temperature-0 answers from before
+    # the fix (prompt v1) are replayed from the cache for free and labelled "old prompt".
+    old = [a for a in ALL_AGENTS if a not in AGENTS]
+    if old:
+        replay = llm.LLMGateway(llm.CacheOnlyClient(f"ollama:{DEFAULT_LOCAL_MODEL}"), cache_path=LLM_CACHE,
+                                log_path=OUT / "old_prompt_replay_calls.jsonl")
+        extra += [(f"{a} (old prompt)", LLMAgent(a, replay, version="v1"), RiskManager) for a in old]
     scores, _, _, decisions, per_seed = play_season(prices, extra_lineup=extra)
     OUT.mkdir(parents=True, exist_ok=True)
     # Kept so the answer-quality report can count "ok" / "retried" / "error" days for temp 0.
     decisions[decisions["strategy"].isin(AGENTS)].to_csv(OUT / "temp0_decisions.csv", index=False)
-    scores = scores.replace({"strategy": {a: f"{a} (temp 0)" for a in AGENTS}})
+    labels = {a: f"{a} (temp 0)" for a in AGENTS}
+    labels.update({f"{a} (old prompt)": f"{a} (temp 0, old prompt)" for a in old})
+    scores = scores.replace({"strategy": labels})
     return scores, per_seed
 
 
@@ -224,8 +234,13 @@ def main():
     parser.add_argument("--runs", type=int, default=RUNS, help=f"how many repeat runs (default {RUNS})")
     parser.add_argument("--period", choices=sorted(PERIODS), default="q1",
                         help="q1 = Q1 2025 (falling, default); rising = Q4 2023 (rising)")
+    parser.add_argument("--agents", nargs="+", choices=ALL_AGENTS, default=list(ALL_AGENTS),
+                        help="which LLM agents to ask with the current prompt (default both); "
+                             "the others replay their old answers for free")
     args = parser.parse_args()
     use_period(args.period)
+    global AGENTS
+    AGENTS = tuple(a for a in ALL_AGENTS if a in args.agents)
     if args.runs < 0:
         raise SystemExit("--runs must be 0 or more (0 = only the baselines and temperature-0 agents)")
     runs = range(1, args.runs + 1)

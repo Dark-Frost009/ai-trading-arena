@@ -113,7 +113,8 @@ def build_report(baselines: pd.DataFrame, runs: pd.DataFrame, summaries: list[di
             per = s["seconds_of_model_time"] / max(s["answers"], 1)
             lines.append(f"| {s['run']} | {s['model']} | {s['answers']} | {s['seconds_of_model_time'] / 60:.0f} min "
                          f"| {per:.1f} | ${s['cost_usd']:.2f} "
-                         f"| {cut['llm_momentum']['cut_off']} / {cut['llm_cautious']['cut_off']} |")
+                         f"| {cut.get('llm_momentum', {}).get('cut_off', '-')} / "
+                         f"{cut.get('llm_cautious', {}).get('cut_off', '-')} |")
     return "\n".join(lines) + "\n"
 
 

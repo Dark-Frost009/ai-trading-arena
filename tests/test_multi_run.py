@@ -126,3 +126,29 @@ def test_real_rerun_estimate_after_the_fix(tmp_path, monkeypatch):
         assert est["temp0_missing"] == 2 * days
         total += est["missing_calls"]
     assert total == 3 * 2 * (90 + 92) == 1092
+
+
+def test_only_llm_cautious_is_asked_and_momentum_replays_its_old_answers(folders, monkeypatch):
+    """--agents llm_cautious: cautious is asked with the new prompt; momentum is not asked
+    again but replays its before-fix temperature-0 answers from the cache, for free."""
+    monkeypatch.setattr(multi_run, "AGENTS", ("llm_cautious",))
+    # Work on a copy of the main cache, so the fake answers never touch the real one.
+    import shutil
+    cache = folders / "llm_answers.jsonl"
+    shutil.copy(multi_run.LLM_CACHE, cache)
+    monkeypatch.setattr(multi_run, "LLM_CACHE", cache)
+    real_size = multi_run.LLM_CACHE.stat().st_size
+    prices = multi_run.window_prices(multi_run.load_verified_prices())
+    answer = json.dumps({"action": "hold", "size": 0, "confidence": 0.5, "reason": "Calm."})
+    client = llm.FakeClient(lambda s, u: answer)
+    client.model_id = "fake-temp0"
+    scores, _ = multi_run.play_baselines(prices, client)
+    s = scores.set_index("strategy")["total_return_%"]
+    assert client.calls == 90                                   # only llm_cautious was asked
+    assert s["llm_cautious (temp 0)"] == 0.0                    # the fake always holds
+    assert s["llm_momentum (temp 0, old prompt)"] == -7.30      # same as before the fix
+    assert "llm_momentum (temp 0)" not in s.index
+    saved = pd.read_csv(multi_run.OUT / "temp0_decisions.csv")
+    assert set(saved["strategy"]) == {"llm_cautious"} and set(saved["answer_status"]) == {"ok"}
+    assert multi_run.estimate(90, 52.0, range(1, 1))["missing_calls"] == 0   # TEMP0_LIVE off here
+    assert cache.stat().st_size > real_size                     # new answers went to the copy
