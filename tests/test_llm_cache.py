@@ -62,6 +62,6 @@ def test_changing_the_prompt_means_new_calls(tmp_path):
 def test_each_cache_line_records_tokens_and_cost(tmp_path):
     cache = tmp_path / "cache.jsonl"
     play(cache, changing_client())
-    lines = [json.loads(line) for line in cache.read_text().splitlines()]
+    lines = [json.loads(line) for line in cache.read_text(encoding="utf-8").splitlines()]
     assert len(lines) == 40
     assert {"key", "agent", "day", "response", "input_tokens", "output_tokens", "cost_usd"} <= set(lines[0])

@@ -49,7 +49,20 @@ def test_counts_ok_retried_and_error_per_agent_and_run(tmp_path):
     assert after["error_%"] == 50.0
     assert df.loc[("after", "run 1", "llm_cautious")]["error"] == 0
     assert ("before", "temp 0", "llm_momentum") not in df.index      # no v1 momentum answers here
-    assert "| after | temp 0 | llm_cautious | 2 | 1 | 2 | 1 | 1 | 50.0 |" in aq.markdown(df.reset_index())
+    assert "| after | temp 0 | llm_cautious | 2 | 1 | 2 | 1 | 1 | 50.0 | 0 | 0 |" in aq.markdown(df.reset_index())
+
+
+def test_trimmed_and_other_script_reasons_are_counted(tmp_path):
+    long = json.dumps({"action": "hold", "size": 0, "confidence": 0.9, "reason": "x" * 200})
+    mixed = json.dumps({"action": "hold", "size": 0, "confidence": 0.9, "reason": "No trade needed to避免 a loss."})
+    main = tmp_path / "main.jsonl"
+    write(main, [entry("llm_cautious", "2025-01-01", long, "v2"),
+                 entry("llm_cautious", "2025-01-02", mixed, "v2"),
+                 entry("llm_cautious", "2025-01-03", GOOD, "v2")])
+    quarters = {"Q": {"window": ("2025-01-01", "2025-01-31"), "runs": {"v1": tmp_path / "a", "v2": tmp_path / "b"}}}
+    row = aq.table(main, quarters).iloc[0]
+    assert (row["days"], row["error"], row["trimmed"], row["other_script"]) == (3, 0, 1, 1)
+    assert not aq.other_script("Prices fell 5%; I hold — café")
 
 
 def test_real_before_fix_numbers():

@@ -58,7 +58,7 @@ def test_q1_section_appears_when_q1_results_exist(tmp_path, monkeypatch):
     monkeypatch.setattr(skill_vs_luck, "Q1", q1)
     monkeypatch.setattr(skill_vs_luck, "RISING", tmp_path / "rising")
     skill_vs_luck.main()
-    text = (tmp_path / "skill_vs_luck.md").read_text()
+    text = (tmp_path / "skill_vs_luck.md").read_text(encoding="utf-8")
     assert "## Q1 2025" in text and "| llm_cautious run 1 | -2.00% | 8 of 20 |" in text
 
 

@@ -48,7 +48,7 @@ def test_a_run_saves_its_own_answers_and_never_reads_the_main_cache(folders):
     assert client.calls == 20                                   # every answer asked fresh
     assert multi_run.answers_saved(multi_run.run_cache(1)) == 20
     assert multi_run.is_finished(1)
-    summary = json.loads((multi_run.run_dir(1) / "llm_summary.json").read_text())
+    summary = json.loads((multi_run.run_dir(1) / "llm_summary.json").read_text(encoding="utf-8"))
     assert summary["answers"] == 20 and summary["cut_off_by_agent"]["llm_cautious"]["cut_off"] == 0
     assert summary["answer_status_by_agent"]["llm_cautious"] == {"ok": 10, "retried": 0, "error": 0}
 
@@ -114,7 +114,12 @@ def test_estimate_for_fewer_runs(folders):
 
 
 def test_real_rerun_estimate_after_the_fix(tmp_path, monkeypatch):
-    """Prompt v2 has nothing cached yet: both quarters need temperature 0 + 2 runs, all live."""
+    """Before the re-run, prompt v2 had nothing cached: both quarters needed temperature 0 +
+    2 runs, all live. (Uses a cache with only the old answers, so it stays true after the re-run.)"""
+    old_only = tmp_path / "old_answers.jsonl"
+    with open(multi_run.LLM_CACHE, encoding="utf-8") as src, open(old_only, "w", encoding="utf-8") as dst:
+        dst.writelines(x for x in src if '"prompt_version": "v2"' not in x)
+    monkeypatch.setattr(multi_run, "LLM_CACHE", old_only)
     total = 0
     for period, days in (("q1", 90), ("rising", 92)):
         for name in ("WINDOW", "OUT", "RUN_CACHE_DIR", "TEMP0_LIVE"):

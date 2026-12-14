@@ -41,7 +41,7 @@ def test_local_model_costs_nothing(monkeypatch, tmp_path):
     gw = LLMGateway(OllamaClient("qwen3:4b-instruct"), tmp_path / "c.jsonl", tmp_path / "l.jsonl")
     run_season(make_prices([100] * 5), LLMAgent("llm_cautious", gw), risk=RiskManager())
     assert gw.paid_calls == 5 and gw.cost_this_run == 0.0
-    log = [json.loads(line) for line in (tmp_path / "l.jsonl").read_text().splitlines()]
+    log = [json.loads(line) for line in (tmp_path / "l.jsonl").read_text(encoding="utf-8").splitlines()]
     assert all(entry["model"] == "ollama:qwen3:4b-instruct" for entry in log)
 
 

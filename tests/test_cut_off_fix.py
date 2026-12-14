@@ -43,10 +43,10 @@ def test_answers_are_saved_with_their_prompt_version(tmp_path):
     prices = make_prices([100, 101, 102])
     LLMAgent("llm_cautious", gw)(prices, {"cash": 10_000.0, "units": 0.0, "price": 102.0})
     LLMAgent("llm_cautious", gw, version="v1")(prices, {"cash": 10_000.0, "units": 0.0, "price": 102.0})
-    saved = [json.loads(x) for x in (tmp_path / "c.jsonl").read_text().splitlines()]
+    saved = [json.loads(x) for x in (tmp_path / "c.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [llm.prompt_version(e) for e in saved] == ["v2", "v1"]
     assert len({e["key"] for e in saved}) == 2          # different prompt -> different cache key
-    logged = [json.loads(x) for x in (tmp_path / "l.jsonl").read_text().splitlines()]
+    logged = [json.loads(x) for x in (tmp_path / "l.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [e["prompt_version"] for e in logged] == ["v2", "v1"]
 
 
@@ -114,7 +114,7 @@ def test_a_cut_off_answer_is_asked_again_once_with_a_note(tmp_path):
     assert decisions["approved_action"].iloc[0] == "buy"        # the retried answer is used
     assert len(seen) == 2
     assert "could not be used (not valid JSON)" in seen[1]
-    logged = [json.loads(x) for x in (tmp_path / "l.jsonl").read_text().splitlines()]
+    logged = [json.loads(x) for x in (tmp_path / "l.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [e.get("retry") for e in logged] == [None, 1]
 
 

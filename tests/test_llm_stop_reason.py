@@ -30,8 +30,8 @@ def test_cache_and_log_save_timestamp_and_done_reason(monkeypatch, tmp_path):
     gw = LLMGateway(OllamaClient("qwen3:4b-instruct"), tmp_path / "c.jsonl", tmp_path / "l.jsonl")
     gw.ask("llm_cautious", "2025-01-01", "sys", "usr")
     gw.ask("llm_cautious", "2025-01-01", "sys", "usr")   # second time: from the cache
-    cache = [json.loads(x) for x in (tmp_path / "c.jsonl").read_text().splitlines()]
-    log = [json.loads(x) for x in (tmp_path / "l.jsonl").read_text().splitlines()]
+    cache = [json.loads(x) for x in (tmp_path / "c.jsonl").read_text(encoding="utf-8").splitlines()]
+    log = [json.loads(x) for x in (tmp_path / "l.jsonl").read_text(encoding="utf-8").splitlines()]
     assert cache[0]["done_reason"] == "length"
     written = datetime.fromisoformat(cache[0]["answered_at"])
     assert written.tzinfo is not None and abs((datetime.now(timezone.utc) - written).total_seconds()) < 60
@@ -42,7 +42,7 @@ def test_cache_and_log_save_timestamp_and_done_reason(monkeypatch, tmp_path):
 def test_finished_answers_are_not_cut_off(tmp_path):
     gw = LLMGateway(FakeClient(lambda s, u: "{}"), tmp_path / "c.jsonl", tmp_path / "l.jsonl")
     gw.ask("llm_momentum", "2025-01-01", "sys", "usr")
-    entry = json.loads((tmp_path / "l.jsonl").read_text())
+    entry = json.loads((tmp_path / "l.jsonl").read_text(encoding="utf-8"))
     assert entry["done_reason"] == "stop" and entry["cut_off"] is False
 
 
@@ -59,8 +59,9 @@ def test_count_cut_off():
 
 
 def test_real_2025_cache_has_70_cut_off_cautious_answers():
-    entries = [json.loads(x) for x in Path("evals/llm_cache/llm_answers.jsonl").read_text().splitlines() if x.strip()]
-    season_2025 = [e for e in entries if e["day"].startswith("2025")]   # the cache also holds Q4 2023 now
+    entries = [json.loads(x) for x in Path("evals/llm_cache/llm_answers.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    # The cache also holds Q4 2023 answers and the prompt-v2 re-run answers now: keep only the 2025 season.
+    season_2025 = [e for e in entries if e["day"].startswith("2025") and e.get("prompt_version", "v1") == "v1"]
     assert count_cut_off(e for e in season_2025 if e["agent"] == "llm_cautious")["cut_off"] == 70  # matches the README
     assert count_cut_off(e for e in season_2025 if e["agent"] == "llm_momentum")["cut_off"] == 0
 

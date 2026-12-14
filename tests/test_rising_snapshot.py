@@ -28,7 +28,7 @@ def test_an_edited_rising_snapshot_is_refused(tmp_path, monkeypatch):
     csv = tmp_path / "rising.csv"
     shutil.copy(prices_module.RISING_SNAPSHOT_PATH, csv)
     shutil.copy(prices_module.RISING_CHECKSUM_PATH, tmp_path / "rising.csv.sha256")
-    csv.write_text(csv.read_text().replace("42283.58", "52283.58"))   # fake a higher last close
+    csv.write_text(csv.read_text(encoding="utf-8").replace("42283.58", "52283.58"))   # fake a higher last close
     monkeypatch.setattr(prices_module, "RISING_SNAPSHOT_PATH", csv)
     monkeypatch.setattr(prices_module, "RISING_CHECKSUM_PATH", tmp_path / "rising.csv.sha256")
     with pytest.raises(ValueError, match="has changed"):

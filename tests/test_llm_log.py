@@ -16,7 +16,7 @@ def play(tmp_path):
                     log_path=tmp_path / "calls.jsonl")
     run_season(make_prices([100 + i for i in range(10)]), LLMAgent("llm_cautious", gw),
                risk=RiskManager())
-    return [json.loads(line) for line in (tmp_path / "calls.jsonl").read_text().splitlines()]
+    return [json.loads(line) for line in (tmp_path / "calls.jsonl").read_text(encoding="utf-8").splitlines()]
 
 
 def test_every_call_is_logged_with_prompt_answer_tokens_and_cost(tmp_path):

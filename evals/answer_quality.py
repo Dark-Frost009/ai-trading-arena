@@ -9,6 +9,10 @@ counts, per day:
 - retried: the first answer was unusable, the one retry was fine (prompt v2 only)
 - error: still unusable (v2: after the retry; v1: there was no retry). No trade happened.
   Before the fix these days were silently counted as "hold".
+- trimmed: the decision was fine, but the reason hit the 200-character cap of the new
+  schema and was cut mid-word (the model often ignores "at most 25 words").
+- other script: the reason contains non-Latin characters (the model sometimes slips into
+  Chinese for a word). Cosmetic, but worth knowing when you read the reasons.
 
 It reads only saved answer files, never calls a model, and costs nothing.
 "Before" = prompt v1 answers; "after" = prompt v2 answers (see arena/agents/llm_agent.py).
@@ -52,6 +56,19 @@ def day_status(first: dict, retry: dict | None, version: str) -> str:
     return "error"
 
 
+def reason_of(entry: dict) -> str:
+    try:
+        answer = json.loads(entry["response"])
+    except (json.JSONDecodeError, TypeError):
+        return ""
+    return str(answer.get("reason", "")) if isinstance(answer, dict) else ""
+
+
+def other_script(text: str) -> bool:
+    """True if the text has letters outside the Latin alphabet (e.g. Chinese characters)."""
+    return any(ch.isalpha() and ord(ch) > 0x24F for ch in text)
+
+
 def quality(entries: list[dict], agent: str, version: str) -> dict:
     """Count one agent's answers in one run (entries already filtered to that run)."""
     mine = [e for e in entries if e["agent"] == agent and llm.prompt_version(e) == version]
@@ -63,7 +80,11 @@ def quality(entries: list[dict], agent: str, version: str) -> dict:
             "cut_off": sum(llm.was_cut_off(f) for f in firsts.values()),
             "unusable": unusable,
             "retried": statuses.count("retried"),
-            "error": statuses.count("error")}
+            "error": statuses.count("error"),
+            # Only the new schema has the 200-character cap; old reasons were not trimmed.
+            "trimmed": (None if version == "v1" else
+                        sum(len(reason_of(f)) >= llm.REASON_MAX_CHARS for f in firsts.values())),
+            "other_script": sum(other_script(reason_of(f)) for f in firsts.values())}
 
 
 def in_window(entries: list[dict], window) -> list[dict]:
@@ -85,7 +106,7 @@ def table(main_cache: Path = LLM_CACHE, quarters=QUARTERS) -> pd.DataFrame:
                     if counts["days"]:
                         rows.append({"quarter": quarter, "fix": label, "run": run, "agent": agent, **counts})
     df = pd.DataFrame(rows, columns=["quarter", "fix", "run", "agent", "days", "cut_off",
-                                     "unusable", "retried", "error"])
+                                     "unusable", "retried", "error", "trimmed", "other_script"])
     df["error_%"] = (100 * df["error"] / df["days"]).round(1)
     return df
 
@@ -97,15 +118,18 @@ def markdown(df: pd.DataFrame) -> str:
              "- **unusable**: the first answer could not be used (cut off, not JSON, field missing or wrong).",
              "- **retried**: unusable, but the one retry was fine (only after the fix).",
              "- **error**: still unusable. No trade happened that day. Before the fix there was",
-             "  no retry, and these days were silently counted as holds.", ""]
+             "  no retry, and these days were silently counted as holds.",
+             "- **trimmed**: usable, but the reason hit the 200-character cap and was cut mid-word.",
+             "- **other script**: the reason has non-Latin characters (the model slipped into Chinese).", ""]
     for quarter in df["quarter"].unique():
-        lines += [f"## {quarter}", "", "| fix | run | agent | days | cut off | unusable | retried | error | error % |",
-                  "|---|---|---|---|---|---|---|---|---|"]
+        lines += [f"## {quarter}", "", "| fix | run | agent | days | cut off | unusable | retried | error | error % | trimmed | other script |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
         for r in df[df["quarter"] == quarter].to_dict("records"):
             lines.append(f"| {r['fix']} | {r['run']} | {r['agent']} | {r['days']} | {r['cut_off']} | "
-                         f"{r['unusable']} | {r['retried']} | {r['error']} | {r['error_%']} |")
+                         f"{r['unusable']} | {r['retried']} | {r['error']} | {r['error_%']} | "
+                         f"{'-' if pd.isna(r['trimmed']) else int(r['trimmed'])} | {r['other_script']} |")
         if not (df[(df["quarter"] == quarter)]["fix"] == "after").any():
-            lines.append("| after | - | - | not run yet | | | | | |")
+            lines.append("| after | - | - | not run yet | | | | | | | |")
         lines.append("")
     return "\n".join(lines)
 
