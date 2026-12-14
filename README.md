@@ -321,6 +321,6 @@ Across all runs before the fix, llm_cautious had 13-21 cut-offs per run (14-23% 
 
 **What is still not right:**
 - The model often ignores "at most 25 words". In 82 of the 182 new answers (45%), the reason hit the 200-character cap and was cut mid-word. The decision itself is complete, but those reasons end half-way through a sentence. `answer_quality.md` counts them as "trimmed".
-- In 7 answers the model slipped into Chinese for a word (for example "避免", "avoid"). That is cosmetic, but it shows a small model's limits. They are counted as "other script".
+- In 6 answers the model slipped into Chinese for a word (for example "避免", "avoid"). That is cosmetic, but it shows a small model's limits. They are counted as "other script".
 - The 2025 season and the Q1 and Q4 2023 repeat runs were not re-run, so their llm_cautious numbers are still from before the fix.
 
