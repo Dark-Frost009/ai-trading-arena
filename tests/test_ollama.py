@@ -7,7 +7,7 @@ import pytest
 import requests
 
 from arena.agents.llm_agent import LLMAgent
-from arena.llm import DECISION_SCHEMA, FakeClient, LLMGateway, LLMServiceFailed, OllamaClient
+from arena.llm import OLLAMA_DECISION_SCHEMA, FakeClient, LLMGateway, LLMServiceFailed, OllamaClient
 from arena.risk import RiskManager
 from arena.season import run_season
 from tests.test_replay import make_prices
@@ -31,7 +31,7 @@ def test_ollama_request_uses_temperature_0_seed_and_the_schema(monkeypatch):
     body = sent["body"]
     assert body["model"] == "qwen3:4b-instruct" and body["stream"] is False
     assert body["options"]["temperature"] == 0 and body["options"]["seed"] == 42
-    assert body["format"] == DECISION_SCHEMA
+    assert body["format"] == OLLAMA_DECISION_SCHEMA
     assert [m["role"] for m in body["messages"]] == ["system", "user"]
     assert (reply.text, reply.input_tokens, reply.output_tokens) == (ANSWER, 812, 25)
 

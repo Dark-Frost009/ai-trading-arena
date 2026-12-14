@@ -33,7 +33,12 @@ STYLES = {
     ),
 }
 
-RULES = (
+# Prompt versions. v1 is the original prompt: it stays exactly as it was, so the 2025
+# season and the "before the fix" runs can still be replayed from the cache (the cache key
+# includes the full prompt, so changing one word would make every old answer a miss).
+# v2 is the cut-off fix: the reason must be short (25 words at most), and the decision
+# fields come first, so a rambling reason can no longer push them past the token limit.
+RULES_V1 = (
     "This is a simulation with fake money, for a research experiment.\n"
     "Each day you see recent daily prices for one asset and your portfolio, and you decide "
     "what to do at the next day's open.\n"
@@ -45,6 +50,25 @@ RULES = (
     '- "reason": one short sentence\n'
     "A risk manager may shrink or refuse your trade. Each trade costs a 0.1% fee."
 )
+
+REASON_MAX_WORDS = 25
+
+RULES_V2 = (
+    "This is a simulation with fake money, for a research experiment.\n"
+    "Each day you see recent daily prices for one asset and your portfolio, and you decide "
+    "what to do at the next day's open.\n"
+    "Answer with JSON only, with the fields in this order:\n"
+    '- "action": "buy", "sell" or "hold"\n'
+    '- "size": a number from 0 to 1. For buy: the fraction of your cash to spend. '
+    "For sell: the fraction of your asset to sell. Use 0 for hold.\n"
+    '- "confidence": a number from 0 to 1\n'
+    f'- "reason": one short sentence, at most {REASON_MAX_WORDS} words. Do not repeat yourself.\n'
+    "A risk manager may shrink or refuse your trade. Each trade costs a 0.1% fee."
+)
+
+PROMPT_VERSIONS = {"v1": RULES_V1, "v2": RULES_V2}
+CURRENT_PROMPT = "v2"
+RULES = RULES_V1  # old name, kept so existing imports still work
 
 
 def render_view(history: pd.DataFrame, wallet: dict, window: int = WINDOW_DAYS) -> str:
@@ -73,17 +97,21 @@ def render_view(history: pd.DataFrame, wallet: dict, window: int = WINDOW_DAYS) 
 class LLMAgent:
     """An LLM trader. `gateway` handles the cache, the call cap and the log (arena/llm.py)."""
 
-    def __init__(self, name: str, gateway):
+    def __init__(self, name: str, gateway, version: str = CURRENT_PROMPT):
         if name not in STYLES:
             raise ValueError(f"Unknown LLM agent {name!r}; choose one of {list(STYLES)}")
+        if version not in PROMPT_VERSIONS:
+            raise ValueError(f"Unknown prompt version {version!r}; choose one of {list(PROMPT_VERSIONS)}")
         self.name = name
         self.gateway = gateway
-        self.system = STYLES[name] + "\n\n" + RULES
+        self.version = version
+        self.system = STYLES[name] + "\n\n" + PROMPT_VERSIONS[version]
 
     def __call__(self, history: pd.DataFrame, wallet: dict) -> dict:
         user = render_view(history, wallet)
         today = history["date"].iloc[-1]
-        text = self.gateway.ask(self.name, today, self.system, user)
+        text = self.gateway.ask(self.name, today, self.system, user,
+                                meta={"prompt_version": self.version})
         return parse_answer(text)
 
 

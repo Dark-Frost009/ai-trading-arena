@@ -91,7 +91,8 @@ def test_repeat_runs_use_temperature_and_their_own_seed():
     assert llm.OllamaClient("qwen3:4b-instruct").model_id == "ollama:qwen3:4b-instruct"  # main cache still matches
 
 
-def test_temperature_0_agents_replay_q1_from_the_main_cache_for_free(folders):
+def test_temperature_0_agents_replay_q1_from_the_main_cache_for_free(folders, monkeypatch):
+    monkeypatch.setattr(multi_run, "PROMPT_VERSION", "v1")   # the answers cached before the fix
     prices = multi_run.window_prices(multi_run.load_verified_prices())
     scores, per_seed = multi_run.play_baselines(prices)   # CacheOnlyClient: would fail on any model call
     s = scores.set_index("strategy")["total_return_%"]

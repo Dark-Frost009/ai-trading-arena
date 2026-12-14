@@ -105,9 +105,13 @@ def play_season(prices: pd.DataFrame, seeds=SEEDS, extra_lineup=()):
             pd.concat(decisions, ignore_index=True), per_seed)
 
 
-def llm_lineup(gateway):
-    """The two LLM agents, sharing one gateway (one cache, one log, one call cap)."""
-    return [(name, LLMAgent(name, gateway), RiskManager) for name in ("llm_momentum", "llm_cautious")]
+def llm_lineup(gateway, version: str = "v1"):
+    """The two LLM agents, sharing one gateway (one cache, one log, one call cap).
+
+    The 2025 season was played with prompt v1 (before the cut-off fix), so it uses v1 by
+    default: that way it still replays from the cache at $0 and gives the same numbers."""
+    return [(name, LLMAgent(name, gateway, version=version), RiskManager)
+            for name in ("llm_momentum", "llm_cautious")]
 
 
 def print_estimate(days: int, client):

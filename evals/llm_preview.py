@@ -19,15 +19,17 @@ from datetime import date
 
 import pandas as pd
 
-from arena.agents.llm_agent import STYLES, RULES, render_view
+from arena.agents.llm_agent import CURRENT_PROMPT, PROMPT_VERSIONS, STYLES, render_view
 from arena.prices import read_snapshot
 
 DEFAULT_AGENT = "llm_momentum"
 DEFAULT_DAY = "2025-06-15"
 
 
-def prompt_for_day(prices: pd.DataFrame, agent: str, day: str, wallet: dict | None = None):
-    """Return (system, user) exactly as the agent would send them on `day`."""
+def prompt_for_day(prices: pd.DataFrame, agent: str, day: str, wallet: dict | None = None,
+                   version: str = CURRENT_PROMPT):
+    """Return (system, user) exactly as the agent would send them on `day`
+    (with prompt `version`: v2 is the current one, v1 the one before the cut-off fix)."""
     target = date.fromisoformat(day)
     dates = pd.to_datetime(prices["date"]).dt.date
     history = prices[dates <= target].reset_index(drop=True)
@@ -36,7 +38,7 @@ def prompt_for_day(prices: pd.DataFrame, agent: str, day: str, wallet: dict | No
     if wallet is None:
         close = float(history["close"].iloc[-1])
         wallet = {"cash": 5_000.0, "units": 5_000.0 / close, "price": close}  # half in, half out
-    return STYLES[agent] + "\n\n" + RULES, render_view(history, wallet)
+    return STYLES[agent] + "\n\n" + PROMPT_VERSIONS[version], render_view(history, wallet)
 
 
 def main():

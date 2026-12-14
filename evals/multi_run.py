@@ -42,7 +42,7 @@ from pathlib import Path
 import pandas as pd
 
 from arena import llm
-from arena.agents.llm_agent import LLMAgent
+from arena.agents.llm_agent import CURRENT_PROMPT, LLMAgent
 from arena.metrics import summarize
 from arena.prices import load_rising_prices, load_verified_prices
 from arena.risk import RiskManager
@@ -57,6 +57,7 @@ OUT = Path("evals/results/q1")
 RUN_CACHE_DIR = Path("evals/llm_cache/q1_runs")
 RETRIES = 5            # tries per run before giving up (e.g. the laptop went to sleep)
 RETRY_WAIT_SECONDS = 60
+PROMPT_VERSION = CURRENT_PROMPT   # v2 = after the cut-off fix (see arena/agents/llm_agent.py)
 TEMP0_LIVE = False     # Q1: temperature-0 answers are already cached, so never call the model
 
 # The two periods. "q1" is the falling quarter; "rising" is the rising-market check.
@@ -126,7 +127,7 @@ def temp0_answers_saved(cache_path: Path | None = None, window=None) -> int:
     window, cache_path = window or WINDOW, cache_path or LLM_CACHE
     start, end = (pd.Timestamp(d) for d in window)
     return sum(1 for e in _entries(cache_path) if e["model"] == f"ollama:{DEFAULT_LOCAL_MODEL}"
-               and e["agent"] in AGENTS and start <= pd.Timestamp(e["day"]) <= end)
+               and llm.prompt_version(e) == PROMPT_VERSION and e["agent"] in AGENTS and start <= pd.Timestamp(e["day"]) <= end)
 
 
 def estimate(days: int, per_call: float, runs=range(1, RUNS + 1)) -> dict:
@@ -147,7 +148,7 @@ def play_baselines(prices: pd.DataFrame, client=None) -> tuple[pd.DataFrame, pd.
     are saved in the main cache as they arrive, so a stopped run resumes."""
     client = client or llm.CacheOnlyClient(f"ollama:{DEFAULT_LOCAL_MODEL}")
     gateway = llm.LLMGateway(client, cache_path=LLM_CACHE, log_path=OUT / "main_replay_calls.jsonl")
-    extra = [(name, LLMAgent(name, gateway), RiskManager) for name in AGENTS]
+    extra = [(name, LLMAgent(name, gateway, version=PROMPT_VERSION), RiskManager) for name in AGENTS]
     scores, _, _, _, per_seed = play_season(prices, extra_lineup=extra)
     scores = scores.replace({"strategy": {a: f"{a} (temp 0)" for a in AGENTS}})
     return scores, per_seed
@@ -160,7 +161,8 @@ def play_run(prices: pd.DataFrame, n: int, client) -> pd.DataFrame:
     gateway = llm.LLMGateway(client, cache_path=run_cache(n), log_path=folder / "llm_calls.jsonl")
     scores, decisions = [], []
     for name in AGENTS:
-        result = run_season(prices, LLMAgent(name, gateway), name=name, risk=RiskManager())
+        result = run_season(prices, LLMAgent(name, gateway, version=PROMPT_VERSION), name=name,
+                            risk=RiskManager())
         scores.append({"run": n, **summarize(result)})
         decisions.append(result.decisions.assign(strategy=name))
     answers = [json.loads(x) for x in run_cache(n).read_text(encoding="utf-8").splitlines() if x.strip()]

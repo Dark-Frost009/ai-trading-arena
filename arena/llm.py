@@ -44,6 +44,22 @@ DECISION_SCHEMA = {
     "additionalProperties": False,
 }
 
+# The schema sent to Ollama. Same fields, plus limits: "maxLength" caps the reason at about
+# 25 words, and numbers must be 0-1. If this Ollama version ignores a limit, nothing
+# breaks: the prompt asks for the same thing and every answer is still checked in Python.
+REASON_MAX_CHARS = 200
+OLLAMA_DECISION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "action": {"type": "string", "enum": ["buy", "sell", "hold"]},
+        "size": {"type": "number", "minimum": 0, "maximum": 1},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "reason": {"type": "string", "maxLength": REASON_MAX_CHARS},
+    },
+    "required": ["action", "size", "confidence", "reason"],
+    "additionalProperties": False,
+}
+
 
 def cost_usd(input_tokens: int, output_tokens: int, price_per_mtok: dict = ANTHROPIC_PRICE_PER_MTOK) -> float:
     return (input_tokens * price_per_mtok["input"] + output_tokens * price_per_mtok["output"]) / 1e6
@@ -62,7 +78,10 @@ def estimate_cost(calls: int, input_tokens_per_call: int, output_tokens_per_call
 # Why the model stopped writing. "stop" / "end_turn" = it finished; "length" / "max_tokens" =
 # it hit the answer-length limit and was CUT OFF, so its JSON is usually unfinished.
 CUT_OFF_REASONS = {"length", "max_tokens"}
-OLLAMA_MAX_ANSWER_TOKENS = 300  # num_predict below
+# num_predict below: the most tokens (word pieces) the model may write in one answer.
+# It was 300 until the cut-off fix. Normal answers use about 70 and never more than 197,
+# so 512 leaves plenty of room for a short answer to finish; a looping answer still stops.
+OLLAMA_MAX_ANSWER_TOKENS = 512
 LEGACY_MAX_ANSWER_TOKENS = 300  # the limit when answers were saved without done_reason
 
 
@@ -84,6 +103,12 @@ def was_cut_off(entry: dict) -> bool:
     if reason != "unknown":
         return reason in CUT_OFF_REASONS
     return entry.get("output_tokens", 0) >= LEGACY_MAX_ANSWER_TOKENS
+
+
+def prompt_version(entry: dict) -> str:
+    """Which agent prompt an answer was given to. Answers saved before prompt versions
+    existed were all given the original prompt, "v1"."""
+    return entry.get("prompt_version", "v1")
 
 
 def count_cut_off(entries) -> dict:
@@ -191,7 +216,7 @@ class OllamaClient:
             "model": self.model,
             "stream": False,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "format": DECISION_SCHEMA,  # Ollama "structured outputs": answer must match the schema
+            "format": OLLAMA_DECISION_SCHEMA,  # Ollama "structured outputs": answer must match it
             "options": {"temperature": self.temperature, "seed": self.seed,
                         "num_predict": OLLAMA_MAX_ANSWER_TOKENS},
         }
@@ -262,7 +287,11 @@ class LLMGateway:
         Claude's (or another local model's) answers to the same prompt."""
         return hashlib.sha256(f"{agent}|{day}|{prompt}|{model_id}".encode("utf-8")).hexdigest()
 
-    def ask(self, agent: str, day, system: str, user: str) -> str:
+    def ask(self, agent: str, day, system: str, user: str, meta: dict | None = None) -> str:
+        """Return the answer text. `meta` (e.g. {"prompt_version": "v2"}) is saved with a new
+        answer and in the log, so later reports can tell answers apart. It is not in the key:
+        the prompt itself already is."""
+        meta = meta or {}
         prompt = system + "\n\n" + user
         key = self.key(agent, day, prompt, self.client.model_id)
         cached = key in self._cache
@@ -282,12 +311,14 @@ class LLMGateway:
                      "answered_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                      "done_reason": reply.done_reason,
                      "cost_usd": cost_usd(reply.input_tokens, reply.output_tokens,
-                                          self.client.price_per_mtok)}
+                                          self.client.price_per_mtok),
+                     **meta}
             self._cache[key] = entry
             _append_jsonl(self.cache_path, entry)
             self.cost_this_run += entry["cost_usd"]
         _append_jsonl(self.log_path, {
             "agent": agent, "day": str(day), "model": self.client.model_id, "cached": cached,
+            **meta,
             "seconds": round(time.perf_counter() - started, 3),
             "logged_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "answered_at": entry.get("answered_at", "unknown"),   # when the model wrote it
