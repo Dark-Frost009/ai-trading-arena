@@ -1,13 +1,15 @@
-quarter,fix,run,agent,days,cut_off,unusable,retried,error,error_%
-Q1 2025,before,temp 0,llm_momentum,90,0,0,0,0,0.0
-Q1 2025,before,temp 0,llm_cautious,90,14,14,0,14,15.6
-Q1 2025,before,run 1,llm_momentum,90,0,0,0,0,0.0
-Q1 2025,before,run 1,llm_cautious,90,13,13,0,13,14.4
-Q1 2025,before,run 2,llm_momentum,90,0,0,0,0,0.0
-Q1 2025,before,run 2,llm_cautious,90,14,14,0,14,15.6
-Q4 2023,before,temp 0,llm_momentum,92,0,0,0,0,0.0
-Q4 2023,before,temp 0,llm_cautious,92,21,21,0,21,22.8
-Q4 2023,before,run 1,llm_momentum,92,0,0,0,0,0.0
-Q4 2023,before,run 1,llm_cautious,92,20,20,0,20,21.7
-Q4 2023,before,run 2,llm_momentum,92,0,0,0,0,0.0
-Q4 2023,before,run 2,llm_cautious,92,15,15,0,15,16.3
+quarter,fix,run,agent,days,cut_off,unusable,retried,error,trimmed,other_script,error_%
+Q1 2025,before,temp 0,llm_momentum,90,0,0,0,0,,0,0.0
+Q1 2025,before,temp 0,llm_cautious,90,14,14,0,14,,0,15.6
+Q1 2025,before,run 1,llm_momentum,90,0,0,0,0,,0,0.0
+Q1 2025,before,run 1,llm_cautious,90,13,13,0,13,,0,14.4
+Q1 2025,before,run 2,llm_momentum,90,0,0,0,0,,0,0.0
+Q1 2025,before,run 2,llm_cautious,90,14,14,0,14,,0,15.6
+Q1 2025,after,temp 0,llm_cautious,90,0,0,0,0,46.0,4,0.0
+Q4 2023,before,temp 0,llm_momentum,92,0,0,0,0,,0,0.0
+Q4 2023,before,temp 0,llm_cautious,92,21,21,0,21,,0,22.8
+Q4 2023,before,run 1,llm_momentum,92,0,0,0,0,,0,0.0
+Q4 2023,before,run 1,llm_cautious,92,20,20,0,20,,0,21.7
+Q4 2023,before,run 2,llm_momentum,92,0,0,0,0,,0,0.0
+Q4 2023,before,run 2,llm_cautious,92,15,15,0,15,,0,16.3
+Q4 2023,after,temp 0,llm_cautious,92,0,0,0,0,36.0,2,0.0
