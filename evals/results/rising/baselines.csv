@@ -1,0 +1,8 @@
+strategy,start_value,final_value,total_return_%,max_drawdown_%,sharpe,num_trades,fees_paid
+buy-and-hold,10000.0,15075.09,50.75,6.61,3.99,2.0,25.09
+all-cash,10000.0,10000.0,0.0,0.0,0.0,0.0,0.0
+rule_momentum,10000.0,12020.06,20.2,8.02,2.57,10.0,89.99
+rule_cautious,10000.0,11234.29,12.34,3.56,2.45,6.0,33.77
+llm_momentum (temp 0),10000.0,12190.07,21.9,6.37,3.19,64.0,169.04
+llm_cautious (temp 0),10000.0,10881.67,8.82,1.05,4.14,9.0,6.89
+random (mean of 20),10000.0,12064.73,20.65,4.44,3.38,9.5,35.39

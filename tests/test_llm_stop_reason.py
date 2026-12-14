@@ -59,6 +59,7 @@ def test_count_cut_off():
 
 
 def test_real_2025_cache_has_70_cut_off_cautious_answers():
-    counts = count_file(Path("evals/llm_cache/llm_answers.jsonl"))
-    assert counts["llm_cautious"]["cut_off"] == 70     # matches the README
-    assert counts["llm_momentum"]["cut_off"] == 0
+    entries = [json.loads(x) for x in Path("evals/llm_cache/llm_answers.jsonl").read_text().splitlines() if x.strip()]
+    season_2025 = [e for e in entries if e["day"].startswith("2025")]   # the cache also holds Q4 2023 now
+    assert count_cut_off(e for e in season_2025 if e["agent"] == "llm_cautious")["cut_off"] == 70  # matches the README
+    assert count_cut_off(e for e in season_2025 if e["agent"] == "llm_momentum")["cut_off"] == 0

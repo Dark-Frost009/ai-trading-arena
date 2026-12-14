@@ -254,6 +254,35 @@ llm_cautious passes the line in Q1 in all three runs, but I don't read that as t
 
 `all-cash` never buys anything, so it always ends at exactly 0% with no fees. It plays in every season next to buy-and-hold and the random trader, and the leaderboard, the Q1 report and skill vs luck all now say whether each agent beat it.
 
-No agent beat holding cash, in either period. In 2025 every agent, rule-based or LLM, lost money. In Q1 every run of every agent lost money too, so llm_cautious's "better than luck" result in Q1 sits below simply doing nothing (-1.63%, -1.16% and -0.51% against 0.00%). The random trader's blind spot is real: in a falling market, sitting in cash beats most dice runs.
+No agent beat holding cash in 2025 or in Q1 2025. In 2025 every agent, rule-based or LLM, lost money. In Q1 every run of every agent lost money too, so llm_cautious's "better than luck" result in Q1 sits below simply doing nothing (-1.63%, -1.16% and -0.51% against 0.00%). The random trader's blind spot is real: in a falling market, sitting in cash beats most dice runs.
 
-Limits: one coin, one year (and one quarter for the repeat runs), one small local model, fake money. None of this says anything about future prices, and none of it is financial advice.
+### Rising-market check: Q4 2023
+
+```
+python -m arena.prices download-rising                   # one time only; already done
+python -m evals.multi_run --period rising --runs 2       # about 10 hours on my laptop
+python -m evals.multi_run_report --period rising
+```
+
+The question: does llm_cautious only look good because 2025 and Q1 2025 were falling markets? To test it, I froze a second dataset from a quarter when BTC went clearly up: **1 October to 31 December 2023** (92 days, `data/btc_daily_2023q4.csv` with its own checksum). BTC went from about $26,960 to $42,280 (+57%), and its worst fall from a high was only about 7%. It came from the same Binance API. An independent copy from Binance's data archive had exactly the same checksum. Every strategy played it the same way as Q1: the baselines, the rule agents, the random trader over 20 seeds, both LLM agents at temperature 0, and two repeat runs at temperature 0.7.
+
+| Strategy | Return |
+|---|---|
+| buy-and-hold | **+50.75%** |
+| random trader (mean of 20) | +20.65% (worst +2.71%, best +35.07%) |
+| llm_momentum (temp 0 / run 1 / run 2) | +21.90% / +22.85% / +19.88% |
+| rule_momentum | +20.20% |
+| rule_cautious | +12.34% |
+| llm_cautious (temp 0 / run 1 / run 2) | +8.82% / +10.13% / +10.60% |
+| all-cash | 0.00% |
+
+**Answer: yes, llm_cautious's good results came mostly from holding cash.** In the rising quarter it made only about +9-11%, against +51% for buy-and-hold, and it beat only 2 of the 20 random runs in every run, close to the bottom of what luck gives. In the falling quarter the same habit put it near the top (19 of 20). It answered "hold" with size 0 on most days in both periods. So it is a "mostly stay out" agent, not one that can tell good times from bad.
+
+llm_momentum did about as well as the random trader's average (+20-23%, 10-13 of 20 random runs beaten) and far below buy-and-hold. Every agent beat holding cash here, but none came close to simply buying and holding. Across the falling and rising quarters, no agent showed skill above luck.
+
+Other findings from this run:
+- llm_cautious's answers were cut off even more often here: 21 of 92 at temperature 0, and 20 and 15 of 92 in the repeat runs (llm_momentum: none). Each one became a hold, which pushes it further towards cash. Fixing the cut-offs (a shorter reason or a higher token limit) could change its numbers, so that is the next thing to fix before judging it further.
+- Time: about 10.2 hours of model time for 552 answers (64-70 seconds each), $0, no errors and no retries needed.
+- The temperature-0 answers for Q4 2023 are now in the main cache (914 answers in total), so this period also replays for free.
+
+Limits: one coin, one year plus one extra quarter (and two quarters for the repeat runs), one small local model, fake money. None of this says anything about future prices, and none of it is financial advice.

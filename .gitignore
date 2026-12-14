@@ -21,3 +21,5 @@ data/*.duckdb.wal
 evals/results/llm_calls.jsonl
 evals/results/q1/main_replay_calls.jsonl
 evals/results/q1/run_*/llm_calls.jsonl
+evals/results/rising/main_replay_calls.jsonl
+evals/results/rising/run_*/llm_calls.jsonl
