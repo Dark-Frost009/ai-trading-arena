@@ -2,6 +2,24 @@
 
 An experiment where AI agents trade on historical crypto prices with fake money. Not financial advice, and no real trades are ever placed.
 
+## In short
+
+I wanted to test a simple question: if you give a small LLM a price chart and ask it to trade, does it do better than luck? This repo is the test bench I built to answer that honestly.
+
+- **What plays:** two LLM agents (a "momentum" and a "cautious" trading style) running on a small free model, `qwen3:4b-instruct`, on my laptop through Ollama. Claude Haiku can be swapped in over the paid API. Two plain-code versions of the same styles play next to them.
+- **What they are compared with:** buy-and-hold, holding cash, and a random trader run with 20 different seeds, so there is a picture of what luck alone gives.
+- **Data:** one frozen year of daily BTC prices (2025, a falling year) and one rising quarter (Q4 2023), each checked against a stored checksum.
+- **The parts I care most about:**
+  - No lookahead. On each day an agent only sees data up to that day. A test checks that every decision stays the same when all future days are deleted, and I broke the code on purpose in 11 ways to check that the tests catch it.
+  - A risk manager written in Python, not in the prompt. It caps the position at 75%, sells everything after a 20% fall, and turns unreadable answers into logged holds.
+  - Every LLM answer is cached, so the whole season replays in seconds for $0 with identical numbers. A fact-checker counts how often the model's written reasons get the numbers wrong.
+- **Result:** no agent showed skill above luck. In 2025 every agent lost money and none beat holding cash. In the rising quarter none came close to buy-and-hold (+51%). The cautious LLM agent looked good in falling markets only because it mostly sat in cash.
+- **A bug I found and fixed:** about 1 in 5 of the cautious agent's answers were being cut off and quietly counted as "hold". After the fix its rising-quarter result dropped from +8.82% to -1.29%. The details are in "Bug found and fixed" at the end.
+
+Built with Python, pandas, DuckDB, pytest and Ollama. All runs so far used the free local model, so they cost $0.
+
+The rest of this README is the build log, step by step, with every result and its limits.
+
 ## Setup
 
 ```
