@@ -23,15 +23,16 @@ Sized for a laptop CPU: only Q1 2025 (1 Jan to 31 Mar, 90 days), so each run is
 
 The baselines (buy-and-hold, rule agents, random trader over 20 seeds) and the main
 temperature-0 LLM agents are also played on the same 90 days. The temperature-0 answers
-are all in the main cache already, so that part is free and calls no model.
+are asked live (free, local) and saved in the main answer cache, so that part resumes too.
+
+Cut-off fix (prompt v2): the agents now use the fixed prompt. The results and answers from
+before the fix are kept in evals/results/before_fix/ and evals/llm_cache/before_fix/.
 
 Results go to evals/results/q1/: baselines.csv, random_seeds.csv and one folder per run.
 Then `python -m evals.multi_run_report` writes the report.
 
 --period rising plays the same thing on the second frozen snapshot, Q4 2023 (1 Oct to
-31 Dec 2023, 92 days, BTC up about 57%), saved in evals/results/rising/. Its temperature-0
-answers are NOT cached yet, so they are asked live (free, local) and saved in the main
-answer cache, which makes that part resumable too.
+31 Dec 2023, 92 days, BTC up about 57%), saved in evals/results/rising/.
 """
 
 import argparse
@@ -58,12 +59,12 @@ RUN_CACHE_DIR = Path("evals/llm_cache/q1_runs")
 RETRIES = 5            # tries per run before giving up (e.g. the laptop went to sleep)
 RETRY_WAIT_SECONDS = 60
 PROMPT_VERSION = CURRENT_PROMPT   # v2 = after the cut-off fix (see arena/agents/llm_agent.py)
-TEMP0_LIVE = False     # Q1: temperature-0 answers are already cached, so never call the model
+TEMP0_LIVE = True      # prompt v2 answers are not cached for any period yet: ask them (free, local)
 
 # The two periods. "q1" is the falling quarter; "rising" is the rising-market check.
 PERIODS = {
     "q1": {"window": ("2025-01-01", "2025-03-31"), "out": Path("evals/results/q1"),
-           "cache_dir": Path("evals/llm_cache/q1_runs"), "temp0_live": False},
+           "cache_dir": Path("evals/llm_cache/q1_runs"), "temp0_live": True},
     "rising": {"window": ("2023-10-01", "2023-12-31"), "out": Path("evals/results/rising"),
                "cache_dir": Path("evals/llm_cache/rising_runs"), "temp0_live": True},
 }
@@ -114,9 +115,13 @@ def seconds_per_call(cache_path: Path | None = None, window=None) -> float:
     same days; the rising period has none yet, so it uses the Q1 repeat runs' answers."""
     window, cache_path = window or WINDOW, cache_path or LLM_CACHE
     start, end = (pd.Timestamp(d) for d in window)
-    times = [e["seconds"] for e in _entries(cache_path) if start <= pd.Timestamp(e["day"]) <= end]
+    # Cut-off answers are left out: they ran to the token limit and took about twice as long,
+    # which the fixed prompt should no longer do.
+    times = [e["seconds"] for e in _entries(cache_path)
+             if start <= pd.Timestamp(e["day"]) <= end and not llm.was_cut_off(e)]
     if not times:
-        times = [e["seconds"] for f in sorted(PERIODS["q1"]["cache_dir"].glob("run_*.jsonl")) for e in _entries(f)]
+        times = [e["seconds"] for f in sorted(Path("evals/llm_cache/before_fix/q1_runs").glob("run_*.jsonl"))
+                 for e in _entries(f) if not llm.was_cut_off(e)]
     if not times:
         raise ValueError("No saved answers to time from")
     return sum(times) / len(times)
@@ -232,6 +237,8 @@ def main():
           f"(measured on this computer) = about {est['hours']} hours. Cost: $0 (local model).")
     if TEMP0_LIVE:
         print(f"  of which {est['temp0_missing']} are the temperature-0 answers (not cached yet for this period).")
+    print("  Plus one extra call for each unusable answer (the retry); before the fix that was "
+          "up to about 1 in 5 llm_cautious answers.")
     if args.estimate:
         return
 

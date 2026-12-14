@@ -51,7 +51,8 @@ def test_use_period_switches_dates_and_folders(monkeypatch):
     assert multi_run.WINDOW == ("2023-10-01", "2023-12-31") and multi_run.TEMP0_LIVE is True
     assert multi_run.run_cache(1).as_posix() == "evals/llm_cache/rising_runs/run_1.jsonl"
     multi_run.use_period("q1")
-    assert multi_run.OUT.as_posix() == "evals/results/q1" and multi_run.TEMP0_LIVE is False
+    assert multi_run.OUT.as_posix() == "evals/results/q1"
+    assert multi_run.TEMP0_LIVE is True        # prompt v2: no temperature-0 answers cached yet
 
 
 def test_temperature_0_agents_are_asked_live_and_resume_after_a_failure(rising):

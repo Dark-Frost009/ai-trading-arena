@@ -17,6 +17,7 @@ ANSWER = json.dumps({"action": "hold", "size": 0, "confidence": 0.5, "reason": "
 def folders(tmp_path, monkeypatch):
     monkeypatch.setattr(multi_run, "OUT", tmp_path / "q1")
     monkeypatch.setattr(multi_run, "RUN_CACHE_DIR", tmp_path / "q1_runs")
+    monkeypatch.setattr(multi_run, "TEMP0_LIVE", False)   # these tests count repeat-run calls only
     return tmp_path
 
 
@@ -110,3 +111,18 @@ def test_cache_only_client_never_calls_a_model():
 def test_estimate_for_fewer_runs(folders):
     assert multi_run.estimate(90, 58.7, range(1, 3))["missing_calls"] == 2 * 180
     assert multi_run.estimate(90, 58.7, range(1, 3))["hours"] == 5.9
+
+
+def test_real_rerun_estimate_after_the_fix(tmp_path, monkeypatch):
+    """Prompt v2 has nothing cached yet: both quarters need temperature 0 + 2 runs, all live."""
+    total = 0
+    for period, days in (("q1", 90), ("rising", 92)):
+        for name in ("WINDOW", "OUT", "RUN_CACHE_DIR", "TEMP0_LIVE"):
+            monkeypatch.setattr(multi_run, name, getattr(multi_run, name))
+        multi_run.use_period(period)
+        monkeypatch.setattr(multi_run, "OUT", tmp_path / period)
+        monkeypatch.setattr(multi_run, "RUN_CACHE_DIR", tmp_path / f"{period}_runs")
+        est = multi_run.estimate(days, 57.0, range(1, 3))
+        assert est["temp0_missing"] == 2 * days
+        total += est["missing_calls"]
+    assert total == 3 * 2 * (90 + 92) == 1092
