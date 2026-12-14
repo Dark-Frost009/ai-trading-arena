@@ -63,6 +63,7 @@ def estimate_cost(calls: int, input_tokens_per_call: int, output_tokens_per_call
 # it hit the answer-length limit and was CUT OFF, so its JSON is usually unfinished.
 CUT_OFF_REASONS = {"length", "max_tokens"}
 OLLAMA_MAX_ANSWER_TOKENS = 300  # num_predict below
+LEGACY_MAX_ANSWER_TOKENS = 300  # the limit when answers were saved without done_reason
 
 
 @dataclass
@@ -82,7 +83,7 @@ def was_cut_off(entry: dict) -> bool:
     reason = entry.get("done_reason", "unknown")
     if reason != "unknown":
         return reason in CUT_OFF_REASONS
-    return entry.get("output_tokens", 0) >= OLLAMA_MAX_ANSWER_TOKENS
+    return entry.get("output_tokens", 0) >= LEGACY_MAX_ANSWER_TOKENS
 
 
 def count_cut_off(entries) -> dict:

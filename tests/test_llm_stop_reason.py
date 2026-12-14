@@ -63,3 +63,16 @@ def test_real_2025_cache_has_70_cut_off_cautious_answers():
     season_2025 = [e for e in entries if e["day"].startswith("2025")]   # the cache also holds Q4 2023 now
     assert count_cut_off(e for e in season_2025 if e["agent"] == "llm_cautious")["cut_off"] == 70  # matches the README
     assert count_cut_off(e for e in season_2025 if e["agent"] == "llm_momentum")["cut_off"] == 0
+
+
+def test_diagnosis_shows_why_answers_were_cut_off(tmp_path):
+    from evals.cut_off_count import describe, examples
+    f = tmp_path / "answers.jsonl"
+    rows = [{"agent": "llm_cautious", "day": "2025-01-21 00:00:00", "output_tokens": 300, "done_reason": "length",
+             "response": '{"action": "hold", "reason": "I hold. I hold. I hold'},
+            {"agent": "llm_cautious", "day": "2025-01-22 00:00:00", "output_tokens": 70, "done_reason": "stop",
+             "response": '{"action": "hold", "size": 0, "confidence": 0.9, "reason": "calm"}'}]
+    f.write_text("\n".join(json.dumps(r) for r in rows))
+    assert describe(f) == ["llm_cautious: 1 of 2 answers cut off; done_reason {'length': 1, 'stop': 1}; "
+                           "cut-off answers used [300] output tokens; finished answers used at most 70 (average 70)"]
+    assert "I hold. I hold" in examples(f, 2)[0] and len(examples(f, 2)) == 1
