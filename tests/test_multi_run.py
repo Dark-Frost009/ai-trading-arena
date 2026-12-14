@@ -49,6 +49,7 @@ def test_a_run_saves_its_own_answers_and_never_reads_the_main_cache(folders):
     assert multi_run.is_finished(1)
     summary = json.loads((multi_run.run_dir(1) / "llm_summary.json").read_text())
     assert summary["answers"] == 20 and summary["cut_off_by_agent"]["llm_cautious"]["cut_off"] == 0
+    assert summary["answer_status_by_agent"]["llm_cautious"] == {"ok": 10, "retried": 0, "error": 0}
 
 
 def test_a_stopped_run_resumes_without_asking_anything_twice(folders):

@@ -277,6 +277,7 @@ class LLMGateway:
         self.paid_calls = 0
         self.cache_hits = 0
         self.cost_this_run = 0.0
+        self.last_entry = None   # the saved answer behind the last `ask` (with its done_reason)
         self._cache = _read_jsonl(self.cache_path)
 
     @staticmethod
@@ -329,6 +330,7 @@ class LLMGateway:
             "original_cost_usd": entry["cost_usd"],
             "system": system, "user": user, "response": entry["response"],
         })
+        self.last_entry = entry
         return entry["response"]
 
 

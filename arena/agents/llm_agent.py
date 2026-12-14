@@ -20,6 +20,8 @@ import json
 
 import pandas as pd
 
+from arena.season import normalize_decision
+
 WINDOW_DAYS = 30
 
 STYLES = {
@@ -94,8 +96,47 @@ def render_view(history: pd.DataFrame, wallet: dict, window: int = WINDOW_DAYS) 
     )
 
 
+RETRY_NOTE = ("\n\nYour previous answer could not be used ({problem}). Answer again with "
+              "JSON only, with all four fields, and keep the reason under "
+              f"{REASON_MAX_WORDS} words.")
+
+
+def answer_problem(text, done_reason=None):
+    """What is wrong with an answer, in a few words, or None if it can be used.
+
+    "Usable" means: the model finished (not cut off at the token limit), it is a JSON
+    object, and action, size, confidence and reason are all there and valid."""
+    if done_reason in ("length", "max_tokens"):
+        return "cut off at the token limit"
+    try:
+        answer = json.loads(text)
+    except (json.JSONDecodeError, TypeError):
+        return "not valid JSON"
+    if not isinstance(answer, dict):
+        return "not a JSON object"
+    missing = [f for f in ("action", "size", "confidence", "reason") if f not in answer]
+    if missing:
+        return "missing " + ", ".join(missing)
+    if not str(answer["reason"]).strip():
+        return "empty reason"
+    try:
+        normalize_decision(answer)
+    except ValueError as err:
+        return str(err)
+    return None
+
+
 class LLMAgent:
-    """An LLM trader. `gateway` handles the cache, the call cap and the log (arena/llm.py)."""
+    """An LLM trader. `gateway` handles the cache, the call cap and the log (arena/llm.py).
+
+    Every answer is checked. With prompt v2, an unusable answer (cut off, not JSON, a field
+    missing or out of range) is asked again ONCE, with a note saying what was wrong. If the
+    second answer is also unusable, the day is marked answer_status "error": no trade happens
+    (the risk manager turns it into a hold), but the results count it as an error, not as a
+    real decision to hold. Prompt v1 never retries (so old seasons replay exactly as they
+    were played), but its unusable answers are still marked "error".
+    answer_status is "ok" (first answer fine), "retried" (second answer fine) or "error".
+    """
 
     def __init__(self, name: str, gateway, version: str = CURRENT_PROMPT):
         if name not in STYLES:
@@ -106,13 +147,28 @@ class LLMAgent:
         self.gateway = gateway
         self.version = version
         self.system = STYLES[name] + "\n\n" + PROMPT_VERSIONS[version]
+        self.retry = version != "v1"
 
     def __call__(self, history: pd.DataFrame, wallet: dict) -> dict:
         user = render_view(history, wallet)
         today = history["date"].iloc[-1]
-        text = self.gateway.ask(self.name, today, self.system, user,
-                                meta={"prompt_version": self.version})
-        return parse_answer(text)
+        text, problem = self._ask(today, user, {"prompt_version": self.version})
+        if problem is None:
+            return {**parse_answer(text), "answer_status": "ok"}
+        if self.retry:
+            first_problem = problem
+            text, problem = self._ask(today, user + RETRY_NOTE.format(problem=problem),
+                                      {"prompt_version": self.version, "retry": 1})
+            if problem is None:
+                return {**parse_answer(text), "answer_status": "retried"}
+            problem = f"{first_problem}; after retry: {problem}"
+        return {"action": None, "answer_status": "error",
+                "reason": f"LLM error ({problem}): {str(text)[:200]!r}"}
+
+    def _ask(self, today, user: str, meta: dict):
+        text = self.gateway.ask(self.name, today, self.system, user, meta=meta)
+        entry = getattr(self.gateway, "last_entry", None) or {}
+        return text, answer_problem(text, entry.get("done_reason"))
 
 
 def parse_answer(text: str):

@@ -149,7 +149,10 @@ def play_baselines(prices: pd.DataFrame, client=None) -> tuple[pd.DataFrame, pd.
     client = client or llm.CacheOnlyClient(f"ollama:{DEFAULT_LOCAL_MODEL}")
     gateway = llm.LLMGateway(client, cache_path=LLM_CACHE, log_path=OUT / "main_replay_calls.jsonl")
     extra = [(name, LLMAgent(name, gateway, version=PROMPT_VERSION), RiskManager) for name in AGENTS]
-    scores, _, _, _, per_seed = play_season(prices, extra_lineup=extra)
+    scores, _, _, decisions, per_seed = play_season(prices, extra_lineup=extra)
+    OUT.mkdir(parents=True, exist_ok=True)
+    # Kept so the answer-quality report can count "ok" / "retried" / "error" days for temp 0.
+    decisions[decisions["strategy"].isin(AGENTS)].to_csv(OUT / "temp0_decisions.csv", index=False)
     scores = scores.replace({"strategy": {a: f"{a} (temp 0)" for a in AGENTS}})
     return scores, per_seed
 
@@ -173,10 +176,18 @@ def play_run(prices: pd.DataFrame, n: int, client) -> pd.DataFrame:
         "seconds_of_model_time": round(sum(a["seconds"] for a in answers), 1),
         "cost_usd": round(sum(a["cost_usd"] for a in answers), 4),
         "cut_off_by_agent": {a: llm.count_cut_off(e for e in answers if e["agent"] == a) for a in AGENTS},
+        # Days per agent whose answer was fine first time ("ok"), fine after one retry
+        # ("retried"), or still unusable after the retry ("error": no trade, counted apart).
+        "answer_status_by_agent": {a: status_counts(d) for a, d in zip(AGENTS, decisions)},
     }, indent=2) + "\n")
     table = pd.DataFrame(scores)
     table.to_csv(folder / "scores.csv", index=False)  # written last: its presence means "finished"
     return table
+
+
+def status_counts(decisions: pd.DataFrame) -> dict:
+    counts = decisions["answer_status"].value_counts().to_dict() if len(decisions) else {}
+    return {k: int(counts.get(k, 0)) for k in ("ok", "retried", "error")}
 
 
 def with_retries(play, label: str, retries=RETRIES, wait=RETRY_WAIT_SECONDS, sleep=time.sleep):

@@ -110,7 +110,11 @@ def _decision_row(date, asked, approved: dict, risk_note: str) -> dict:
             "asked_action": asked_dict.get("action"), "asked_size": asked_dict.get("size"),
             "confidence": asked_dict.get("confidence"), "reason": asked_dict.get("reason"),
             "approved_action": approved["action"], "approved_size": approved["size"],
-            "risk_note": risk_note, "raw_answer": repr(asked)[:1000]}
+            "risk_note": risk_note,
+            # LLM agents say whether their answer was usable: "ok", "retried" or "error".
+            # Other strategies always give a usable decision, so they count as "ok".
+            "answer_status": asked_dict.get("answer_status", "ok"),
+            "raw_answer": repr(asked)[:1000]}
 
 
 def normalize_decision(decision) -> dict:

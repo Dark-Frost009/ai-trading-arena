@@ -79,7 +79,12 @@ def test_llm_season_replays_from_cache_for_free(tmp_path):
 
     # Same loader as the real run: the day is part of each cache key, and this loader
     # gives the dates in the same form the run used.
-    scores, _, _, _, _ = play_season(load_verified_prices(), extra_lineup=llm_lineup(gateway))
+    scores, _, _, decisions, _ = play_season(load_verified_prices(), extra_lineup=llm_lineup(gateway))
+
+    # The 2025 season used prompt v1 (no retry). Its 70 cut-off llm_cautious answers are
+    # now marked "error" instead of passing silently as holds; the numbers do not change.
+    errors = decisions[decisions["answer_status"] == "error"].groupby("strategy").size().to_dict()
+    assert errors == {"llm_cautious": 70}
 
     assert gateway.paid_calls == 0
     assert gateway.cache_hits == 730
