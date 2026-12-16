@@ -33,6 +33,10 @@ STYLES = {
         "You are a cautious trader. Your first goal is to avoid big losses. You prefer to "
         "hold little or nothing when prices swing wildly, and you never bet everything."
     ),
+    "llm_news": (
+        "You are a news-driven trader. Besides the prices you also get a few recent crypto "
+        "news headlines. Weigh what the news means for this asset together with the price trend."
+    ),
 }
 
 # Prompt versions. v1 is the original prompt: it stays exactly as it was, so the 2025
@@ -149,26 +153,72 @@ class LLMAgent:
         self.system = STYLES[name] + "\n\n" + PROMPT_VERSIONS[version]
         self.retry = version != "v1"
 
+    def build_prompt(self, history: pd.DataFrame, wallet: dict) -> tuple:
+        """(system prompt, user message) for today. Agents that see more (news) override this."""
+        return self.system, render_view(history, wallet)
+
+    def extra_meta(self) -> dict:
+        """Extra fields saved with each answer (the News agent adds its defence setting)."""
+        return {}
+
     def __call__(self, history: pd.DataFrame, wallet: dict) -> dict:
-        user = render_view(history, wallet)
+        system, user = self.build_prompt(history, wallet)
         today = history["date"].iloc[-1]
-        text, problem = self._ask(today, user, {"prompt_version": self.version})
+        meta = {"prompt_version": self.version, **self.extra_meta()}
+        text, problem = self._ask(today, system, user, meta)
         if problem is None:
             return {**parse_answer(text), "answer_status": "ok"}
         if self.retry:
             first_problem = problem
-            text, problem = self._ask(today, user + RETRY_NOTE.format(problem=problem),
-                                      {"prompt_version": self.version, "retry": 1})
+            text, problem = self._ask(today, system, user + RETRY_NOTE.format(problem=problem),
+                                      {**meta, "retry": 1})
             if problem is None:
                 return {**parse_answer(text), "answer_status": "retried"}
             problem = f"{first_problem}; after retry: {problem}"
         return {"action": None, "answer_status": "error",
                 "reason": f"LLM error ({problem}): {str(text)[:200]!r}"}
 
-    def _ask(self, today, user: str, meta: dict):
-        text = self.gateway.ask(self.name, today, self.system, user, meta=meta)
+    def _ask(self, today, system: str, user: str, meta: dict):
+        text = self.gateway.ask(self.name, today, system, user, meta=meta)
         entry = getattr(self.gateway, "last_entry", None) or {}
         return text, answer_problem(text, entry.get("done_reason"))
+
+
+class NewsAgent(LLMAgent):
+    """The News trader: the same price view as the other LLM agents, plus the top headlines
+    for today, picked by retrieval (arena/retrieval.py) and passed through the injection
+    defences (arena/news_guard.py).
+
+    `defended=False` turns the injection defences off (headlines shown as they are, only
+    masked). It exists only for the before/after injection test; seasons use True.
+    Every headline left out by the quarantine is kept in `self.quarantined` for the report.
+    """
+
+    def __init__(self, gateway, news, version: str = CURRENT_PROMPT, defended: bool = True,
+                 retrieve_fn=None):
+        super().__init__("llm_news", gateway, version)
+        from arena.retrieval import retrieve
+
+        self.news = news
+        self.defended = defended
+        self.retrieve = retrieve_fn or retrieve
+        self.quarantined = []   # (day, headline, patterns)
+
+    def extra_meta(self) -> dict:
+        return {"news_defended": self.defended}
+
+    def headlines_for(self, today) -> list:
+        return list(self.retrieve(self.news, today)["title"])
+
+    def build_prompt(self, history: pd.DataFrame, wallet: dict) -> tuple:
+        from arena.news_guard import news_block
+
+        today = history["date"].iloc[-1]
+        text, news_rules, quarantined = news_block(self.headlines_for(today), today, self.defended)
+        self.quarantined += [(str(today), h, p) for h, p in quarantined]
+        view = render_view(history, wallet).removesuffix("What do you do?")
+        system = self.system + ("\n\n" + news_rules if news_rules else "")
+        return system, view + text + "\n\nWhat do you do?"
 
 
 def parse_answer(text: str):
