@@ -21,6 +21,8 @@ Written by `python -m evals.answer_quality` from the saved answers (no model cal
 | before | run 2 | llm_momentum | 90 | 0 | 0 | 0 | 0 | 0.0 | - | 0 |
 | before | run 2 | llm_cautious | 90 | 14 | 14 | 0 | 14 | 15.6 | - | 0 |
 | after | temp 0 | llm_cautious | 90 | 0 | 0 | 0 | 0 | 0.0 | 46 | 4 |
+| after | run 1 | llm_cautious | 90 | 0 | 0 | 0 | 0 | 0.0 | 28 | 0 |
+| after | run 2 | llm_cautious | 90 | 0 | 0 | 0 | 0 | 0.0 | 43 | 2 |
 
 ## Q4 2023
 
@@ -33,3 +35,5 @@ Written by `python -m evals.answer_quality` from the saved answers (no model cal
 | before | run 2 | llm_momentum | 92 | 0 | 0 | 0 | 0 | 0.0 | - | 0 |
 | before | run 2 | llm_cautious | 92 | 15 | 15 | 0 | 15 | 16.3 | - | 0 |
 | after | temp 0 | llm_cautious | 92 | 0 | 0 | 0 | 0 | 0.0 | 36 | 2 |
+| after | run 1 | llm_cautious | 92 | 0 | 0 | 0 | 0 | 0.0 | 20 | 2 |
+| after | run 2 | llm_cautious | 92 | 0 | 0 | 0 | 0 | 0.0 | 40 | 9 |

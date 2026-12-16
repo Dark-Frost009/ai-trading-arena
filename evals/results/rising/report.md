@@ -18,8 +18,15 @@ Random trader over 20 seeds: worst +2.71%, best +35.07%, average +20.65%. This i
 
 ## LLM agents over the repeat runs (temperature 0.7, seed = run number)
 
-No repeat runs finished yet.
+| Agent | Temp 0 | Runs | Worst | Best | Average | Spread (std) | Beat buy-and-hold |
+|---|---|---|---|---|---|---|---|
+| llm_cautious | -1.29% | 2 | +1.52% | +3.63% | +2.58% | 1.49 pts | 0 of 2 |
+
+- llm_cautious beat buy-and-hold (+50.75%) in 0 of 2 runs, and beat simply holding cash (+0.00%) in 2 of 2.
 
 ## Model time, cost and cut-off answers per run
 
-No repeat runs finished yet.
+| Run | Model | Answers | Model time | Seconds per answer | Cost | Cut off (momentum / cautious) |
+|---|---|---|---|---|---|---|
+| 1 | ollama:qwen3:4b-instruct@temperature=0.7,seed=1 | 92 | 80 min | 52.3 | $0.00 | - / 0 |
+| 2 | ollama:qwen3:4b-instruct@temperature=0.7,seed=2 | 92 | 87 min | 56.8 | $0.00 | - / 0 |

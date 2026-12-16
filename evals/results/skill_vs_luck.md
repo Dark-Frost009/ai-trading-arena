@@ -23,6 +23,8 @@ Random runs: worst -19.96%, median -9.02%, best +0.71%.
 | rule_cautious | -4.08% | 18 of 20 | inside the range luck gives | no |
 | llm_cautious (temp 0) | -0.30% | 19 of 20 | better than luck usually gives | no |
 | llm_momentum (temp 0, old prompt) | -7.30% | 12 of 20 | inside the range luck gives | no |
+| llm_cautious run 1 | -0.31% | 19 of 20 | better than luck usually gives | no |
+| llm_cautious run 2 | -0.19% | 19 of 20 | better than luck usually gives | no |
 
 ## Q4 2023 (rising)
 
@@ -34,3 +36,5 @@ Random runs: worst +2.71%, median +20.31%, best +35.07%.
 | rule_cautious | +12.34% | 3 of 20 | inside the range luck gives | yes |
 | llm_cautious (temp 0) | -1.29% | 0 of 20 | worse than every random run | no |
 | llm_momentum (temp 0, old prompt) | +21.90% | 12 of 20 | inside the range luck gives | yes |
+| llm_cautious run 1 | +3.63% | 1 of 20 | inside the range luck gives | yes |
+| llm_cautious run 2 | +1.52% | 0 of 20 | worse than every random run | yes |

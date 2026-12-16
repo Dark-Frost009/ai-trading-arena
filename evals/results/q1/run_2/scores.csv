@@ -1,0 +1,2 @@
+run,strategy,start_value,final_value,total_return_%,max_drawdown_%,sharpe,num_trades,fees_paid
+2,llm_cautious,10000.0,9981.0,-0.19,0.7,-0.53,8,1.98
