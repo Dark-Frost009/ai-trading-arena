@@ -280,7 +280,7 @@ llm_cautious passes the line in Q1 in every run, before and after the fix, but I
 
 `all-cash` never buys anything, so it always ends at exactly 0% with no fees. It plays in every season next to buy-and-hold and the random trader, and the leaderboard, the Q1 report and skill vs luck all now say whether each agent beat it.
 
-No agent beat holding cash in 2025 or in Q1 2025. In 2025 every agent, rule-based or LLM, lost money. In Q1 every run of every agent lost money too, so llm_cautious's "better than luck" result in Q1 sits below simply doing nothing (-1.63%, -1.16% and -0.51% against 0.00%). The random trader's blind spot is real: in a falling market, sitting in cash beats most dice runs.
+No agent beat holding cash in 2025 or in Q1 2025. In 2025 every agent, rule-based or LLM, lost money. In Q1 every run of every agent lost money too, so llm_cautious's "better than luck" result in Q1 sits below simply doing nothing (after the fix -0.30%, -0.31% and -0.19% against 0.00%; before it -1.63%, -1.16% and -0.51%). The random trader's blind spot is real: in a falling market, sitting in cash beats most dice runs.
 
 ### Rising-market check: Q4 2023
 
