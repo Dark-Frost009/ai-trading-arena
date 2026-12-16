@@ -83,3 +83,13 @@ def test_the_frozen_file_is_never_overwritten(tmp_path):
     write_news(df, csv, sha)
     with pytest.raises(FileExistsError):
         write_news(df, csv, sha)
+
+
+def test_cleaning_twice_gives_the_same_table():
+    # The download cleans the file in pieces, joins them, then cleans the whole again.
+    once = clean_news(raw([["2023-10-05 10:00:00", "a", "Same headline"],
+                           ["2023-10-05 09:00:00", "b", "Same headline"],
+                           ["2023-10-06 08:00:00", "c", "Other"]]))
+    twice = clean_news(once)
+    pd.testing.assert_frame_equal(once, twice)
+    assert list(twice["source"]) == ["b", "c"]

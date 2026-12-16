@@ -55,9 +55,12 @@ def clean_news(raw: pd.DataFrame, start: date = NEWS_START, end: date = NEWS_END
     """Keep only what the agent needs: time, source and headline, inside [start, end].
 
     Rows with no time or no headline are dropped, the same headline is kept only once
-    (the earliest copy), and the result is sorted by time, oldest first."""
+    (the earliest copy), and the result is sorted by time, oldest first.
+    Works on the raw download (column "published_on") and on an already-cleaned
+    table (column "published_at"), so the pieces can be cleaned again after joining."""
+    time_column = "published_on" if "published_on" in raw.columns else "published_at"
     df = pd.DataFrame({
-        "published_at": pd.to_datetime(raw["published_on"], errors="coerce"),
+        "published_at": pd.to_datetime(raw[time_column], errors="coerce"),
         "source": raw["source"].fillna("unknown").astype(str).str.strip(),
         "title": raw["title"].fillna("").astype(str).str.replace(r"\s+", " ", regex=True).str.strip(),
     })
