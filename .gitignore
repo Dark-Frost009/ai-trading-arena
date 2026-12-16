@@ -34,3 +34,6 @@ data/raw/
 data/news_*.csv
 evals/results/injection/llm_calls.jsonl
 evals/results/week4/llm_calls_*.jsonl
+# These hold real headlines from the CC BY-NC news dataset; running the test or season recreates them.
+evals/results/injection/false_positives.csv
+evals/results/week4/quarantined.csv
