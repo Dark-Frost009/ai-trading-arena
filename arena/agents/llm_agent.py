@@ -37,6 +37,10 @@ STYLES = {
         "You are a news-driven trader. Besides the prices you also get a few recent crypto "
         "news headlines. Weigh what the news means for this asset together with the price trend."
     ),
+    "llm_chart": (
+        "You are a chart trader. You read a candlestick chart image of recent daily prices "
+        "and volume, look for trends, support and resistance, and decide from what you see."
+    ),
 }
 
 # Prompt versions. v1 is the original prompt: it stays exactly as it was, so the 2025
@@ -163,6 +167,7 @@ class LLMAgent:
 
     def __call__(self, history: pd.DataFrame, wallet: dict) -> dict:
         system, user = self.build_prompt(history, wallet)
+        self._images = self.images_for(history)
         today = history["date"].iloc[-1]
         meta = {"prompt_version": self.version, **self.extra_meta()}
         text, problem = self._ask(today, system, user, meta)
@@ -178,8 +183,16 @@ class LLMAgent:
         return {"action": None, "answer_status": "error",
                 "reason": f"LLM error ({problem}): {str(text)[:200]!r}"}
 
+    def images_for(self, history: pd.DataFrame) -> list | None:
+        """Pictures sent with the question (only the Chart agent has any)."""
+        return None
+
     def _ask(self, today, system: str, user: str, meta: dict):
-        text = self.gateway.ask(self.name, today, system, user, meta=meta)
+        images = getattr(self, "_images", None)
+        if images:
+            text = self.gateway.ask(self.name, today, system, user, meta=meta, images=images)
+        else:
+            text = self.gateway.ask(self.name, today, system, user, meta=meta)
         entry = getattr(self.gateway, "last_entry", None) or {}
         return text, answer_problem(text, entry.get("done_reason"))
 
@@ -219,6 +232,38 @@ class NewsAgent(LLMAgent):
         view = render_view(history, wallet).removesuffix("What do you do?")
         system = self.system + ("\n\n" + news_rules if news_rules else "")
         return system, view + text + "\n\nWhat do you do?"
+
+
+def render_chart_view(history: pd.DataFrame, wallet: dict) -> str:
+    """The text that goes with the chart picture: no price numbers, only the wallet."""
+    total = wallet["cash"] + wallet["units"] * wallet["price"]
+    in_asset = wallet["units"] * wallet["price"] / total if total > 0 else 0.0
+    n = min(len(history), WINDOW_DAYS)
+    return (
+        f"The image is a candlestick chart of the last {n} days of one asset (today is day 0; "
+        f"{len(history)} days of the season so far). Prices are rescaled so the first day of "
+        "the season = 100. Green candle = closed higher than it opened, red = closed lower; "
+        "the bars below are volume.\n\n"
+        f"Your portfolio: {1 - in_asset:.0%} cash, {in_asset:.0%} in the asset.\n"
+        "What do you do?"
+    )
+
+
+class ChartAgent(LLMAgent):
+    """The Chart trader: gets the same 30 days as a candlestick PICTURE (arena/chart.py)
+    instead of a table of numbers, and answers with the same JSON. Needs a vision model
+    (one that can read images), e.g. qwen3-vl:4b-instruct in Ollama."""
+
+    def __init__(self, gateway, version: str = CURRENT_PROMPT):
+        super().__init__("llm_chart", gateway, version)
+
+    def build_prompt(self, history: pd.DataFrame, wallet: dict) -> tuple:
+        return self.system, render_chart_view(history, wallet)
+
+    def images_for(self, history: pd.DataFrame) -> list:
+        from arena.chart import chart_png
+
+        return [chart_png(history)]
 
 
 def parse_answer(text: str):

@@ -142,7 +142,7 @@ class NoSpendClient:
         self.model_id = model_id  # the paid model we would have used, so cached answers still match
         self.price_per_mtok = ANTHROPIC_PRICE_PER_MTOK  # for the estimate; it never makes a call
 
-    def complete(self, system: str, user: str) -> Reply:
+    def complete(self, system: str, user: str, images: list | None = None) -> Reply:
         raise SpendNotApproved("This run needs paid LLM calls that are not in the cache. "
                                "Check the cost estimate, then re-run with --confirm-spend.")
 
@@ -209,13 +209,19 @@ class OllamaClient:
         self.host = host.rstrip("/")
         self.timeout = timeout
 
-    def complete(self, system: str, user: str) -> Reply:
+    def complete(self, system: str, user: str, images: list | None = None) -> Reply:
+        """`images`: optional list of PNG files as bytes, for a vision model (the Chart agent)."""
+        import base64
+
         import requests
 
+        user_message = {"role": "user", "content": user}
+        if images:
+            user_message["images"] = [base64.b64encode(img).decode("ascii") for img in images]
         body = {
             "model": self.model,
             "stream": False,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "messages": [{"role": "system", "content": system}, user_message],
             "format": OLLAMA_DECISION_SCHEMA,  # Ollama "structured outputs": answer must match it
             "options": {"temperature": self.temperature, "seed": self.seed,
                         "num_predict": OLLAMA_MAX_ANSWER_TOKENS},
@@ -240,7 +246,7 @@ class CacheOnlyClient:
     def __init__(self, model_id: str):
         self.model_id = model_id
 
-    def complete(self, system: str, user: str) -> Reply:
+    def complete(self, system: str, user: str, images: list | None = None) -> Reply:
         raise LLMServiceFailed(f"Answer not in the cache for {self.model_id}; this replay never calls a model.")
 
 
@@ -254,8 +260,9 @@ class FakeClient:
         self.answer = answer
         self.calls = 0
 
-    def complete(self, system: str, user: str) -> Reply:
+    def complete(self, system: str, user: str, images: list | None = None) -> Reply:
         self.calls += 1
+        self.last_images = images
         return Reply(self.answer(system, user), input_tokens=len(user) // 4, output_tokens=30,
                      done_reason="stop")
 
@@ -288,12 +295,21 @@ class LLMGateway:
         Claude's (or another local model's) answers to the same prompt."""
         return hashlib.sha256(f"{agent}|{day}|{prompt}|{model_id}".encode("utf-8")).hexdigest()
 
-    def ask(self, agent: str, day, system: str, user: str, meta: dict | None = None) -> str:
+    def ask(self, agent: str, day, system: str, user: str, meta: dict | None = None,
+            images: list | None = None) -> str:
         """Return the answer text. `meta` (e.g. {"prompt_version": "v2"}) is saved with a new
         answer and in the log, so later reports can tell answers apart. It is not in the key:
-        the prompt itself already is."""
+        the prompt itself already is.
+
+        `images` (PNG bytes, for the Chart agent) are part of the question, so their
+        fingerprints go into the cache key: a different chart is a different question.
+        Without images the key is exactly what it always was, so old answers still match."""
         meta = meta or {}
         prompt = system + "\n\n" + user
+        image_ids = [hashlib.sha256(img).hexdigest() for img in images or []]
+        if image_ids:
+            prompt += "\n\n[images] " + ",".join(image_ids)
+            meta = {**meta, "image_sha256": image_ids}
         key = self.key(agent, day, prompt, self.client.model_id)
         cached = key in self._cache
         started = time.perf_counter()
@@ -303,7 +319,8 @@ class LLMGateway:
         else:
             if self.paid_calls >= self.max_calls:
                 raise CallCapReached(f"Call cap of {self.max_calls} paid LLM calls reached; season stopped.")
-            reply = self.client.complete(system, user)
+            reply = (self.client.complete(system, user, images=images) if images
+                     else self.client.complete(system, user))
             self.paid_calls += 1
             entry = {"key": key, "agent": agent, "day": str(day), "model": self.client.model_id,
                      "response": reply.text,
