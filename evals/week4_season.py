@@ -15,6 +15,13 @@ played on the same days for comparison.
     python -m evals.week4_season --days 3                     # short trial: first 3 days only
     python -m evals.week4_season                              # both agents, all 92 days
     python -m evals.week4_season --agents llm_news            # one agent only
+    python -m evals.week4_season --run 1                      # repeat run 1 (temperature 0.7)
+
+Repeat runs: one temperature-0 run is a single sample. `--run N` plays the season again at
+temperature 0.7 with seed N (the same settings as the Week 3 repeat runs in multi_run.py),
+so the answers can vary. Each run has its own answer file (evals/llm_cache/week4_runs/run_N.jsonl)
+and its own results folder (evals/results/week4/run_N/), so it never mixes with the main run
+and a stopped run carries on from its saved answers.
 """
 
 import argparse
@@ -37,16 +44,30 @@ VISION_MODEL = "qwen3-vl:4b-instruct"
 CACHE = Path("evals/llm_cache/week4.jsonl")
 OUT = Path("evals/results/week4")
 AGENTS = ("llm_news", "llm_chart")
-SECONDS_PER_ANSWER = {"llm_news": 65, "llm_chart": 120}   # guesses until the trial measures them
+SECONDS_PER_ANSWER = {"llm_news": 70, "llm_chart": 100}   # measured in the full temperature-0 run
+RUN_TEMPERATURE = 0.7                                     # same as the Week 3 repeat runs, not tuned
+RUN_CACHE_DIR = Path("evals/llm_cache/week4_runs")
 
 
-def make_agent(name: str, news: pd.DataFrame, text_model: str, vision_model: str):
+def run_settings(run: int) -> dict:
+    """Where run `run` keeps its answers and results, and its model settings.
+    Run 0 is the main run (temperature 0, seed 42); run N >= 1 is a repeat run."""
+    if run < 0:
+        raise ValueError("--run must be 0 (the main run) or more")
+    if run == 0:
+        return {"cache": CACHE, "out": OUT, "temperature": 0, "seed": 42}
+    return {"cache": RUN_CACHE_DIR / f"run_{run}.jsonl", "out": OUT / f"run_{run}",
+            "temperature": RUN_TEMPERATURE, "seed": run}
+
+
+def make_agent(name: str, news: pd.DataFrame, text_model: str, vision_model: str, settings: dict = None):
+    s = settings or run_settings(0)
     if name == "llm_news":
-        gw = llm.LLMGateway(llm.OllamaClient(text_model), cache_path=CACHE,
-                            log_path=OUT / "llm_calls_news.jsonl")
+        client = llm.OllamaClient(text_model, temperature=s["temperature"], seed=s["seed"])
+        gw = llm.LLMGateway(client, cache_path=s["cache"], log_path=s["out"] / "llm_calls_news.jsonl")
         return NewsAgent(gw, news), gw
-    gw = llm.LLMGateway(llm.OllamaClient(vision_model, timeout=600), cache_path=CACHE,
-                        log_path=OUT / "llm_calls_chart.jsonl")
+    client = llm.OllamaClient(vision_model, timeout=600, temperature=s["temperature"], seed=s["seed"])
+    gw = llm.LLMGateway(client, cache_path=s["cache"], log_path=s["out"] / "llm_calls_chart.jsonl")
     return ChartAgent(gw), gw
 
 
@@ -62,12 +83,15 @@ def model_seconds(cache_path: Path, agent: str, days) -> float:
     return total
 
 
-def write_report(scores, per_seed, rows, quarantined, days, out: Path = OUT) -> str:
+def write_report(scores, per_seed, rows, quarantined, days, out: Path = OUT, run: int = 0) -> str:
     out.mkdir(parents=True, exist_ok=True)
     scores.to_csv(out / "scores.csv", index=False)
     pd.DataFrame(quarantined, columns=["day", "headline", "patterns"]).to_csv(out / "quarantined.csv", index=False)
     bh = float(scores.loc[scores["strategy"] == "buy-and-hold", "total_return_%"].iloc[0])
-    lines = [f"# Week 4: News and Chart agents, Q4 2023 ({days} days)", "",
+    title = f"# Week 4: News and Chart agents, Q4 2023 ({days} days)"
+    if run:
+        title += f", repeat run {run} (temperature {RUN_TEMPERATURE}, seed {run})"
+    lines = [title, "",
              "Fake money, one coin (BTC), a rising quarter. Past results say nothing about future "
              "prices. Not financial advice.", "",
              "| Strategy | Return | Max drawdown | Sharpe | Trades | Fees |", "|---|---|---|---|---|---|"]
@@ -97,13 +121,18 @@ def main():
     parser.add_argument("--days", type=int, default=None, help="only the first N days (a short trial)")
     parser.add_argument("--text-model", default=DEFAULT_LOCAL_MODEL)
     parser.add_argument("--vision-model", default=VISION_MODEL)
+    parser.add_argument("--run", type=int, default=0,
+                        help="0 = the main run (temperature 0); N >= 1 = repeat run N (temperature 0.7, seed N)")
     args = parser.parse_args()
+    settings = run_settings(args.run)
+    out, cache = settings["out"], settings["cache"]
 
     prices = load_rising_prices()
     if args.days:
         prices = prices.iloc[:args.days].reset_index(drop=True)
     days = len(prices)
     total = sum(days * SECONDS_PER_ANSWER[a] for a in args.agents)
+    print(f"Run {args.run}: temperature {settings['temperature']}, seed {settings['seed']}, answers in {cache}.")
     print(f"{days} days x {len(args.agents)} agent(s) = {days * len(args.agents)} answers (+ any retries), "
           f"about {total / 3600:.1f} h if nothing is cached. Cost: $0 (local models).")
     if args.estimate:
@@ -113,13 +142,13 @@ def main():
     scores, _, _, _, per_seed = play_season(prices)
     rows, quarantined = [], []
     for name in args.agents:
-        agent, gw = make_agent(name, news, args.text_model, args.vision_model)
+        agent, gw = make_agent(name, news, args.text_model, args.vision_model, settings)
         result = with_retries(lambda: run_season(prices, agent, risk=RiskManager(), name=name), name)
         score = summarize(result)
         scores = pd.concat([scores, pd.DataFrame([score])], ignore_index=True)
-        OUT.mkdir(parents=True, exist_ok=True)
-        result.decisions.assign(strategy=name).to_csv(OUT / f"decisions_{name}.csv", index=False)
-        seconds = model_seconds(CACHE, name, prices["date"])
+        out.mkdir(parents=True, exist_ok=True)
+        result.decisions.assign(strategy=name).to_csv(out / f"decisions_{name}.csv", index=False)
+        seconds = model_seconds(cache, name, prices["date"])
         counts = status_counts(result.decisions)
         rows.append({"agent": name, "model": gw.client.model_id.removeprefix("ollama:"),
                      "return": score["total_return_%"],
@@ -128,7 +157,7 @@ def main():
                      "per_answer": seconds / max(sum(counts.values()), 1)})
         if name == "llm_news":
             quarantined = agent.quarantined
-    print(write_report(scores, per_seed, rows, quarantined, days))
+    print(write_report(scores, per_seed, rows, quarantined, days, out, args.run))
 
 
 if __name__ == "__main__":

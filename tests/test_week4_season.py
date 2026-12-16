@@ -36,3 +36,33 @@ def test_report_has_every_strategy_and_the_honest_comparisons(tmp_path):
     assert "| llm_news (fake) | no |" in text          # can't beat buy-and-hold with 30% buys
     assert "quarantined by the injection filter during the season: 1" in text
     assert (tmp_path / "scores.csv").exists()
+
+
+def test_main_run_keeps_its_old_files_and_settings():
+    from evals.week4_season import CACHE, OUT, run_settings
+    s = run_settings(0)
+    assert (s["cache"], s["out"], s["temperature"], s["seed"]) == (CACHE, OUT, 0, 42)
+
+
+def test_each_repeat_run_has_its_own_files_temperature_and_seed():
+    from evals.week4_season import CACHE, OUT, run_settings
+    one, two = run_settings(1), run_settings(2)
+    assert one["temperature"] == two["temperature"] == 0.7
+    assert (one["seed"], two["seed"]) == (1, 2)
+    assert len({one["cache"], two["cache"], CACHE}) == 3      # answers are never mixed
+    assert len({one["out"], two["out"], OUT}) == 3
+
+
+def test_repeat_run_answers_get_a_different_cache_key_from_the_main_run():
+    from arena.llm import OllamaClient
+    from evals.week4_season import run_settings
+    s = run_settings(1)
+    main, repeat = OllamaClient("m"), OllamaClient("m", temperature=s["temperature"], seed=s["seed"])
+    assert main.model_id != repeat.model_id
+
+
+def test_negative_run_number_is_refused():
+    import pytest
+    from evals.week4_season import run_settings
+    with pytest.raises(ValueError):
+        run_settings(-1)
