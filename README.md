@@ -228,7 +228,11 @@ At temperature 0 the model gives the same answer every time, so one run tells us
 
 On the same 90 days (played once): buy-and-hold -12.90%, rule_momentum -14.38%, rule_cautious -4.08%, llm_momentum at temperature 0 -7.30%, llm_cautious at temperature 0 **-0.30%** (after the cut-off fix; -1.63% before it), random trader average -8.52% (worst -19.96%, best +0.71%).
 
-The two repeat runs below were played **before** the cut-off fix and were not re-run (that would have taken about 8 more hours). Their llm_cautious numbers include 13-14 cut-off answers per run that became holds.
+After the cut-off fix I re-ran llm_cautious's two repeat runs as well (`evals/results/q1/report.md`). llm_momentum keeps its runs from before the fix, because it never had a cut-off.
+
+| Agent | Temperature 0 | Run 1 | Run 2 | Average | Beat buy-and-hold (-12.90%) |
+|---|---|---|---|---|---|
+| llm_cautious, after the fix | -0.30% | -0.31% | -0.19% | -0.25% | 2 of 2 runs |
 
 Results of the two repeat runs (before the fix; `evals/results/before_fix/q1/report.md`):
 
@@ -241,7 +245,7 @@ What this shows:
 - **Both agents lost money in every run.** They lost less than buy-and-hold, but Q1 2025 was a falling quarter (BTC down about 13%), so losing less mostly means holding less BTC.
 - **llm_momentum varied more.** Its result moved by 2.4 points between the two runs (and by 3.8 points from the temperature-0 run). It traded about 85 times in each run, so small changes in its answers add up. llm_cautious stayed within about 1 point, because it barely traded (11 trades per run).
 - **Two runs is a small sample.** The spread here is a first look, not a reliable range.
-- **llm_cautious still gets cut off.** 13 of its 90 answers in run 1 and 14 in run 2 hit the 300-token limit (Ollama's done_reason was "length"), so they became holds. llm_momentum had none.
+- **Before the fix, llm_cautious got cut off.** 13 of its 90 answers in run 1 and 14 in run 2 hit the 300-token limit (Ollama's done_reason was "length"), so they became holds. llm_momentum had none. After the fix, none of its answers were cut off, and its two runs ended within 0.12 points of each other (-0.31% and -0.19%, 8 trades each), still below holding cash.
 - **Time:** run 1 took 198 minutes of model time (66 s per answer) and run 2 took 227 minutes (76 s per answer), so about 7 hours in total. One answer timed out after 5 minutes. The script waited, retried, and carried on from the 49 answers it had already saved, so nothing was lost or asked twice. Cost: $0.
 
 ### Skill vs luck
@@ -267,6 +271,7 @@ No agent, rule-based or LLM, shows skill above luck in 2025.
 | rule_cautious | -4.08% | 18 of 20 | inside the range luck gives |
 | llm_momentum (temp 0 / run 1 / run 2) | -7.30% / -8.65% / -11.09% | 12 / 10 / 5 of 20 | inside the range luck gives |
 | llm_cautious, temp 0, after the fix | -0.30% | 19 of 20 | better than luck usually gives |
+| llm_cautious, after the fix (run 1 / run 2) | -0.31% / -0.19% | 19 / 19 of 20 | better than luck usually gives |
 | llm_cautious, before the fix (temp 0 / run 1 / run 2) | -1.63% / -1.16% / -0.51% | 19 / 19 / 19 of 20 | better than luck usually gives |
 
 llm_cautious passes the line in Q1 in every run, before and after the fix, but I don't read that as trading skill. The random trader always holds some BTC, so in a falling quarter almost any strategy that sits in cash beats most dice runs. Simply holding cash all quarter (0.00%) would have done better than every llm_cautious run. What the test does show is that its "stay out when it looks risky" style held up the same way across runs. It doesn't show that it can pick good moments to buy. A fairer next check would add an all-cash baseline and a rising period.
@@ -296,10 +301,11 @@ The question: does llm_cautious only look good because 2025 and Q1 2025 were fal
 | rule_cautious | +12.34% |
 | all-cash | 0.00% |
 | **llm_cautious, temp 0, after the cut-off fix** | **-1.29%** |
+| llm_cautious, run 1 / run 2, after the fix | +3.63% / +1.52% |
 
-Before the cut-off fix, llm_cautious made +8.82% at temperature 0 and +10.13% / +10.60% in the two repeat runs. Those runs had 15-21 cut-off answers each, and every one became a hold. The repeat runs were not re-run after the fix.
+Before the cut-off fix, llm_cautious made +8.82% at temperature 0 and +10.13% / +10.60% in the two repeat runs. Those runs had 15-21 cut-off answers each, and every one became a hold. After the fix, the two repeat runs made +3.63% and +1.52% (`evals/results/rising/report.md`).
 
-**Answer: yes, llm_cautious's good results came mostly from holding cash.** After the cut-off fix it **lost 1.29%** in a quarter when buy-and-hold made +51%. That is worse than every one of the 20 random runs and worse than holding cash. Before the fix it made about +9-11% and beat 2 of 20. In the falling quarter the same habit put it near the top (19 of 20). It answered "hold" with size 0 on most days in both periods. So it is a "mostly stay out" agent, not one that can tell good times from bad.
+**Answer: yes, llm_cautious's good results came mostly from holding cash.** After the cut-off fix it **lost 1.29%** at temperature 0 and made only +3.63% and +1.52% in the two repeat runs, in a quarter when buy-and-hold made +51%. That puts it at the very bottom of what luck gives: it beat 0, 1 and 0 of the 20 random runs. The temperature-0 run also lost to holding cash. Before the fix it made about +9-11% and beat 2 of 20. In the falling quarter the same habit put it near the top (19 of 20). It answered "hold" with size 0 on most days in both periods. So it is a "mostly stay out" agent, not one that can tell good times from bad.
 
 llm_momentum did about as well as the random trader's average (+20-23%, 10-13 of 20 random runs beaten) and far below buy-and-hold. Every agent beat holding cash here, but none came close to simply buying and holding. Across the falling and rising quarters, no agent showed skill above luck.
 
@@ -333,12 +339,12 @@ python -m evals.answer_quality
 | Q1 2025 (falling) | 14 of 90 (15.6%) | 0 of 90 | -1.63% | -0.30% |
 | Q4 2023 (rising) | 21 of 92 (22.8%) | 0 of 92 | +8.82% | -1.29% |
 
-Across all runs before the fix, llm_cautious had 13-21 cut-offs per run (14-23% of days), and llm_momentum had 0. After the fix, no answer was cut off and none needed a retry. I only re-ran llm_cautious at temperature 0 (182 answers, about 2.7 hours, 53 s per answer, $0). llm_momentum keeps its old answers, labelled "old prompt" in the reports, because it never had a cut-off. The results from before the fix are kept in `evals/results/before_fix/` and `evals/llm_cache/before_fix/`.
+Across all runs before the fix, llm_cautious had 13-21 cut-offs per run (14-23% of days), and llm_momentum had 0. After the fix, no answer was cut off and none needed a retry. I re-ran only llm_cautious: first at temperature 0 (182 answers, about 2.7 hours, 53 s per answer), then its two repeat runs at temperature 0.7 on both quarters (364 answers, about 5.8 hours of model time). Cost: $0. llm_momentum keeps its old answers, labelled "old prompt" in the reports, because it never had a cut-off. The results from before the fix are kept in `evals/results/before_fix/` and `evals/llm_cache/before_fix/`.
 
-**What changed in the results.** In the rising quarter llm_cautious went from +8.82% to -1.29%. It now beats 0 of 20 random runs instead of 2, and it loses to cash. In Q1 it went from -1.63% to -0.30% (still 19 of 20, still below cash). So the bug was hiding how badly this agent does when the market goes up. The conclusion above stays the same, but it is now stronger.
+**What changed in the results.** In the rising quarter llm_cautious went from +8.82% to -1.29%. It now beats 0 of 20 random runs instead of 2, and it loses to cash. In Q1 it went from -1.63% to -0.30% (still 19 of 20, still below cash). The repeat runs agree. After the fix they made -0.31% and -0.19% in Q1 (before: -1.16% and -0.51%), and +3.63% and +1.52% in Q4 2023 (before: +10.13% and +10.60%). All 546 new answers finished, with no cut-offs, retries or errors. So the bug was hiding how badly this agent does when the market goes up. The conclusion above stays the same, but it is now stronger.
 
 **What is still not right:**
-- The model often ignores "at most 25 words". In 82 of the 182 new answers (45%), the reason hit the 200-character cap and was cut mid-word. The decision itself is complete, but those reasons end half-way through a sentence. `answer_quality.md` counts them as "trimmed".
-- In 6 answers the model slipped into Chinese for a word (for example "避免", "avoid"). That is cosmetic, but it shows a small model's limits. They are counted as "other script".
-- The 2025 season and the Q1 and Q4 2023 repeat runs were not re-run, so their llm_cautious numbers are still from before the fix.
+- The model often ignores "at most 25 words". In 213 of the 546 new answers (39%), the reason hit the 200-character cap and was cut mid-word. The decision itself is complete, but those reasons end half-way through a sentence. `answer_quality.md` counts them as "trimmed".
+- In 19 of the 546 answers the model slipped into Chinese for a word (for example "避免", "avoid"), 9 of them in one run. That is cosmetic, but it shows a small model's limits. They are counted as "other script".
+- The 2025 season was not re-run, so its llm_cautious numbers are still from before the fix. llm_momentum also keeps its answers from before the fix (it never had a cut-off).
 
