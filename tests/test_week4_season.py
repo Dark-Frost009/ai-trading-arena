@@ -66,3 +66,27 @@ def test_negative_run_number_is_refused():
     from evals.week4_season import run_settings
     with pytest.raises(ValueError):
         run_settings(-1)
+
+
+def test_spread_summary_over_main_and_repeat_runs(tmp_path):
+    from evals.week4_season import spread_report
+
+    def scores(folder, news, chart):
+        folder.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame([
+            {"strategy": "buy-and-hold", "total_return_%": 50.0, "num_trades": 2},
+            {"strategy": "llm_news", "total_return_%": news, "num_trades": 10},
+            {"strategy": "llm_chart", "total_return_%": chart, "num_trades": 20},
+        ]).to_csv(folder / "scores.csv", index=False)
+
+    scores(tmp_path, 10.0, 60.0)                 # run 0
+    scores(tmp_path / "run_1", 20.0, 40.0)
+    scores(tmp_path / "run_2", 30.0, 55.0)
+    (tmp_path / "run_3").mkdir()                 # a run that never finished is skipped
+    text = spread_report(tmp_path)
+    assert "| llm_news | +10.00% | 2 | +10.00% | +30.00% | +20.00% | 10.00 pts | 0 of 3 |" in text
+    assert "| llm_chart | +60.00% | 2 | +40.00% | +60.00% | +51.67% |" in text
+    assert text.rstrip().endswith("| 2 of 3 |")
+    spread = pd.read_csv(tmp_path / "spread.csv")
+    assert len(spread) == 6 and sorted(spread["run"].unique()) == [0, 1, 2]
+    assert (tmp_path / "spread.md").exists()

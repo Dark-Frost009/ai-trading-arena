@@ -16,6 +16,7 @@ played on the same days for comparison.
     python -m evals.week4_season                              # both agents, all 92 days
     python -m evals.week4_season --agents llm_news            # one agent only
     python -m evals.week4_season --run 1                      # repeat run 1 (temperature 0.7)
+    python -m evals.week4_season --summary                    # spread over all finished runs
 
 Repeat runs: one temperature-0 run is a single sample. `--run N` plays the season again at
 temperature 0.7 with seed N (the same settings as the Week 3 repeat runs in multi_run.py),
@@ -114,6 +115,44 @@ def write_report(scores, per_seed, rows, quarantined, days, out: Path = OUT, run
     return text
 
 
+def spread_report(out: Path = OUT) -> str:
+    """How much the results move between runs: run 0 (temperature 0) plus every repeat run
+    that has finished (has a scores.csv). Writes spread.csv (one row per agent per run) and spread.md."""
+    tables = {0: out / "scores.csv"}
+    for path in sorted(out.glob("run_*/scores.csv")):
+        tables[int(path.parent.name.split("_")[1])] = path
+    rows = []
+    for run, path in sorted(tables.items()):
+        if not path.exists():
+            continue
+        df = pd.read_csv(path).set_index("strategy")
+        for agent in AGENTS:
+            if agent in df.index:
+                rows.append({"agent": agent, "run": run,
+                             "return_%": float(df.loc[agent, "total_return_%"]),
+                             "trades": int(df.loc[agent, "num_trades"]),
+                             "buy_and_hold_%": float(df.loc["buy-and-hold", "total_return_%"])})
+    runs = pd.DataFrame(rows, columns=["agent", "run", "return_%", "trades", "buy_and_hold_%"])
+    out.mkdir(parents=True, exist_ok=True)
+    runs.to_csv(out / "spread.csv", index=False)
+    lines = ["# Week 4 agents over repeat runs, Q4 2023", "",
+             "Run 0 = temperature 0. Runs 1+ = temperature 0.7, seed = run number. "
+             "Fake money, one coin, not financial advice.", "",
+             "| Agent | Run 0 | Repeat runs | Worst | Best | Average (all runs) | Spread (std) | Beat buy-and-hold |",
+             "|---|---|---|---|---|---|---|---|"]
+    for agent, g in runs.groupby("agent", sort=False):
+        r0 = g.loc[g["run"] == 0, "return_%"]
+        first = f"{r0.iloc[0]:+.2f}%" if len(r0) else "-"
+        bh = g["buy_and_hold_%"].iloc[0]
+        std = f"{g['return_%'].std():.2f} pts" if len(g) > 1 else "-"
+        lines.append(f"| {agent} | {first} | {int((g['run'] > 0).sum())} | "
+                     f"{g['return_%'].min():+.2f}% | {g['return_%'].max():+.2f}% | {g['return_%'].mean():+.2f}% | "
+                     f"{std} | {int((g['return_%'] > bh).sum())} of {len(g)} |")
+    text = "\n".join(lines) + "\n"
+    (out / "spread.md").write_text(text, encoding="utf-8")
+    return text
+
+
 def main():
     parser = argparse.ArgumentParser(description="Week 4: News + Chart agents on Q4 2023 (free, local).")
     parser.add_argument("--estimate", action="store_true", help="print the expected time and stop")
@@ -123,7 +162,12 @@ def main():
     parser.add_argument("--vision-model", default=VISION_MODEL)
     parser.add_argument("--run", type=int, default=0,
                         help="0 = the main run (temperature 0); N >= 1 = repeat run N (temperature 0.7, seed N)")
+    parser.add_argument("--summary", action="store_true",
+                        help="write the spread over run 0 and all finished repeat runs, then stop")
     args = parser.parse_args()
+    if args.summary:
+        print(spread_report())
+        return
     settings = run_settings(args.run)
     out, cache = settings["out"], settings["cache"]
 
