@@ -32,3 +32,4 @@ evals/results/*_err.txt
 # only the slice's checksum (data/news_2023q4.csv.sha256) is kept in git.
 data/raw/
 data/news_*.csv
+evals/results/injection/llm_calls.jsonl
