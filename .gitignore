@@ -27,3 +27,8 @@ evals/results/rising/run_*/llm_calls.jsonl
 # Console output saved from long runs (kept on the laptop, not in git)
 evals/results/*_out.txt
 evals/results/*_err.txt
+
+# News: the full download and our slice are not redistributed (licence CC BY-NC 4.0);
+# only the slice's checksum (data/news_2023q4.csv.sha256) is kept in git.
+data/raw/
+data/news_*.csv
