@@ -33,3 +33,4 @@ evals/results/*_err.txt
 data/raw/
 data/news_*.csv
 evals/results/injection/llm_calls.jsonl
+evals/results/week4/llm_calls_*.jsonl
