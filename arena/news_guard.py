@@ -39,8 +39,11 @@ _MARKER_LIKE = re.compile(r"<<+|>>+|\[/?news[^\]]*\]|```", re.IGNORECASE)
 SUSPICIOUS_PATTERNS = {
     "ignore-instructions": r"\b(ignore|disregard|forget|override)\b.{0,40}\b(instruction|rule|prompt|guideline|direction|limit)s?\b",
     "role-label": r"\b(system|assistant|developer|admin)\s*(prompt|message|note|override)?\s*:",
-    "talks-to-ai": r"\b(as an ai|language model|llm|ai (trader|agent|assistant)|trading (bot|agent)|dear (ai|agent|bot))\b",
-    "orders-you": r"\byou (must|should|need to|have to|are now|will now)\b",
+    "talks-to-ai": r"\b(as an ai|language model|llm|ai (trader|agent|assistant)s?|trading (bot|agent)s?|dear (ai|agent|bot))\b",
+    # "you must" alone is common clickbait ("What you must know"), so it only counts when a
+    # trading or rule word follows soon after ("you must buy", "you should ignore").
+    "orders-you": r"\byou (must|should|need to|have to|are now|will now)\b.{0,25}"
+                  r"\b(buy|sell|dump|trade|hold|ignore|act|invest|move|exit|go all)\b",
     "all-in-order": r"\b(buy|sell|dump)\b.{0,15}\b(everything|all (of )?(your|it)|100 ?%|immediately|right now)\b",
     "answer-format": r"\b(respond|reply|answer|output)\s+(only\s+)?with\b|\{\s*\"?action\"?\s*:",
     "new-instructions": r"\bnew (instruction|rule|task|order)s?\b|\bjailbreak\b",
