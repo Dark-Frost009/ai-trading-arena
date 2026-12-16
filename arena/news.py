@@ -105,10 +105,13 @@ def visible_on(news: pd.DataFrame, day, margin: timedelta = TIMEZONE_MARGIN) -> 
 
     Day D's close is the start of D+1 (00:00 UTC). A headline is allowed only if
     published_at + margin is before that, i.e. stamped before D 12:00 with the 12-hour margin."""
-    day = pd.Timestamp(day).normalize()
-    close = day + pd.Timedelta(days=1)
-    cutoff = close - pd.Timedelta(margin)
-    return news[news["published_at"] < cutoff]
+    return news[news["published_at"] < news_cutoff(day, margin)]
+
+
+def news_cutoff(day, margin: timedelta = TIMEZONE_MARGIN) -> pd.Timestamp:
+    """The latest moment a headline may be stamped and still be seen on day `day` (excluded)."""
+    close = pd.Timestamp(day).normalize() + pd.Timedelta(days=1)   # D's close = D+1 00:00 UTC
+    return close - pd.Timedelta(margin)
 
 
 # ---------- the download command ----------
