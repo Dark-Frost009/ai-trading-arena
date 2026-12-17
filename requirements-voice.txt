@@ -1,3 +1,4 @@
 # Only needed for voice questions (python -m evals.ask --voice). Not needed for tests.
 faster-whisper==1.2.1
 sounddevice==0.5.6
+pyttsx3==2.99

@@ -1,4 +1,4 @@
-"""Voice in: record a spoken question and turn it into text with faster-whisper.
+"""Voice in and out: turn a spoken question into text (faster-whisper), and read the answer aloud (pyttsx3).
 
 Words used here:
 - "Speech-to-text" (STT): a model that listens to audio and writes down the words.
@@ -13,11 +13,13 @@ so voice adds no new way to get a wrong answer: if Whisper mishears the date, th
 either says it can't find that decision or answers about the date it heard, and the
 "Heard: ..." line shows you what it heard.
 
-The heavy packages (faster-whisper, sounddevice) are only imported when they are used,
+The heavy packages (faster-whisper, sounddevice, pyttsx3) are only imported when they are used,
 so the tests and the rest of the project run without them. Install them with:
     pip install -r requirements-voice.txt
 The first run downloads the Whisper model once (base.en is about 145 MB).
 """
+
+import re
 
 import numpy as np
 
@@ -90,3 +92,53 @@ def ask_by_voice(transcriber, answer_text, audio) -> tuple[str, str]:
     question -> answer, the same one the typed Q&A uses."""
     heard = transcriber.transcribe(audio)
     return heard, answer_text(heard)
+
+
+# ---------- voice out: read the answer aloud ----------
+
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August",
+                "September", "October", "November", "December"]
+_AGENT_NAME = re.compile(r"\bllm_(\w+)")
+
+
+def speakable(text: str) -> str:
+    """Rewrite an answer so a speech voice reads it naturally.
+
+    "2023-11-13" -> "13 November 2023", "llm_news" -> "L L M news", "rule_momentum" ->
+    "rule momentum", and the "(rule: ...)" and "(The agents see ...)" asides are kept but the
+    brackets and quote marks are dropped, because voices read them badly or not at all."""
+    text = _ISO_DATE.sub(lambda m: f"{int(m.group(3))} {_MONTH_NAMES[int(m.group(2)) - 1]} {m.group(1)}", text)
+    text = _AGENT_NAME.sub(lambda m: f"L L M {m.group(1)}", text)
+    text = re.sub(r"\b(rule|buy|all)[_-](\w+)", lambda m: f"{m.group(1)} {m.group(2)}", text)
+    text = text.replace("buy and-hold", "buy and hold").replace("-and-", " and ")
+    text = re.sub(r"[()\"]", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+class Speaker:
+    """Reads text aloud with pyttsx3, which uses the voices built into Windows (SAPI5).
+    Offline and free. Loaded only when first used."""
+
+    def __init__(self, rate: int = 175):
+        self.rate = rate  # words per minute; the default is about 200, a little fast
+        self._engine = None
+
+    def _load(self):
+        if self._engine is None:
+            import pyttsx3  # only needed for voice out
+
+            self._engine = pyttsx3.init()
+            self._engine.setProperty("rate", self.rate)
+        return self._engine
+
+    def say(self, text: str) -> None:
+        engine = self._load()
+        engine.say(speakable(text))
+        engine.runAndWait()
+
+    def save(self, text: str, path) -> None:
+        """Write the spoken text to a .wav file instead of the speakers (used by the accuracy check)."""
+        engine = self._load()
+        engine.save_to_file(text, str(path))
+        engine.runAndWait()

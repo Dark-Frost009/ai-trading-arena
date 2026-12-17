@@ -70,3 +70,43 @@ def test_nothing_heard_is_reported_not_answered():
 
 def test_the_vocabulary_hint_has_no_date_whisper_could_copy():
     assert not any(ch.isdigit() for ch in voice.VOCABULARY_HINT)
+
+
+# ---------- voice out ----------
+
+def test_answers_are_made_easy_to_read_aloud():
+    text = ('On 2023-11-13, llm_news decided to sell 70% of its Bitcoin. Its reason: "Price fell." '
+            "(rule: position limit) rule_momentum and buy-and-hold")
+    spoken = voice.speakable(text)
+    assert "13 November 2023" in spoken
+    assert "L L M news" in spoken
+    assert "rule momentum" in spoken and "buy and hold" in spoken
+    assert not any(ch in spoken for ch in '()"_')
+    assert "70%" in spoken and "Price fell." in spoken  # the facts themselves are not changed
+
+
+def test_speakable_keeps_every_number_of_the_answer():
+    """Reading aloud must not drop or change a number (dates are only reworded)."""
+    from arena.qa import numbers_in
+    decisions, prices = load_seasons()
+    answer = answer_question("why did the news agent sell on 2023-11-13", decisions, prices)["answer"]
+    assert numbers_in(voice.speakable(answer)) == numbers_in(answer.replace("2023-11-13", "13 November 2023"))
+
+
+# ---------- the accuracy check's scoring ----------
+
+def test_voice_check_questions_are_all_real_decisions():
+    from evals.voice_check import QUESTIONS, outcome
+    decisions, _ = load_seasons()
+    assert len(QUESTIONS) == 20
+    for question, agent, date in QUESTIONS:
+        assert outcome(question, agent, date, decisions) == "right", question
+
+
+def test_voice_check_scores_right_refused_and_wrong():
+    from evals.voice_check import outcome
+    decisions, _ = load_seasons()
+    assert outcome("Why did the news agent sell on 13 November 2023?", "llm_news", "2023-11-13", decisions) == "right"
+    assert outcome("Why did the news agent sell on 13 November?", "llm_news", "2023-11-13", decisions) == "refused"
+    # Whisper heard "30" instead of "13": a real decision, but the wrong one.
+    assert outcome("Why did the news agent sell on 30 November 2023?", "llm_news", "2023-11-13", decisions) == "wrong"
