@@ -9,7 +9,10 @@ How it works, in order:
 4. Write the answer from those facts with a fixed template. Same question, same answer.
 5. Optional: a local model (Ollama, free) rewrites the answer in friendlier words. Its
    wording is checked: every number in it must come from the facts. If it adds a number,
-   we throw its wording away and use the template answer instead.
+   we throw its wording away and use the template answer instead. Its wording must also
+   quote the agent's reason word for word: a model once turned "ETF approval imminent, but
+   recent drop suggests bearish momentum" into "the ETF news suggested bearish momentum",
+   which has no new numbers but changes the meaning.
 
 Important: "why" here means the reason the agent WROTE when it decided. That is what the
 log can prove. It is not a look inside the model's head.
@@ -251,7 +254,8 @@ def template_answer(facts: dict) -> str:
 WORDING_SYSTEM = (
     "You explain one past decision of a trading bot in a fake-money experiment, for someone "
     "who is new to markets. Rewrite the given answer in 2 to 4 short, plain sentences. "
-    "Use ONLY the facts in it. Do not add any number that is not in it. Do not guess what "
+    "Use ONLY the facts in it. Copy the agent's quoted reason word for word, in quotes. "
+    "Do not add any number that is not in it. Do not guess what "
     "happened later, do not predict prices, and do not give advice.")
 _DATE_IN_TEXT = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 _NUMBER_IN_TEXT = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -319,6 +323,8 @@ def answer_question(question: str, decisions: pd.DataFrame, prices: dict, wordin
     elif bad:
         shown = ", ".join(f"{b:g}" for b in bad)
         result["wording_note"] = f"local model added numbers not in the facts ({shown}); template answer used"
+    elif facts["reason"] and facts["answer_status"] != "error" and facts["reason"] not in text:
+        result["wording_note"] = "local model did not quote the agent's reason word for word; template answer used"
     else:
         result["answer"], result["wording_used"] = text, True
     return result

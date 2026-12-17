@@ -138,8 +138,10 @@ def test_same_question_same_answer():
 
 def test_wording_with_only_known_numbers_is_used():
     decisions, prices = make_decisions([SELL_ROW]), {"test": make_prices()}
-    reword = lambda system, user: "On 9 October 2023 the news bot sold half its Bitcoin, at about $108."
-    # "9" and "2023" come from the date; "108" is the close; "half" has no digits.
+    reword = lambda system, user: ('On 9 October 2023 the news bot sold half its Bitcoin, at about $108. '
+                                   'It said: "Price fell from 108.00 to 107.00; bad news."')
+    # "9" and "2023" come from the date; "108" is the close; "half" has no digits;
+    # the reason is quoted word for word.
     result = answer_question("why did news sell on 2023-10-09", decisions, prices, wording=reword)
     assert result["wording_used"] is True
     assert result["answer"].startswith("On 9 October 2023")
@@ -188,3 +190,13 @@ def test_a_cut_off_answer_from_an_older_log_is_reported_as_unusable():
     assert "gave an answer that could not be used, so it held" in answer
     assert "unreadable" not in answer
     assert "decided to hold" not in answer
+
+
+def test_wording_that_changes_the_agents_reason_is_thrown_away():
+    """No new numbers, but the meaning changed: the real case we saw on the laptop."""
+    decisions, prices = make_decisions([SELL_ROW]), {"test": make_prices()}
+    drift = lambda system, user: "It sold 50% because the price fell from 108.00 to 107.00 and the news was good."
+    result = answer_question("why did news sell on 2023-10-09", decisions, prices, wording=drift)
+    assert result["wording_used"] is False
+    assert result["answer"] == result["template"]
+    assert "word for word" in result["wording_note"]

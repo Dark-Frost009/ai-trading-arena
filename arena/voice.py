@@ -20,6 +20,8 @@ The first run downloads the Whisper model once (base.en is about 145 MB).
 """
 
 import re
+import subprocess
+import sys
 
 import numpy as np
 
@@ -116,29 +118,44 @@ def speakable(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+# The pyttsx3 job, run in its own short Python process each time (see Speaker below).
+# argv: rate, text, and an optional .wav path (no path = play through the speakers).
+_TTS_SCRIPT = """
+import sys
+import pyttsx3
+engine = pyttsx3.init()
+engine.setProperty("rate", int(sys.argv[1]))
+if len(sys.argv) > 3:
+    engine.save_to_file(sys.argv[2], sys.argv[3])
+else:
+    engine.say(sys.argv[2])
+engine.runAndWait()
+"""
+
+
 class Speaker:
     """Reads text aloud with pyttsx3, which uses the voices built into Windows (SAPI5).
-    Offline and free. Loaded only when first used."""
+    Offline and free.
 
-    def __init__(self, rate: int = 175):
+    Each call runs pyttsx3 in a fresh, short-lived Python process. Why: on Windows, the
+    second runAndWait() on the same pyttsx3 engine can hang forever (we hit this: the
+    first .wav was saved in 0.5 s, the second never finished). A new process per call
+    avoids it, and the timeout means a stuck voice can never freeze the program."""
+
+    def __init__(self, rate: int = 175, timeout: float = 60, run=None):
         self.rate = rate  # words per minute; the default is about 200, a little fast
-        self._engine = None
+        self.timeout = timeout
+        self._run = run or subprocess.run  # tests pass a fake here
 
-    def _load(self):
-        if self._engine is None:
-            import pyttsx3  # only needed for voice out
-
-            self._engine = pyttsx3.init()
-            self._engine.setProperty("rate", self.rate)
-        return self._engine
+    def _speak(self, text: str, path=None) -> None:
+        args = [sys.executable, "-c", _TTS_SCRIPT, str(self.rate), text]
+        if path is not None:
+            args.append(str(path))
+        self._run(args, check=True, timeout=self.timeout)
 
     def say(self, text: str) -> None:
-        engine = self._load()
-        engine.say(speakable(text))
-        engine.runAndWait()
+        self._speak(speakable(text))
 
     def save(self, text: str, path) -> None:
         """Write the spoken text to a .wav file instead of the speakers (used by the accuracy check)."""
-        engine = self._load()
-        engine.save_to_file(text, str(path))
-        engine.runAndWait()
+        self._speak(text, path)

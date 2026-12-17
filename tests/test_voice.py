@@ -110,3 +110,18 @@ def test_voice_check_scores_right_refused_and_wrong():
     assert outcome("Why did the news agent sell on 13 November?", "llm_news", "2023-11-13", decisions) == "refused"
     # Whisper heard "30" instead of "13": a real decision, but the wrong one.
     assert outcome("Why did the news agent sell on 30 November 2023?", "llm_news", "2023-11-13", decisions) == "wrong"
+
+
+def test_each_spoken_answer_runs_in_its_own_process_with_a_timeout():
+    """pyttsx3 can hang on its second use in one process on Windows, so every call starts
+    a fresh one, and a timeout stops a stuck voice."""
+    calls = []
+    speaker = voice.Speaker(rate=150, timeout=30, run=lambda args, **kw: calls.append((args, kw)))
+    speaker.save("Why did the news agent sell?", "q1.wav")
+    speaker.save("Why did the chart agent buy?", "q2.wav")
+    speaker.say("On 2023-11-13, llm_news sold.")
+    assert len(calls) == 3
+    assert calls[0][0][-3:] == ["150", "Why did the news agent sell?", "q1.wav"]
+    assert calls[1][0][-1] == "q2.wav"
+    assert calls[2][0][-1] == "On 13 November 2023, L L M news sold."  # say() makes it speakable
+    assert all(kw == {"check": True, "timeout": 30} for _, kw in calls)
