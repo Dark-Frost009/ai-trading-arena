@@ -39,3 +39,7 @@ evals/results/injection/false_positives.csv
 evals/results/week4/quarantined.csv
 evals/results/week4/run_*/llm_calls_*.jsonl
 evals/results/week4/run_*/quarantined.csv
+
+# Approval mode sessions (your own yes/no answers) and their LLM answers
+evals/results/approval/
+evals/llm_cache/approval.jsonl

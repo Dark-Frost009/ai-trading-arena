@@ -52,10 +52,13 @@ class SeasonResult:
 
 def run_season(prices: pd.DataFrame, decide, *, risk, name: str = "strategy",
                starting_cash: float = DEFAULT_STARTING_CASH,
-               fee_rate: float = DEFAULT_FEE_RATE) -> SeasonResult:
+               fee_rate: float = DEFAULT_FEE_RATE, approver=None) -> SeasonResult:
     """Play one strategy through the season. `risk` is required: every decision goes through it.
 
     Use RiskManager() for agents, or NoLimits() for the buy-and-hold baseline.
+    `approver` (optional, arena/approval.py): a function request -> True/False that a human
+    answers. It sees each trade AFTER the risk manager, so a "yes" can't break a limit, and
+    a "no" turns the trade into a hold. The decision log then gets a "human" column.
     """
     if risk is None or not hasattr(risk, "review"):
         raise TypeError("run_season needs a referee: risk=RiskManager(), or risk=NoLimits() for a baseline")
@@ -89,7 +92,13 @@ def run_season(prices: pd.DataFrame, decide, *, risk, name: str = "strategy",
         notes_before = len(risk.log)
         decision = normalize_decision(risk.review(asked, real_wallet, date))
         risk_note = risk.log[-1].reason if len(risk.log) > notes_before else ""
-        decisions.append(_decision_row(date, asked, decision, risk_note))
+        human = ""
+        if approver is not None and not engine.is_last_day():  # the last day's order is never filled
+            decision, human = _ask_human(approver, name, date, asked, decision, risk_note, real_wallet)
+        row = _decision_row(date, asked, decision, risk_note)
+        if approver is not None:
+            row["human"] = human
+        decisions.append(row)
 
         if engine.is_last_day():
             portfolio.sell_all(close, date)  # close out the season
@@ -101,6 +110,20 @@ def run_season(prices: pd.DataFrame, decide, *, risk, name: str = "strategy",
         engine.advance()
 
     return SeasonResult(name, pd.DataFrame(rows), portfolio, pd.DataFrame(decisions))
+
+
+def _ask_human(approver, name, date, asked, decision: dict, risk_note: str, wallet: dict):
+    """Approval mode: returns (final decision, what the log says the human did)."""
+    from arena.approval import needs_approval  # imported here to avoid a loop
+
+    if not needs_approval(decision, risk_note, wallet):
+        return decision, "forced by loss limit" if decision["action"] != "hold" else ""
+    reason = asked.get("reason") if isinstance(asked, dict) else None
+    request = {"date": pd.Timestamp(date), "agent": name, "decision": dict(decision),
+               "reason": reason, "risk_note": risk_note, "wallet": dict(wallet)}
+    if approver(request) is True:  # only a real True counts; anything else is a no
+        return decision, "approved"
+    return {"action": "hold", "size": 0.0}, "rejected"
 
 
 def _decision_row(date, asked, approved: dict, risk_note: str) -> dict:

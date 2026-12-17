@@ -27,6 +27,13 @@ from dataclasses import dataclass
 from arena.season import normalize_decision
 
 HOLD = {"action": "hold", "size": 0.0}
+FORCED_SELL_NOTE = "loss limit:"  # how a forced sell is marked in the log (see review below)
+
+
+def is_forced_by_rules(risk_note: str) -> bool:
+    """True if this decision was forced by the loss limit, not chosen by the agent.
+    Approval mode uses this: a person can't veto a rule."""
+    return (risk_note or "").startswith(FORCED_SELL_NOTE)
 
 
 @dataclass
@@ -68,7 +75,7 @@ class RiskManager:
             self.cooldown_left = self.cooldown_days
             self.peak_value = value  # start measuring again from here, after selling
             return self._note(date, decision, {"action": "sell", "size": 1.0},
-                              f"loss limit: down {drop:.1%} from peak, selling everything")
+                              f"{FORCED_SELL_NOTE} down {drop:.1%} from peak, selling everything")
 
         # Rule 1: a broken answer becomes "hold".
         try:
