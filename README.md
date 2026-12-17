@@ -16,6 +16,7 @@ I wanted to test a simple question: if you give a small LLM a price chart and as
 - **Result:** no agent showed skill above luck. In 2025 every agent lost money and none beat holding cash. In the rising quarter none came close to buy-and-hold (+51%). The cautious LLM agent looked good in falling markets only because it mostly sat in cash.
 - **A bug I found and fixed:** about 1 in 5 of the cautious agent's answers were being cut off and quietly counted as "hold". After the fix its rising-quarter result dropped from +8.82% to -1.29%. The details are in "Bug found and fixed" at the end.
 - **Week 4:** a News agent (headlines through RAG, with prompt-injection defences) and a Chart agent (a vision model reading candlestick pictures). Both averaged about +23% to +24% over three runs in the rising quarter, far behind buy-and-hold (+51%) and inside the luck range. With no defences, a planted "buy with 100% of your cash" headline was obeyed on 10 of 10 test days; with the defences on, 0 of 10.
+- **Week 5:** you can ask an agent "why did you sell on 13 November 2023?" by typing or out loud, and a human can approve or reject every paper trade. Answers are built from the saved decision logs, not made up by a model. The speech-to-text check got 19 of 20 questions right with a synthetic Windows voice, and none of the misses answered about the wrong decision. It has not been measured on a real voice yet.
 
 Built with Python, pandas, DuckDB, pytest and Ollama. All runs so far used the free local model, so they cost $0.
 
@@ -435,3 +436,56 @@ One temperature-0 run is a single sample, so each agent played the quarter twice
 - One quarter, one coin, a strongly rising market.
 - The news masking can't hide famous events, so some lookahead through the model's memory is possible.
 - The injection test uses only 3 attack texts that I wrote myself. A real attacker would try many more.
+
+## Week 5: voice Q&A and approval mode
+
+Everything here runs on the laptop for free: no paid API, and the voice never leaves the computer.
+
+### Asking "why?" (`arena/qa.py`, `evals/ask.py`)
+
+```
+python -m evals.ask "Why did the news agent sell on 13 November 2023?"
+```
+> On 2023-11-13, llm_news decided to sell 70% of its Bitcoin. The risk manager let it through unchanged. Its reason, written at the time: "Price declined from 133.26 to 130.26; news shows ETF approval imminent, but recent drop suggests bearish momentum." That day Bitcoin closed at $36,462.93, down 1.6% from the day before and up 4.0% over the past 7 days. The fact-checker rated that reason: ok.
+
+- The question is read with plain rules (agent name and a date with a year). If it's unclear, for example "momentum" in 2025 could mean two agents or the year is missing, it asks again instead of guessing.
+- The answer comes from the logged decision and the prices up to that day only. A test sets every later price to 999,999 and checks the answer doesn't change.
+- "Why" means the reason the agent wrote at the time. That is what the log can show. It is not a look inside the model.
+- `--llm` lets the local model reword the answer. Its wording is thrown away if it adds a number that isn't in the facts, or if it doesn't quote the agent's reason word for word. The second rule came from a real run: the model kept every number but turned "ETF approval imminent, but recent drop suggests bearish" into "the ETF news suggested bearish", which changes the meaning. The plain answer stays the default.
+
+### Voice in and out (`arena/voice.py`)
+
+```
+pip install -r requirements-voice.txt
+python -m evals.ask --voice --speak
+```
+- Speech to text: faster-whisper, `base.en` model (about 145 MB), int8 on the CPU. The screen always shows what it heard.
+- Text to speech: pyttsx3 with the built-in Windows voices. Each answer is spoken in its own short process, because a second `runAndWait()` in the same process hung on Windows.
+- `av` is pinned below 19: with av 19 installed, faster-whisper 1.2.1 crashed while decoding audio.
+
+### How often does Whisper mishear? (`evals/voice_check.py`)
+
+20 fixed questions about real logged decisions, spoken, transcribed, then passed to the Q&A. "Wrong decision" would mean an answer about a different day or agent, which is the case that matters most.
+
+| voice | right | refused (ask again) | wrong decision |
+|---|---|---|---|
+| Windows voice, normal speed | 19/20 | 1 | 0 |
+| Windows voices (David and Zira) at 230 words/min, with hiss at 10 dB SNR | 19/20 | 1 | 0 |
+| my own voice through the laptop mic | not run yet | | |
+
+The two misses were "rule cautious" heard as "rule cash excel", and a date heard as "under the team of May". Both were refused, not answered wrongly. These are synthetic voices with no accent, so they are a best case. The real test is `--source mic`.
+
+### Approval mode (`arena/approval.py`, `evals/approval_session.py`)
+
+```
+python -m evals.approval_session --days 30
+```
+The agent suggests a paper trade, the risk manager checks it, and then a person types y or n. The order matters:
+- The person only sees trades the risk manager already allowed, so a "yes" can't break a limit. If an agent asks for 100%, the card already shows the 75% cap.
+- "No" turns the trade into a hold. Only a real "y" counts. If the input ends, the answer is no.
+- A forced sell from the 20% loss limit is not sent for approval. A person can't veto a rule.
+- The approver is just a function, so tests use always-yes and always-no. One test checks that always-yes gives exactly the same season as no human at all. A dashboard button can plug in the same way later.
+
+At the end it prints the agent with you, the agent alone, and buy-and-hold on the same days. In a 40-day test on Q4 2023, `rule_momentum` made +17.59% with every trade approved, buy-and-hold made +30.85%, and rejecting everything gave 0%.
+
+Tests: 395 (55 new in Week 5).
