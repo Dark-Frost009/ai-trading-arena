@@ -6,12 +6,14 @@ and passed to the Q&A's question reader. Every question ends in one of three way
 - refused: the Q&A said it couldn't tell (no date, no agent, ...), so you'd just ask again
 - wrong:   the Q&A answered about a DIFFERENT decision. This is the dangerous case.
 
-Two ways to speak the questions:
-    python -m evals.voice_check --source tts   # Windows reads them (pyttsx3), no microphone needed
-    python -m evals.voice_check --source mic   # you read each one aloud into the microphone
+Three ways to speak the questions:
+    python -m evals.voice_check --source tts        # Windows reads them (pyttsx3), no microphone needed
+    python -m evals.voice_check --source tts-hard   # same, but faster, every installed voice in turn,
+                                                    # and background hiss (10 dB SNR) added
+    python -m evals.voice_check --source mic        # you read each one aloud into the microphone
 
-A synthetic voice is clean and has no accent, so "tts" is an easy best case. "mic" with your
-own voice is the honest test. Results: evals/results/voice_check/<source>.csv and report.md.
+A synthetic voice is clean and has no accent, so "tts" is an easy best case and "tts-hard" a
+harder one. Neither is a real person: "mic" with your own voice is the honest test. Results: evals/results/voice_check/<source>.csv and report.md.
 Free and offline (needs: pip install -r requirements-voice.txt).
 """
 
@@ -25,6 +27,9 @@ from arena import voice
 from arena.qa import QuestionNotUnderstood, find_decision, load_seasons
 
 OUT = Path("evals/results/voice_check")
+SOURCES = ("tts", "tts-hard", "mic")
+HARD_RATE = 230    # words per minute: faster than the 175 used for "tts"
+HARD_SNR_DB = 10   # speech only 10 dB louder than the hiss: a noisy room
 
 # (question as a person would say it, agent it is about, date it is about)
 QUESTIONS = [
@@ -71,6 +76,13 @@ def run(source: str, whisper_model: str, seconds: float) -> pd.DataFrame:
                 wav = Path(tmp) / f"q{i}.wav"
                 speaker.save(question, wav)
                 audio = str(wav)
+            elif source == "tts-hard":
+                from faster_whisper import decode_audio
+
+                wav = Path(tmp) / f"q{i}.wav"
+                voice.Speaker(rate=HARD_RATE, voice_number=i).save(question, wav)
+                audio = voice.add_noise(decode_audio(str(wav), sampling_rate=voice.SAMPLE_RATE),
+                                        snr_db=HARD_SNR_DB, seed=i)
             else:
                 input(f"\n{i}/{len(QUESTIONS)}  Press Enter, then read aloud:\n    {question}")
                 audio = voice.record(seconds)
@@ -94,6 +106,8 @@ def report(results: dict) -> str:
         lines.append(f"| {source} | {counts.get('right', 0)}/{len(df)} | {counts.get('refused', 0)} "
                      f"| {counts.get('wrong', 0)} |")
     lines += ["", "tts = a Windows voice reading the questions (clean, no accent: an easy best case).",
+              f"tts-hard = faster speech ({HARD_RATE} words/min), each installed Windows voice in turn, "
+              f"and background hiss at {HARD_SNR_DB} dB SNR. Still synthetic: not a person.",
               "mic = a person reading them into a laptop microphone.",
               "'wrong decision' is the case that matters most: the answer would be about another day or agent."]
     return "\n".join(lines) + "\n"
@@ -101,7 +115,7 @@ def report(results: dict) -> str:
 
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--source", choices=["tts", "mic"], required=True)
+    parser.add_argument("--source", choices=SOURCES, required=True)
     parser.add_argument("--whisper-model", default=voice.DEFAULT_MODEL)
     parser.add_argument("--seconds", type=float, default=7)
     args = parser.parse_args(argv)
@@ -110,7 +124,7 @@ def main(argv=None) -> None:
     df = run(args.source, args.whisper_model, args.seconds)
     df.to_csv(OUT / f"{args.source}.csv", index=False)
     results = {s: pd.read_csv(OUT / f"{s}.csv", keep_default_na=False)
-               for s in ("tts", "mic") if (OUT / f"{s}.csv").exists()}
+               for s in SOURCES if (OUT / f"{s}.csv").exists()}
     (OUT / "report.md").write_text(report(results), encoding="utf-8")
     print("\n" + report(results))
 

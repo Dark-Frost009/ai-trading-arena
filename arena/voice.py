@@ -89,6 +89,19 @@ class Transcriber:
         return text
 
 
+def add_noise(audio: np.ndarray, snr_db: float, seed: int = 0) -> np.ndarray:
+    """Add random hiss so the speech is `snr_db` decibels louder than the noise.
+
+    SNR (signal-to-noise ratio): 20 dB is a quiet room, 10 dB is a noisy one (a fan, a
+    street outside), 0 dB means the noise is as loud as the voice. Used by the voice check
+    to make clean synthetic speech harder, a little closer to a real laptop microphone."""
+    audio = np.asarray(audio, dtype=np.float32)
+    speech_power = float(np.mean(audio ** 2))
+    noise_power = speech_power / (10 ** (snr_db / 10))
+    noise = np.random.default_rng(seed).normal(0.0, np.sqrt(noise_power), audio.shape)
+    return (audio + noise).astype(np.float32)
+
+
 def ask_by_voice(transcriber, answer_text, audio) -> tuple[str, str]:
     """Spoken question -> (what was heard, the answer). `answer_text` is a function
     question -> answer, the same one the typed Q&A uses."""
@@ -119,16 +132,20 @@ def speakable(text: str) -> str:
 
 
 # The pyttsx3 job, run in its own short Python process each time (see Speaker below).
-# argv: rate, text, and an optional .wav path (no path = play through the speakers).
+# argv: rate, voice number (-1 = the default voice), text, and an optional .wav path
+# (no path = play through the speakers). The voice number wraps around the voices installed.
 _TTS_SCRIPT = """
 import sys
 import pyttsx3
 engine = pyttsx3.init()
 engine.setProperty("rate", int(sys.argv[1]))
-if len(sys.argv) > 3:
-    engine.save_to_file(sys.argv[2], sys.argv[3])
+if int(sys.argv[2]) >= 0:
+    voices = engine.getProperty("voices")
+    engine.setProperty("voice", voices[int(sys.argv[2]) % len(voices)].id)
+if len(sys.argv) > 4:
+    engine.save_to_file(sys.argv[3], sys.argv[4])
 else:
-    engine.say(sys.argv[2])
+    engine.say(sys.argv[3])
 engine.runAndWait()
 """
 
@@ -142,13 +159,14 @@ class Speaker:
     first .wav was saved in 0.5 s, the second never finished). A new process per call
     avoids it, and the timeout means a stuck voice can never freeze the program."""
 
-    def __init__(self, rate: int = 175, timeout: float = 60, run=None):
+    def __init__(self, rate: int = 175, timeout: float = 60, run=None, voice_number: int = -1):
         self.rate = rate  # words per minute; the default is about 200, a little fast
+        self.voice_number = voice_number  # which installed Windows voice; -1 = the default one
         self.timeout = timeout
         self._run = run or subprocess.run  # tests pass a fake here
 
     def _speak(self, text: str, path=None) -> None:
-        args = [sys.executable, "-c", _TTS_SCRIPT, str(self.rate), text]
+        args = [sys.executable, "-c", _TTS_SCRIPT, str(self.rate), str(self.voice_number), text]
         if path is not None:
             args.append(str(path))
         self._run(args, check=True, timeout=self.timeout)

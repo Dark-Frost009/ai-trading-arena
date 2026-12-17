@@ -121,7 +121,23 @@ def test_each_spoken_answer_runs_in_its_own_process_with_a_timeout():
     speaker.save("Why did the chart agent buy?", "q2.wav")
     speaker.say("On 2023-11-13, llm_news sold.")
     assert len(calls) == 3
-    assert calls[0][0][-3:] == ["150", "Why did the news agent sell?", "q1.wav"]
+    assert calls[0][0][-4:] == ["150", "-1", "Why did the news agent sell?", "q1.wav"]
     assert calls[1][0][-1] == "q2.wav"
     assert calls[2][0][-1] == "On 13 November 2023, L L M news sold."  # say() makes it speakable
     assert all(kw == {"check": True, "timeout": 30} for _, kw in calls)
+
+
+def test_a_chosen_voice_is_passed_to_the_tts_process():
+    calls = []
+    voice.Speaker(voice_number=1, run=lambda args, **kw: calls.append(args)).save("hi", "a.wav")
+    assert calls[0][-3:] == ["1", "hi", "a.wav"]
+
+
+def test_noise_is_added_at_the_asked_loudness_and_is_repeatable():
+    speech = speech_like(2.0)
+    noisy = voice.add_noise(speech, snr_db=10, seed=3)
+    noise = noisy - speech
+    snr = 10 * np.log10(np.mean(speech ** 2) / np.mean(noise ** 2))
+    assert snr == pytest.approx(10, abs=0.2)
+    assert np.array_equal(noisy, voice.add_noise(speech, snr_db=10, seed=3))  # same seed, same noise
+    assert noisy.dtype == np.float32 and noisy.shape == speech.shape
