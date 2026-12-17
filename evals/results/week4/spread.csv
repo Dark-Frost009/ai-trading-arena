@@ -1,0 +1,7 @@
+agent,run,return_%,trades,buy_and_hold_%
+llm_news,0,23.71,48,50.75
+llm_chart,0,23.92,71,50.75
+llm_news,1,24.17,49,50.75
+llm_chart,1,23.39,71,50.75
+llm_news,2,21.05,49,50.75
+llm_chart,2,25.57,71,50.75

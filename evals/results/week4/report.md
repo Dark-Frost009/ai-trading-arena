@@ -9,14 +9,14 @@ Fake money, one coin (BTC), a rising quarter. Past results say nothing about fut
 | rule_momentum | +20.20% | 8.02% | 2.57 | 10.0 | $89.99 |
 | rule_cautious | +12.34% | 3.56% | 2.45 | 6.0 | $33.77 |
 | random (mean of 20) | +20.65% | 4.44% | 3.38 | 9.5 | $35.39 |
-| llm_news | +23.86% | 5.64% | 3.68 | 46.0 | $116.46 |
+| llm_news | +23.71% | 4.87% | 3.79 | 48.0 | $123.63 |
 | llm_chart | +23.92% | 5.41% | 3.43 | 71.0 | $124.83 |
 
 Random trader over 20 seeds: worst +2.71%, best +35.07%.
 
 | Agent | Beat buy-and-hold | Beat cash | Random runs beaten | Answers ok / retried / error | Model time | Seconds per answer |
 |---|---|---|---|---|---|---|
-| llm_news (qwen3:4b-instruct) | no | yes | 13/20 | 92 / 0 / 0 | 107 min | 70 s |
+| llm_news (qwen3:4b-instruct) | no | yes | 13/20 | 92 / 0 / 0 | 141 min | 92 s |
 | llm_chart (qwen3-vl:4b-instruct) | no | yes | 13/20 | 92 / 0 / 0 | 153 min | 100 s |
 
-Headlines quarantined by the injection filter during the season: 5 (listed in quarantined.csv; these are real headlines, so each one is a false alarm unless it really was an injection attempt).
+Headlines quarantined by the injection filter during the season: 0 (listed in quarantined.csv; these are real headlines, so each one is a false alarm unless it really was an injection attempt).
