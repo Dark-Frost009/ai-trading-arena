@@ -1,0 +1,21 @@
+question,agent,date,heard,outcome
+Why did the news agent sell on 13 November 2023?,llm_news,2023-11-13,"Why did the news agent sell on November 13, 2023?",right
+Why did the news agent buy on the 5th of December 2023?,llm_news,2023-12-05,Why did the news agent buy on the 5th of December 2023?,right
+"What did the news agent do on October 3rd, 2023?",llm_news,2023-10-03,"What did the news agent do on October 3, 2023?",right
+Why did the news agent sell on 7 December 2023?,llm_news,2023-12-07,"Why did the news agent sell on December 7, 2023?",right
+"Why did the chart agent buy on December 2nd, 2023?",llm_chart,2023-12-02,"Why did the chart agent buy on December 2, 2023?",right
+Why did the chart agent sell on 11 December 2023?,llm_chart,2023-12-11,"Why did the chart agent sell on December 11, 2023?",right
+What did the chart agent do on the 25th of November 2023?,llm_chart,2023-11-25,What did the chart agents do on 25 November 2023?,right
+"Why did the chart agent sell on November 26, 2023?",llm_chart,2023-11-26,"Why did the chart agent sell on November 26, 2023?",right
+Why did LLM cautious sell on 16 October 2023?,llm_cautious,2023-10-16,"Why did LLM cautious sell on October 16, 2023?",right
+"Why did LLM cautious sell on December 15th, 2023?",llm_cautious,2023-12-15,"Why did LLM cautious sell on December 15, 2023?",right
+What did LLM cautious do on 22 August 2025?,llm_cautious,2025-08-22,"What did LLM cautious do on August 22, 2025?",right
+Why did LLM momentum buy on 7 November 2025?,llm_momentum,2025-11-07,"Why did LLM momentum buy on November 7, 2025?",right
+"Why did LLM momentum sell on April 6th, 2025?",llm_momentum,2025-04-06,"What did LLM momentum sell on April 6, 2025?",right
+What did LLM momentum do on the 15th of May 2025?,llm_momentum,2025-05-15,What did LLM momentum do under the team of May 2025?,refused
+Why did rule momentum sell on 21 February 2025?,rule_momentum,2025-02-21,"Why did rule momentum sell on February 21st, 2025?",right
+"Why did rule momentum buy on February 20th, 2025?",rule_momentum,2025-02-20,"Why did rule momentum buy on February 20, 2025?",right
+Why did rule momentum sell on 18 August 2025?,rule_momentum,2025-08-18,"Why did rule momentum sell on August 18, 2025?",right
+"Why did rule cautious buy on April 3rd, 2025?",rule_cautious,2025-04-03,"Why did rule cautious buy on April 3, 2025?",right
+Why did rule cautious sell on 2 March 2025?,rule_cautious,2025-03-02,"Why did rule cautious sell on March 2nd, 2025?",right
+"What did buy and hold do on January 1st, 2025?",buy-and-hold,2025-01-01,"What did buy and hold do on January 1, 2025?",right
