@@ -178,3 +178,13 @@ def test_real_logs_answer_a_real_question():
     assert "llm_news decided to sell 70% of its Bitcoin" in result["answer"]
     assert "Price declined from 133.26 to 130.26" in result["answer"]
     assert "$36,462.93" in result["answer"]
+
+
+def test_a_cut_off_answer_from_an_older_log_is_reported_as_unusable():
+    """The first 2025 season log has no answer_status column: a broken answer shows up as a
+    missing action and an 'unreadable answer:' reason. It must not read as 'decided to hold'."""
+    decisions, prices = load_seasons()
+    answer = answer_question("why did llm cautious hold on 2025-07-13", decisions, prices)["answer"]
+    assert "gave an answer that could not be used, so it held" in answer
+    assert "unreadable" not in answer
+    assert "decided to hold" not in answer

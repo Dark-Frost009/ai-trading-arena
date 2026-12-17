@@ -187,7 +187,11 @@ def build_facts(row: pd.Series, season_prices: pd.DataFrame) -> dict:
         "change_7d_pct": 100 * (closes[-1] / closes[-8] - 1) if len(closes) >= 8 else None,
         "fact_check": None,
     }
-    if reason and row["strategy"].startswith("llm_"):
+    # Older logs (before answer_status existed) mark an unusable answer only by a missing
+    # action and an "unreadable answer:" note. Treat those as errors too.
+    if pd.isna(row["asked_action"]) or (reason or "").startswith(fact_check.UNREADABLE):
+        facts["answer_status"] = "error"
+    if reason and row["strategy"].startswith("llm_") and facts["answer_status"] != "error":
         facts["fact_check"] = fact_check.check_reason(reason, history)["verdict"]
     return facts
 
