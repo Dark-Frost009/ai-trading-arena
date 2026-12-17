@@ -1,0 +1,92 @@
+"""Voice in: record a spoken question and turn it into text with faster-whisper.
+
+Words used here:
+- "Speech-to-text" (STT): a model that listens to audio and writes down the words.
+- Whisper: an open speech-to-text model. faster-whisper is a free Python package that runs
+  it quickly on a normal CPU. Everything runs on this computer: no account, no API key,
+  no cost, and your voice never leaves the laptop.
+- Sample rate: how many times per second the microphone level is measured. Whisper
+  expects 16,000 per second, mono (one channel).
+
+The text that comes out goes into exactly the same Q&A as a typed question (arena/qa.py),
+so voice adds no new way to get a wrong answer: if Whisper mishears the date, the Q&A
+either says it can't find that decision or answers about the date it heard, and the
+"Heard: ..." line shows you what it heard.
+
+The heavy packages (faster-whisper, sounddevice) are only imported when they are used,
+so the tests and the rest of the project run without them. Install them with:
+    pip install -r requirements-voice.txt
+The first run downloads the Whisper model once (base.en is about 145 MB).
+"""
+
+import numpy as np
+
+SAMPLE_RATE = 16_000
+DEFAULT_SECONDS = 7
+DEFAULT_MODEL = "base.en"   # English-only, small and fast on a CPU; "small.en" is more accurate but ~3x bigger
+SILENCE_LEVEL = 0.01        # loudest sample below this (on a -1..1 scale) means we heard nothing
+
+# Whisper can be given an "initial prompt": example text that makes it more likely to spell
+# our own words the way the Q&A expects ("LLM", "llm_news"), instead of "Ella Lem".
+VOCABULARY_HINT = ("Questions about trading agents: the news agent, the chart agent, LLM momentum, "
+                   "LLM cautious, rule momentum, rule cautious, buy and hold, all cash.")
+# No example date in the hint on purpose: Whisper sometimes copies prompt text into the
+# transcript when the audio is unclear, and a made-up date would answer the wrong question.
+
+
+class NothingHeard(ValueError):
+    """The recording was silent, or Whisper found no words in it."""
+
+
+def is_silent(audio: np.ndarray, level: float = SILENCE_LEVEL) -> bool:
+    """True if the recording never gets louder than `level` (microphone muted or unplugged)."""
+    return audio.size == 0 or float(np.max(np.abs(audio))) < level
+
+
+def record(seconds: float = DEFAULT_SECONDS, sample_rate: int = SAMPLE_RATE) -> np.ndarray:
+    """Record from the default microphone. Returns mono float32 audio between -1 and 1."""
+    import sounddevice as sd  # only needed for the microphone
+
+    frames = sd.rec(int(seconds * sample_rate), samplerate=sample_rate, channels=1, dtype="float32")
+    sd.wait()  # block until the recording is finished
+    return frames[:, 0]
+
+
+class Transcriber:
+    """Turns audio (a numpy array or a path to a .wav file) into text with faster-whisper.
+
+    The model is loaded the first time it is used, then kept, so asking several questions
+    in a row only loads it once."""
+
+    def __init__(self, model_size: str = DEFAULT_MODEL, device: str = "cpu", compute_type: str = "int8"):
+        # int8: store the model's numbers in 8 bits instead of 32. About 4x less memory,
+        # faster on a CPU, and for speech-to-text the accuracy loss is small.
+        self.model_size = model_size
+        self.device = device
+        self.compute_type = compute_type
+        self._model = None
+
+    def _load(self):
+        if self._model is None:
+            from faster_whisper import WhisperModel  # only needed for voice
+
+            self._model = WhisperModel(self.model_size, device=self.device, compute_type=self.compute_type)
+        return self._model
+
+    def transcribe(self, audio) -> str:
+        if isinstance(audio, np.ndarray) and is_silent(audio):
+            raise NothingHeard("The recording was silent. Is the microphone on and selected?")
+        segments, _info = self._load().transcribe(
+            audio, language="en", beam_size=5, vad_filter=True,  # vad: skip silent parts
+            initial_prompt=VOCABULARY_HINT, temperature=0)
+        text = " ".join(s.text.strip() for s in segments).strip()
+        if not text:
+            raise NothingHeard("Whisper heard no words. Try again, a little closer to the microphone.")
+        return text
+
+
+def ask_by_voice(transcriber, answer_text, audio) -> tuple[str, str]:
+    """Spoken question -> (what was heard, the answer). `answer_text` is a function
+    question -> answer, the same one the typed Q&A uses."""
+    heard = transcriber.transcribe(audio)
+    return heard, answer_text(heard)
