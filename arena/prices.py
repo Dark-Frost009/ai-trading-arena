@@ -30,6 +30,7 @@ import duckdb
 import pandas as pd
 import requests
 
+from arena.replay import check_table_name
 from arena.validate import validate_prices
 
 # Binance's official market-data-only address. It needs no key and cannot place trades.
@@ -170,9 +171,11 @@ def load_rising_prices() -> pd.DataFrame:
 
 def save_to_duckdb(df: pd.DataFrame, db_path: str, table: str = "btc_daily") -> None:
     """Write the table into DuckDB, replacing any older copy."""
+    check_table_name(table)
     con = duckdb.connect(db_path)
     try:
-        con.execute(f"CREATE OR REPLACE TABLE {table} AS SELECT * FROM df")
+        # The name was checked above; a table name can't be a "?" parameter.
+        con.execute(f"CREATE OR REPLACE TABLE {table} AS SELECT * FROM df")  # nosec B608
     finally:
         con.close()
 

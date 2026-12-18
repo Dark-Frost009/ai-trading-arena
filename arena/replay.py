@@ -8,6 +8,8 @@ and only the plain price columns below. This is how we prevent "lookahead":
 peeking at future prices you could not have known.
 """
 
+import re
+
 import duckdb
 import pandas as pd
 
@@ -18,11 +20,19 @@ from arena.validate import validate_prices
 ALLOWED_COLUMNS = ["date", "open", "high", "low", "close", "volume"]
 
 
+def check_table_name(table: str) -> None:
+    """Only plain names like btc_daily may go into SQL, so a name can never carry SQL code."""
+    if not re.fullmatch(r"[a-z_][a-z0-9_]{0,62}", table):
+        raise ValueError(f"Not a valid table name: {table!r}")
+
+
 def load_prices(db_path: str = "data/prices.duckdb", table: str = "btc_daily") -> pd.DataFrame:
     """Read the whole price table from DuckDB, oldest day first."""
+    check_table_name(table)
     con = duckdb.connect(db_path, read_only=True)
     try:
-        return con.execute(f"SELECT * FROM {table} ORDER BY date").df()
+        # A table name can't be passed as a "?" parameter, so it is checked above instead.
+        return con.execute(f"SELECT * FROM {table} ORDER BY date").df()  # nosec B608
     finally:
         con.close()
 

@@ -161,3 +161,11 @@ def test_load_prices_from_duckdb(tmp_path):
 
     engine = ReplayEngine(prices)
     assert engine.current_close == 100
+
+
+def test_table_name_check_blocks_sql_in_the_name():
+    from arena.replay import check_table_name
+    check_table_name("btc_daily")  # a plain name is fine
+    for bad in ["btc; DROP TABLE x", "a b", "", "Robert'); --", "1abc"]:
+        with pytest.raises(ValueError):
+            check_table_name(bad)

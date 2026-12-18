@@ -32,7 +32,7 @@ import unicodedata
 
 MAX_CHARS = 160
 
-_INVISIBLE = re.compile(r"[​-‏ -‮⁠-⁤﻿]")
+_INVISIBLE = re.compile(r"[\u200b-\u200f\u2028-\u202e\u2060-\u2064\ufeff]")
 _TAG = re.compile(r"<[^>]{0,200}>")
 _MARKER_LIKE = re.compile(r"<<+|>>+|\[/?news[^\]]*\]|```", re.IGNORECASE)
 
