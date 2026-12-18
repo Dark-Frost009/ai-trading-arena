@@ -29,3 +29,9 @@ tr.changed { background: #fee2e2; }
 .error { color: #b91c1c; }
 .report { background: white; padding: 0.5rem 1rem; border-radius: 6px; }
 footer { margin-top: 2rem; }
+.nowrap { white-space: nowrap; }
+.help { background: white; border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.25rem 1rem; margin-bottom: 1rem; }
+.swatch { background: #fee2e2; padding: 0 0.3rem; border-radius: 3px; }
+.tag { display: inline-block; background: #fecaca; color: #991b1b; border-radius: 3px;
+  padding: 0 0.35rem; margin-right: 0.4rem; font-size: 0.8rem; }
+.warn { background: #fef3c7; border-radius: 6px; padding: 0.4rem 0.75rem; }
