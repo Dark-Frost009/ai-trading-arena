@@ -1,0 +1,11 @@
+# Settings for the gitleaks secret scanner (run in CI on every push).
+# Start from gitleaks' normal rules, then allow one known false alarm.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "LLM cache keys: a SHA-256 hash of the prompt, used to find a saved answer. Not a secret."
+condition = "AND"
+paths = ['''^evals/llm_cache/.*\.jsonl$''']
+regexTarget = "match"
+regexes = ['''key": "[0-9a-f]{64}"''']
