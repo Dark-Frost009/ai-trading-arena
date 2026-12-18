@@ -1,0 +1,14 @@
+# Keep the build context small and keep anything private out of the image.
+.git
+.venv
+.env
+.env.*
+**/__pycache__
+**/node_modules
+ui/dist
+data
+evals/llm_cache
+**/*.jsonl
+*_out.txt
+*_err.txt
+week5_patches
