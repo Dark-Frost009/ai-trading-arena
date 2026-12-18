@@ -15,9 +15,12 @@ from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 
 REPO_DIR = Path(__file__).resolve().parent.parent
 RESULTS_DIR = Path(os.environ.get("ARENA_RESULTS_DIR", REPO_DIR / "evals" / "results"))
+# The built React dashboard (cd ui && npm run build). Optional: without it, only /api works.
+UI_DIR = Path(os.environ.get("ARENA_UI_DIR", REPO_DIR / "ui" / "dist"))
 
 DISCLAIMER = ("An experiment with fake money on historical prices. "
               "Not financial advice, and no real trades are ever placed.")
@@ -135,3 +138,15 @@ def report(name: str):
     title, filename = REPORTS[name]
     text = (RESULTS_DIR / filename).read_text(encoding="utf-8")
     return {"name": name, "title": title, "markdown": text}
+
+
+def mount_ui(target: FastAPI, ui_dir: Path) -> bool:
+    """Serve the built dashboard at "/" if it has been built. Mounted last, so the
+    /api routes above always win. Returns True if the dashboard was found."""
+    if not (ui_dir / "index.html").is_file():
+        return False
+    target.mount("/", StaticFiles(directory=ui_dir, html=True), name="ui")
+    return True
+
+
+mount_ui(app, UI_DIR)

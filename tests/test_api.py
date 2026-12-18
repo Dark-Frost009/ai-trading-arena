@@ -1,9 +1,10 @@
 """Tests for the read-only web API. They read the real saved 2025 results, so if
 the website ever showed a different number from the repo, a test would fail."""
 
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from api.app import REPORTS, app
+from api.app import REPORTS, app, mount_ui
 
 client = TestClient(app)
 
@@ -81,3 +82,21 @@ def test_report_names_cannot_reach_other_files():
 def test_api_is_read_only():
     assert client.post("/api/leaderboard").status_code == 405
     assert client.delete("/api/reports/injection").status_code == 405
+
+
+def test_dashboard_is_served_at_root_when_built(tmp_path):
+    (tmp_path / "index.html").write_text("<h1>dashboard</h1>", encoding="utf-8")
+    site = FastAPI()
+
+    @site.get("/api/health")
+    def health():
+        return {"status": "ok"}
+
+    assert mount_ui(site, tmp_path) is True
+    c = TestClient(site)
+    assert "dashboard" in c.get("/").text
+    assert c.get("/api/health").json() == {"status": "ok"}  # the API still wins
+
+
+def test_no_dashboard_folder_means_api_only(tmp_path):
+    assert mount_ui(FastAPI(), tmp_path / "missing") is False
