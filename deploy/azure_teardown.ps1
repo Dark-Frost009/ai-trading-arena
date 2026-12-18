@@ -1,7 +1,7 @@
-# Deletes everything azure_deploy.ps1 made, so nothing can keep costing money.
+﻿# Deletes everything azure_deploy.ps1 made, so nothing can keep costing money.
 # Run it from the repo folder:  .\deploy\azure_teardown.ps1
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"  # az warnings on stderr are not failures; exit codes are checked
 $Group = "rg-ai-trading-arena"
 
 $SubId = (az account show --query id -o tsv)

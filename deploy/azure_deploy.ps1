@@ -26,7 +26,10 @@ $App      = "ai-trading-arena"
 $Image    = "ghcr.io/dark-frost009/ai-trading-arena:latest"
 
 function Invoke-Az {
-    # Run one az command and stop the script if it fails.
+    # Run one az command and stop the script if it fails. az prints harmless
+    # warnings on stderr, which Windows PowerShell 5.1 would treat as errors,
+    # so judge success by the exit code instead.
+    $ErrorActionPreference = "Continue"
     az @args
     if ($LASTEXITCODE -ne 0) { throw "az $($args -join ' ') failed" }
 }
