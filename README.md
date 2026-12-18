@@ -4,6 +4,8 @@ An experiment where AI agents trade on historical crypto prices with fake money.
 
 Live dashboard: https://ai-trading-arena.braveriver-bd77fe0a.centralindia.azurecontainerapps.io (the first visit after a quiet spell takes a few seconds to wake up).
 
+![The dashboard: leaderboard, portfolio value over 2025, day-by-day decisions and reports](docs/dashboard-demo.gif)
+
 ## In short
 
 I wanted to test a simple question: if you give a small LLM a price chart and ask it to trade, does it do better than luck? This repo is the test bench I built to answer that honestly.
